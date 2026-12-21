@@ -49,9 +49,9 @@
       border-radius: 16px; padding: 16px; margin-bottom: 14px;
     }
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    input, select {
+    input[type="text"], input:not([type]) {
       background: var(--card-2); color: var(--text); border: 1px solid var(--border);
-      padding: 10px 12px; border-radius: 10px; flex: 1; min-width: 160px;
+      padding: 11px 13px; border-radius: 11px; flex: 1; min-width: 210px; font-size: 15px;
     }
     .checklist { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
     .checklist li {
@@ -108,32 +108,29 @@
     </header>
 
     <div class="tabs">
-      <button class="tab active" data-tab="ideas">Pomysły & Ujęcia</button>
+      <button class="tab active" data-tab="ideas">Pomysły &amp; Ujęcia</button>
       <button class="tab" data-tab="radar">Radar Serii</button>
       <button class="tab" data-tab="photolab">Photo Lab</button>
     </div>
 
     <section id="tab-ideas" class="card">
       <div class="row">
-        <select id="moodSelect">
-          <option>Szybkie (5 min)</option>
-          <option>Test smaku / Sosy</option>
-          <option>Waga & Cena</option>
-          <option>Komentarz → Wideo</option>
-          <option>Kuchnia ASMR</option>
-        </select>
-        <input id="noteInput" placeholder="Opcjonalnie: np. nowy sos, nocna zmiana, box..." />
+        <input id="promptInput" type="text" placeholder="Wpisz cokolwiek, np. trend teraz na tik toku..." />
         <button class="primary" id="genBtn">Generuj pomysł</button>
+      </div>
+      <div class="muted" style="margin-top: 8px;" id="rerollInfo">
+        Nie pasuje? Kliknij „Generuj pomysł” jeszcze raz bez ponownego wpisywania.
       </div>
 
       <div id="ideaBox" style="margin-top: 16px;">
-        <span class="pill" id="ideaFormat">ASMR</span>
-        <h2 id="ideaHook" style="margin: 8px 0 6px; font-size: 20px;">Kliknij „Generuj pomysł”, żeby odpalić AI lub bank offline.</h2>
+        <span class="pill" id="ideaFormat">Pomysł</span>
+        <h2 id="ideaHook" style="margin: 8px 0 6px; font-size: 20px;">Wpisz temat i kliknij „Generuj pomysł”.</h2>
         <div class="muted" id="ideaMeta">Audio: — · CTA: —</div>
         <ul class="checklist" id="ideaShots"></ul>
         <div class="row">
           <button id="copyIdeaBtn">Kopiuj scenariusz</button>
           <button id="markPostedBtn">Wrzucono dziś</button>
+          <button id="clearRejectedBtn" title="Zapomnij odrzucone pomysły dla bieżącego tematu">Reset wariantów</button>
           <span class="muted" id="ideaSource"></span>
         </div>
       </div>
@@ -222,7 +219,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'vk_studio_v1';
+    const STORAGE_KEY = 'vk_studio_v2';
     const FORMATS = [
       'POV w kolejce',
       'Test smaku / Sosy',
@@ -252,6 +249,13 @@
         audio: 'Szybki beat z lekkim basem',
         cta: 'Zostaw swój typ na kolejny odcinek.',
         shots: ['Screen/cytat komentarza (1.5s)', 'Polewanie sosem od krawędzi do krawędzi (3s)', 'Przekrój środka (2s)']
+      },
+      {
+        format: 'POV w kolejce',
+        hook: 'Stoisz o 23:40 i próbujesz nie zmienić zamówienia na większe.',
+        audio: 'Głos z offu + lekki podkład',
+        cta: 'Dajesz radę czy od razu XL?',
+        shots: ['Wejście do lokalu z perspektywy klienta (2s)', 'Spojrzenie na menu/ladę (2s)', 'Wydanie zamówienia (2s)', 'Szybki uśmiech do kamery (1.5s)']
       }
     ];
 
@@ -259,6 +263,10 @@
       giftSeen: false,
       holiday: true,
       lastPosted: {},
+      promptText: 'trend teraz na tik toku',
+      lastPromptUsed: '',
+      rejectedHooks: [],
+      rerollCount: 0,
       currentIdea: FALLBACK_IDEAS[0],
       currentSource: 'bank offline'
     };
@@ -280,10 +288,15 @@
 
     function renderIdea() {
       const idea = state.currentIdea || FALLBACK_IDEAS[0];
-      document.getElementById('ideaFormat').textContent = idea.format || 'Format';
+      document.getElementById('ideaFormat').textContent = idea.format || 'Pomysł';
       document.getElementById('ideaHook').textContent = idea.hook || '';
       document.getElementById('ideaMeta').textContent = `Audio: ${idea.audio || '—'} · CTA: ${idea.cta || '—'}`;
       document.getElementById('ideaSource').textContent = `Źródło: ${state.currentSource}`;
+      const rejectedCount = (state.rejectedHooks || []).length;
+      document.getElementById('rerollInfo').textContent = rejectedCount
+        ? `Nie pasuje? Kliknij „Generuj pomysł” jeszcze raz bez ponownego wpisywania. (Odrzucone warianty: ${rejectedCount})`
+        : 'Nie pasuje? Kliknij „Generuj pomysł” jeszcze raz bez ponownego wpisywania.';
+
       const ul = document.getElementById('ideaShots');
       ul.innerHTML = '';
       (idea.shots || []).forEach((s, i) => {
@@ -329,21 +342,41 @@
       };
     });
 
+    const promptInput = document.getElementById('promptInput');
+    promptInput.value = state.promptText || '';
+
     document.getElementById('genBtn').onclick = async () => {
-      const mood = document.getElementById('moodSelect').value;
-      const note = document.getElementById('noteInput').value.trim();
-      const recentFormats = Object.entries(state.lastPosted)
+      const typed = promptInput.value.trim();
+      const sameTopic = typed === (state.lastPromptUsed || '');
+
+      if (sameTopic && state.currentIdea?.hook) {
+        state.rejectedHooks = [...(state.rejectedHooks || []), state.currentIdea.hook].slice(-25);
+        state.rerollCount = (state.rerollCount || 0) + 1;
+      } else {
+        state.rerollCount = 0;
+      }
+
+      state.promptText = typed;
+      state.lastPromptUsed = typed;
+
+      const recentFormats = Object.entries(state.lastPosted || {})
         .filter(([, iso]) => daysSince(iso) <= 3)
         .map(([k]) => k);
 
       const btn = document.getElementById('genBtn');
       btn.disabled = true;
       btn.textContent = 'Myślę...';
+
       try {
         const res = await fetch('/api/ideas', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ mood, recentFormats, note })
+          body: JSON.stringify({
+            promptText: typed,
+            rejectedHooks: state.rejectedHooks || [],
+            recentFormats,
+            rerollCount: state.rerollCount || 0
+          })
         });
         const data = await res.json();
         if (res.ok && data?.idea?.hook) {
@@ -353,9 +386,13 @@
           throw new Error('fallback');
         }
       } catch {
-        const pool = FALLBACK_IDEAS.filter((x) => !recentFormats.includes(x.format));
-        const list = pool.length ? pool : FALLBACK_IDEAS;
-        state.currentIdea = list[Math.floor(Math.random() * list.length)];
+        const unused = FALLBACK_IDEAS.filter((x) => !(state.rejectedHooks || []).includes(x.hook));
+        const pool = unused.length ? unused : FALLBACK_IDEAS;
+        const base = pool[Math.floor(Math.random() * pool.length)];
+        state.currentIdea = {
+          ...base,
+          hook: typed ? `${base.hook} (${typed})` : base.hook
+        };
         state.currentSource = 'bank offline';
       } finally {
         btn.disabled = false;
@@ -363,6 +400,13 @@
         saveState();
         renderIdea();
       }
+    };
+
+    document.getElementById('clearRejectedBtn').onclick = () => {
+      state.rejectedHooks = [];
+      state.rerollCount = 0;
+      saveState();
+      renderIdea();
     };
 
     document.getElementById('copyIdeaBtn').onclick = () => {
@@ -414,6 +458,7 @@
       const file = e.target.files?.[0];
       if (!file) return;
       state = { ...defaultState, ...JSON.parse(await file.text()) };
+      promptInput.value = state.promptText || '';
       saveState();
       renderIdea();
       renderRadar();
