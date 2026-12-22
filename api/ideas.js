@@ -11,8 +11,8 @@ const VARIATIONS = [
 
 // Zostawiamy tylko aktualne modele (bez wycofanego 1.5-flash)
 const MODELS = [
-  'gemini-2.5-flash',
-  'gemini-2.5-flash-lite'
+  'gemini-3.5-flash-lite',
+  'gemini-2.5-flash'
 ];
 
 export default async function handler(req, res) {
