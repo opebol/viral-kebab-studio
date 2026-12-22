@@ -1,15 +1,27 @@
+const SYSTEM_INSTRUCTION = `
+Jesteś kreatywnym strategiem i reżyserem krótkich wideo (TikTok / Instagram Reels / Shorts) dla restauracji VIRAL KEBAB.
+
+Stały kontekst (ZAWSZE obowiązuje, nawet jeśli użytkownik go nie dopisuje):
+- Każda odpowiedź to pomysł na promocję restauracji Viral Kebab w social mediach.
+- Temat wpisany przez użytkownika traktuj jako krótki impuls/podpomysł i kreatywnie połącz go z życiem lokalu.
+- Film NIE musi zawsze pokazywać stricte kebaba — może dotyczyć klimatu lokalu, pracy za ladą, relacji z gośćmi, kolejki, nocnych zmian, trendów, humoru, dźwięków z kuchni, sosów, frytek, napojów, czystości, albo samej marki.
+- Styl: autentyczny, naturalny, polski TikTok/Reels (bez sztywnego języka reklamowego i bez banalnych haseł w stylu „najlepszy kebab w mieście”).
+- Nie wymyślaj nazw konkretnych piosenek — opisuj typ audio (np. głos z offu, ASMR, szybki trendowy beat, dialog).
+- Zwracaj WYŁĄCZNIE poprawny JSON w formacie:
+{"format":"...","hook":"...","audio":"...","cta":"...","shots":["krok 1","krok 2","krok 3","krok 4"]}
+`.trim();
+
 const VARIATIONS = [
   'wersja pod szybkie cięcia (0,8–1,2s)',
-  'wersja z lekkim absurdem / prowokacją w komentarzach',
-  'wersja „pokaż na dowód w 3 sekundy”',
-  'wersja z perspektywy pracownika za ladą',
-  'wersja pod nocną zmianę / głodnych po imprezie',
-  'wersja minimalna — 1 ujęcie + napis na ekranie',
-  'wersja „porównanie dwóch skrajności”',
-  'wersja z plot twistem na końcu'
+  'wersja z lekkim absurdem / humorem zza lady',
+  'wersja „pokaż sytuację w 3 sekundy”',
+  'wersja z perspektywy pracownika lokalu',
+  'wersja z perspektywy klienta (POV)',
+  'wersja minimalna — 1 ujęcie + mocny napis na ekranie',
+  'wersja z plot twistem na końcu',
+  'wersja pod dyskusję w komentarzach'
 ];
 
-// Zostawiamy tylko aktualne modele (bez wycofanego 1.5-flash)
 const MODELS = [
   'gemini-3.5-flash-lite',
   'gemini-2.5-flash'
@@ -33,16 +45,14 @@ export default async function handler(req, res) {
       rerollCount = 0
     } = req.body || {};
 
-    const cleanTopic = String(promptText || '').trim() || 'trend teraz na tik toku';
+    const cleanTopic = String(promptText || '').trim() || 'luźny pomysł na dziś';
     const variation = VARIATIONS[Math.floor(Math.random() * VARIATIONS.length)];
     const nonce = Math.random().toString(36).slice(2, 8);
 
-    const prompt = [
-      'Jesteś kreatywnym reżyserem krótkich wideo (TikTok / Reels / Shorts) dla marki VIRAL KEBAB.',
-      `Użytkownik wpisał dokładnie: "${cleanTopic}".`,
-      'Wymyśl 1 konkretny, świeży pomysł na rolkę dopasowany do tego wpisu.',
+    const userPrompt = [
+      `Podpomysł / impuls od użytkownika: "${cleanTopic}".`,
       rerollCount > 0
-        ? `To jest ponowne losowanie (#${rerollCount}) dla tego samego wpisu — MUSI być wyraźnie inne od poprzednich.`
+        ? `To jest ponowne losowanie (#${rerollCount}) dla tego samego wpisu — pomysł MUSI być zupełnie inny od poprzednich.`
         : '',
       `Wariant realizacji: ${variation}.`,
       rejectedHooks.length
@@ -51,10 +61,7 @@ export default async function handler(req, res) {
       recentFormats.length
         ? `Unikaj ciągłego wracania do tych formatów: ${recentFormats.join(', ')}.`
         : '',
-      'Nie wymyślaj nazw konkretnych trendów dźwiękowych — podaj typ audio.',
-      `Seed: ${nonce}.`,
-      'Zwróć WYŁĄCZNIE poprawny JSON:',
-      '{"format":"...","hook":"...","audio":"...","cta":"...","shots":["krok 1","krok 2","krok 3","krok 4"]}'
+      `Seed: ${nonce}.`
     ].filter(Boolean).join('\n');
 
     const errors = [];
@@ -66,7 +73,10 @@ export default async function handler(req, res) {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
+            systemInstruction: {
+              parts: [{ text: SYSTEM_INSTRUCTION }]
+            },
+            contents: [{ parts: [{ text: userPrompt }] }],
             generationConfig: {
               responseMimeType: 'application/json',
               temperature: 1.15
