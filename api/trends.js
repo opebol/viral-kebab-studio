@@ -1,6 +1,10 @@
-const MODEL = 'gemini-2.5-flash';
+const MODELS = [
+  'gemini-3.8-flash',
+  'gemini-3.6-flash',
+  'gemini-3.5-flash-lite',
+  'gemini-3.1-flash-lite'
+];
 
-// Cache w pamięci instancji serverless (wspólny dla trends, sounds i dramas)
 const store = {
   PL: { dayKey: '', payload: null },
   WORLD: { dayKey: '', payload: null }
@@ -31,8 +35,6 @@ function getNext6AMWarsawIso(now = new Date()) {
   });
   const [datePart] = fmt.format(now).split(' ');
   const [y, m, d] = datePart.split('-').map(Number);
-
-  // Przybliżenie UTC dla 06:00 CET/CEST; dla precyzji używamy offsetu z Intl
   const probe = new Date(Date.UTC(y, m - 1, d, 5, 0, 0));
   const candidate = probe.getTime() <= now.getTime()
     ? new Date(Date.UTC(y, m - 1, d + 1, 5, 0, 0))
@@ -57,18 +59,18 @@ function fallbackData(region) {
     source: 'fallback',
     trends: isWorld
       ? [
-          { title: 'Year-in-review month montages', note: 'Szybkie cięcia podsumowujące rok.', query: 'tiktok year in review 2026' },
-          { title: 'GTA VI hype & night edits', note: 'Klimatyczne przejścia i ujęcia nocą.', query: 'gta 6 tiktok trend' },
-          { title: 'Two-step & outfit cuts', note: 'Proste przejścia w ruchu.', query: 'tiktok outfit transition' },
-          { title: 'Nostalgia throwback loops', note: 'Powroty do starszych hitów.', query: 'tiktok nostalgia trend 2026' },
-          { title: 'POV contrast hooks', note: 'Zderzenie dwóch skrajnych sytuacji.', query: 'tiktok pov trend' }
+          { title: 'Late-night POV cuts', note: 'Szybkie cięcia nocą — łatwe do przełożenia na wydawkę.', query: 'late night pov tiktok trend' },
+          { title: 'Year-in-review receipts', note: 'Podsumowanie roku w liczbach — pod wagę, sosy i kolejki.', query: 'tiktok year in review trend' },
+          { title: 'Before / After texture', note: 'Kontrast przed i po — idealny pod lawasz i box.', query: 'before after food tiktok trend' },
+          { title: 'Looping sound transitions', note: 'Zapętlone wejście w kadr bez pauzy.', query: 'tiktok loop transition' },
+          { title: 'Unpopular opinion card', note: 'Krótka teza wywołująca komentarze pod rolką.', query: 'unpopular opinion tiktok trend' }
         ]
       : [
-          { title: 'Podsumowania roku w rolkach', note: 'Montaże najważniejszych momentów z 2026.', query: 'polski tiktok podsumowanie roku 2026' },
-          { title: 'Muzyka i edity z GTA VI', note: 'Wysoka rozpoznawalność w końcówce roku.', query: 'flower in a hurricane tiktok' },
-          { title: 'Krótkie POV z miasta', note: 'Naturalne ujęcia bez scenariusza.', query: 'polski tiktok pov' },
-          { title: 'Nostalgiczne powroty', note: 'Stare numery w nowych montażach.', query: 'polski tiktok nostalgia' },
-          { title: 'Szybkie porównania 1 vs 2', note: 'Czytelne zestawienia w 3 sekundy.', query: 'tiktok porownanie polska' }
+          { title: 'Podsumowanie roku w 7 sekund', note: 'Szybkie ujęcia z lokalu pod koniec roku.', query: 'polski tiktok podsumowanie roku' },
+          { title: 'POV „ostatnie zamówienie”', note: 'Klimat nocnego powrotu i głodu.', query: 'polski tiktok pov noc' },
+          { title: 'Test 1 vs 10', note: 'Skala ostrości lub dodatków w prostym montażu.', query: 'tiktok test skala polska' },
+          { title: 'Reakcja na komentarz z dołu', note: 'Odpowiedź wideo na najczęstszy zarzut.', query: 'tiktok odpowiedz na komentarz' },
+          { title: 'Nocny przejazd pod dźwięk', note: 'Światła miasta i szybkie cięcie na bułkę.', query: 'nocny tiktok polska' }
         ],
     sounds: isWorld
       ? [
@@ -76,10 +78,10 @@ function fallbackData(region) {
           { id: 'w-2', title: 'My Moon My Man (FINNEAS)', tag: 'Mood / Global', links: makeSoundLinks('FINNEAS My Moon My Man') },
           { id: 'w-3', title: 'Babydoll (Jamie Miller)', tag: 'Dance / Global', links: makeSoundLinks('Jamie Miller Babydoll') },
           { id: 'w-4', title: 'The One That Got Away', tag: 'Throwback / Global', links: makeSoundLinks('Katy Perry The One That Got Away') },
-          { id: 'w-5', title: 'My Starlight Angel', tag: 'Viral / Global', links: makeSoundLinks('Martina Beckley My Starlight Angel') }
+          { id: 'w-5', title: 'Midnight Sun (Zara Larsson)', tag: 'Pop / Global', links: makeSoundLinks('Zara Larsson Midnight Sun') }
         ]
       : [
-          { id: 'p-1', title: 'Flower in a Hurricane', tag: 'Top PL', links: makeSoundLinks('Flower in a Hurricane Justice') },
+          { id: 'p-1', title: 'Flower in a Hurricane', tag: 'Top PL', links: makeSoundLinks('Flower in a Hurricane') },
           { id: 'p-2', title: '5 malin (Mata)', tag: 'Top PL', links: makeSoundLinks('Mata 5 malin') },
           { id: 'p-3', title: 'Babydoll (Jamie Miller)', tag: 'Trend PL', links: makeSoundLinks('Jamie Miller Babydoll') },
           { id: 'p-4', title: 'The One That Got Away', tag: 'Nostalgia PL', links: makeSoundLinks('Katy Perry The One That Got Away') },
@@ -89,44 +91,79 @@ function fallbackData(region) {
       ? [
           {
             id: 'dw-1',
-            title: 'Kryzysy ambasadorskie i reakcje marek',
-            note: 'Spory o tempo oświadczeń i wycofywanie kampanii po wpisach w sieci.',
-            safeTopic: 'Dystans do PR-owych wpadek: u nas komunikacja jest prosta — świeże, ciepłe, na czas.'
+            title: 'Oświadczenia marek po wpadkach w sieci',
+            note: 'Twórcy i internauci punktują sztywne PR-owe przeprosiny.',
+            safeTopic: 'Parodia korpo-przeprosin za zbyt ostry sos: zero lania wody, dokładamy jogurt.'
           },
           {
             id: 'dw-2',
-            title: 'Weryfikacja treści AI w socialach',
-            note: 'Dyskusje o tym, co jest prawdziwym kadrem, a co generatem.',
-            safeTopic: 'Żart o autentyczności: zero AI w bułce, wszystko kręcone na żywo.'
+            title: 'Spory o „prawdziwość” kadrów i AI',
+            note: 'Dyskusje o podkręcaniu zdjęć i filtrach w socialach.',
+            safeTopic: 'Dystans do podkręcania fotek: u nas na zdjęciu i na tacce jest ten sam rozmiar.'
           },
           {
             id: 'dw-3',
-            title: 'Zmęczenie algorytmem i „rage baitem”',
-            note: 'Twórcy komentują spadek zasięgów przy sztucznych kontrowersjach.',
-            safeTopic: 'Lekki komentarz do algorytmu: zamiast krzyczeć w sieci, lepiej zrobić porządną porcję.'
+            title: 'Wojny o algorytm i rage-bait',
+            note: 'Komentarze, że sztuczne kłótnie już nie niosą tak jak kiedyś.',
+            safeTopic: 'Komentarz w stylu YT: zamiast sztucznej dramy lepiej pokazać prawdziwy ruch na kuchni.'
           }
         ]
       : [
           {
             id: 'dp-1',
-            title: 'Zamieszanie wokół preselekcji i regulaminów',
-            note: 'Internetowe dyskusje o procedurach, terminach i decyzjach komisji.',
-            safeTopic: 'Żartobliwy dystans do regulaminów: u nas liczy się tylko czas wydania i sos.'
+            title: 'Komentarzowe wojenki twórców o „rzetelność”',
+            note: 'Kolejna odsłona internetowych rozliczeń i screenów w stylu YT.',
+            safeTopic: 'Dystans do „śledztw z TikToka”: jedyny audyt u nas to waga porcji i temperatura.'
           },
           {
             id: 'dp-2',
-            title: 'Spory o obsady i powroty w kultowych tytułach',
-            note: 'Komentarze fanów i twórców wokół zmian w znanych markach.',
-            safeTopic: 'Lekki komentarz o zmianach składu: rotacja bywa głośna, ale klasyk musi się obronić.'
+            title: 'Spory o regulaminy, cenniki i „ukryte haczyki”',
+            note: 'Internauci prześwietlają drobny druk u marek i organizatorów.',
+            safeTopic: 'Żart z drobnego druku: u nas gwiazdka oznacza tylko extra mięso albo ostrość.'
           },
           {
             id: 'dp-3',
-            title: 'Fala ostrzeżeń o bezpieczeństwie w sieci',
-            note: 'Głośne komunikaty o wyciekach i fałszywych wiadomościach.',
-            safeTopic: 'Bezpieczny hook edukacyjno-humorystyczny: uważaj na podejrzane linki, nie na ostre sosy.'
+            title: 'Odklejki w komentarzach pod viralowymi recenzjami',
+            note: 'Komentarze „ekspertów”, którzy nie byli na miejscu, ale wiedzą lepiej.',
+            safeTopic: 'Komentarz w stylu Konopa/Gimpera: recenzja z kanapy vs prawdziwa kolejka o 1:00.'
           }
         ]
   };
+}
+
+async function callGeminiWithFallback(apiKey, prompt) {
+  const errors = [];
+  for (const model of MODELS) {
+    try {
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            tools: [{ google_search: {} }],
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0.55 }
+          })
+        }
+      );
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        errors.push(`${model}: ${data?.error?.message || `HTTP ${response.status}`}`);
+        continue;
+      }
+      const raw = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
+      const match = raw.match(/\{[\s\S]*\}/);
+      if (!match) {
+        errors.push(`${model}: brak JSON`);
+        continue;
+      }
+      return { model, parsed: JSON.parse(match[0]) };
+    } catch (err) {
+      errors.push(`${model}: ${err?.message || 'błąd sieci'}`);
+    }
+  }
+  return { model: null, parsed: null, errors };
 }
 
 export default async function handler(req, res) {
@@ -154,70 +191,51 @@ export default async function handler(req, res) {
       : 'polskim internecie i polskim TikToku';
 
     const prompt = [
-      `Zbierz aktualne dane dla ${scope} (grudzień 2026) — ZERO nawiązań do kebabów czy gastronomii.`,
+      `Zbierz aktualne dane dla ${scope} (grudzień 2026) — KAŻDA pozycja musi mieć praktyczny zaczep pod social media lokalu typu kebab (nocne POV, kolejki, ceny, ostrość, dystans, memy).`,
       'Zwróć WYŁĄCZNIE poprawny JSON bez markdownu:',
       '{"trends":[{"title":"","note":"","query":""}],"sounds":[{"title":"","tag":"","query":""}],"dramas":[{"title":"","note":"","safeTopic":""}]}',
       'Wymagania:',
-      '- trends: dokładnie 5 aktualnych trendów/formatów wideo.',
-      '- sounds: dokładnie 5 popularnych piosenek lub dźwięków.',
-      '- dramas: dokładnie 3 głośne afery/dramy w stylu polskiego YouTube-komentarza (jak Konopskyy / Gimper): twórcy, sponsorzy, regulaminy, odklejki, kulisy branży. W "note" krótko o co chodzi, w "safeTopic" konkretny kąt na TikToka dla Viral Kebab (dystans, mem, porównanie do lokalu — zero hejtu i pomówień).'
+      '- trends: dokładnie 5 trendów/formatów wideo, które da się zaadaptować na TikToka Viral Kebab.',
+      '- sounds: dokładnie 5 popularnych dźwięków/piosenek.',
+      '- dramas: dokładnie 3 głośne afery/dramy w stylu polskiego komentarza YT (jak Konopskyy / Gimper), w "safeTopic" konkretny bezpieczny kąt pod Viral Kebab (zero hejtu, pomówień i ryzyka cancela).'
     ].join('\n');
 
-    try {
-      const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            tools: [{ google_search: {} }],
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { temperature: 0.5 }
-          })
-        }
-      );
-      const data = await response.json().catch(() => ({}));
-      const raw = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
-      const match = raw.match(/\{[\s\S]*\}/);
+    const result = await callGeminiWithFallback(apiKey, prompt);
+    const parsed = result.parsed;
+    const trends = Array.isArray(parsed?.trends) ? parsed.trends.slice(0, 5) : [];
+    const sounds = Array.isArray(parsed?.sounds) ? parsed.sounds.slice(0, 5) : [];
+    const dramas = Array.isArray(parsed?.dramas) ? parsed.dramas.slice(0, 3) : [];
 
-      if (response.ok && match) {
-        const parsed = JSON.parse(match[0]);
-        const trends = Array.isArray(parsed.trends) ? parsed.trends.slice(0, 5) : [];
-        const sounds = Array.isArray(parsed.sounds) ? parsed.sounds.slice(0, 5) : [];
-        const dramas = Array.isArray(parsed.dramas) ? parsed.dramas.slice(0, 3) : [];
-
-        if (trends.length && sounds.length) {
-          payload = {
-            region,
-            source: `gemini-search (${MODEL})`,
-            updatedAt: new Date().toISOString(),
-            nextRefreshAt: getNext6AMWarsawIso(),
-            trends: trends.map((t) => ({
-              title: String(t.title || '').trim(),
-              note: String(t.note || '').trim(),
-              query: String(t.query || t.title || '').trim()
-            })),
-            sounds: sounds.map((s, i) => ({
-              id: `${region}-s-${i}`,
-              title: String(s.title || '').trim(),
-              tag: String(s.tag || region).trim(),
-              links: makeSoundLinks(s.query || s.title || 'tiktok')
-            })),
-            dramas: (dramas.length ? dramas : base.dramas).map((d, i) => ({
-              id: `${region}-d-${i}`,
-              title: String(d.title || '').trim(),
-              note: String(d.note || '').trim(),
-              safeTopic: String(d.safeTopic || `Bezpieczny TikTok z dystansem do tematu: ${d.title}`).trim()
-            }))
-          };
-        }
-      }
-    } catch {
-      // zostaje fallbackData z aktualnymi znacznikami czasu
+    if (trends.length && sounds.length) {
+      payload = {
+        region,
+        source: `gemini-search (${result.model})`,
+        updatedAt: new Date().toISOString(),
+        nextRefreshAt: getNext6AMWarsawIso(),
+        trends: trends.map((t) => ({
+          title: String(t.title || '').trim(),
+          note: String(t.note || '').trim(),
+          query: String(t.query || t.title || '').trim()
+        })),
+        sounds: sounds.map((s, i) => ({
+          id: `${region}-s-${i}`,
+          title: String(s.title || '').trim(),
+          tag: String(s.tag || region).trim(),
+          links: makeSoundLinks(s.query || s.title || 'tiktok')
+        })),
+        dramas: (dramas.length ? dramas : base.dramas).map((d, i) => ({
+          id: `${region}-d-${i}`,
+          title: String(d.title || '').trim(),
+          note: String(d.note || '').trim(),
+          safeTopic: String(d.safeTopic || `Bezpieczny TikTok z dystansem do tematu: ${d.title}`).trim()
+        }))
+      };
+      store[region] = { dayKey, payload };
+    } else {
+      payload.error = (result.errors || []).join(' | ');
     }
   }
 
-  store[region] = { dayKey, payload };
   res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
   return res.status(200).json(payload);
 }
