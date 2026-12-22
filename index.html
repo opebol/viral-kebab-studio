@@ -78,16 +78,17 @@
     .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); flex-shrink: 0; }
     .actions { display: flex; gap: 6px; }
 
-    button {
+    button, a.btn-link {
       background: var(--card-2); color: var(--text); border: 1px solid var(--border);
       padding: 11px 14px; min-height: 44px; border-radius: 13px;
       font-weight: 600; font-size: 14px; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
     }
-    button:active { transform: scale(0.98); }
-    button.primary { background: var(--accent); border-color: var(--accent); color: #1b0711; font-weight: 800; }
-    button.primary:hover { background: var(--accent-2); }
+    button:active, a.btn-link:active { transform: scale(0.98); }
+    button.primary, a.btn-link.primary { background: var(--accent); border-color: var(--accent); color: #1b0711; font-weight: 800; }
+    button.primary:hover, a.btn-link.primary:hover { background: var(--accent-2); }
     button.active-pill { border-color: var(--accent-2); color: var(--accent-2); background: rgba(255, 79, 163, 0.16); }
-    button.small { padding: 8px 10px; min-height: 36px; font-size: 12px; }
+    button.small, a.btn-link.small { padding: 8px 10px; min-height: 36px; font-size: 12px; }
     button.danger { border-color: rgba(255, 92, 124, 0.5); color: #ff9ab0; }
 
     .tabs {
@@ -152,7 +153,10 @@
       background: var(--card-2); border: 1px solid var(--border);
       border-radius: 16px; padding: 13px; display: flex; flex-direction: column; gap: 8px;
     }
-    .sound-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .sound-top { display: flex; flex-direction: column; gap: 10px; }
+    @media (min-width: 520px) {
+      .sound-top { flex-direction: row; justify-content: space-between; align-items: center; }
+    }
 
     .dev-panel {
       background: rgba(255, 79, 163, 0.08); border: 1px dashed var(--accent-2);
@@ -324,10 +328,10 @@
         <button id="regionWORLD">🌍 Świat</button>
       </div>
 
-      <h3 style="margin: 0 0 8px;">Trendy na TikToku</h3>
+      <h3 style="margin: 0 0 8px;">Trendy w internecie i na TikToku</h3>
       <div class="trend-list" id="trendList"></div>
 
-      <h3 style="margin: 18px 0 8px;">Dźwięki (odsłuch urywku)</h3>
+      <h3 style="margin: 18px 0 8px;">Popularne piosenki i dźwięki</h3>
       <div class="sound-list" id="soundList"></div>
     </section>
   </div>
@@ -353,7 +357,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'vk_studio_v6';
+    const STORAGE_KEY = 'vk_studio_v7';
     const DEFAULT_SERIES = [
       'POV w kolejce', 'Test smaku / Sosy', 'Waga & Cena',
       'Kuchnia ASMR', 'Komentarz → Wideo', 'Nowość / Drop'
@@ -413,54 +417,6 @@
       btn.textContent = label;
       clearTimeout(btn._flashTimer);
       btn._flashTimer = setTimeout(() => { btn.textContent = prev; }, ms);
-    }
-
-    let audioCtx = null;
-    let audioTimer = null;
-    let playingId = null;
-    let lastTrendsData = null;
-
-    function stopAudio() {
-      clearTimeout(audioTimer);
-      playingId = null;
-      if (lastTrendsData) renderTrendsData(lastTrendsData);
-    }
-
-    function toggleSound(sound) {
-      if (playingId === sound.id) {
-        stopAudio();
-        return;
-      }
-      stopAudio();
-      playingId = sound.id;
-      if (lastTrendsData) renderTrendsData(lastTrendsData);
-
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) { showToast('Przeglądarka nie wspiera audio'); return; }
-      audioCtx = audioCtx || new Ctx();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-
-      const notes = Array.isArray(sound.notes) && sound.notes.length
-        ? sound.notes
-        : [523.25, 659.25, 783.99, 659.25, 880.0];
-      const now = audioCtx.currentTime;
-      notes.forEach((freq, idx) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(Number(freq) || 523.25, now + idx * 0.22);
-        gain.gain.setValueAtTime(0.001, now + idx * 0.22);
-        gain.gain.exponentialRampToValueAtTime(0.12, now + idx * 0.22 + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.22 + 0.2);
-        osc.connect(gain).connect(audioCtx.destination);
-        osc.start(now + idx * 0.22);
-        osc.stop(now + idx * 0.22 + 0.22);
-      });
-
-      audioTimer = setTimeout(() => {
-        playingId = null;
-        if (lastTrendsData) renderTrendsData(lastTrendsData);
-      }, notes.length * 220 + 120);
     }
 
     function switchTab(t) {
@@ -612,13 +568,12 @@
       const reg = state.trendRegion === 'WORLD' ? 'WORLD' : 'PL';
       const tList = document.getElementById('trendList');
       const sList = document.getElementById('soundList');
-      tList.innerHTML = '<div class="muted">Sprawdzam trendy...</div>';
+      tList.innerHTML = '<div class="muted">Sprawdzam aktualne trendy...</div>';
       sList.innerHTML = '';
 
       try {
         const res = await fetch(`/api/trends?region=${reg}${force ? '&force=1' : ''}`);
         const data = await res.json();
-        lastTrendsData = data;
         renderTrendsData(data);
         if (force) showToast('Trendy odświeżone');
       } catch {
@@ -631,19 +586,23 @@
       const sList = document.getElementById('soundList');
       const updated = data?.updatedAt ? new Date(data.updatedAt).toLocaleString('pl-PL') : '—';
 
-      tList.innerHTML = `<div class="muted" style="margin-bottom:4px;">Aktualizacja (co 24h): ${updated} · <button class="small" id="forceTrendsBtn">Odśwież teraz</button></div>`;
+      tList.innerHTML = `<div class="muted" style="margin-bottom:4px;">Odświeżanie co 24h · Ostatnio: ${updated} · <button class="small" id="forceTrendsBtn">Odśwież teraz</button></div>`;
       document.getElementById('forceTrendsBtn').onclick = () => fetchTrends(true);
 
       (data?.trends || []).forEach((tr) => {
         const card = document.createElement('div');
         card.className = 'trend-card';
+        const q = encodeURIComponent(tr.query || tr.prompt || tr.title || '');
         card.innerHTML = `
-          <strong>${tr.title}</strong>
-          <div class="muted">${tr.note}</div>
-          <button class="small primary use-trend-btn">Generuj pomysł pod wirala</button>
+          <strong>${tr.title || ''}</strong>
+          <div class="muted">${tr.note || ''}</div>
+          <div class="row">
+            <a class="btn-link small primary" target="_blank" rel="noopener" href="https://www.tiktok.com/search?q=${q}">Szukaj na TikToku</a>
+            <button class="small use-trend-btn">Użyj jako impuls</button>
+          </div>
         `;
         card.querySelector('.use-trend-btn').onclick = () => {
-          document.getElementById('promptInput').value = tr.prompt || tr.title;
+          document.getElementById('promptInput').value = tr.query || tr.prompt || tr.title || '';
           switchTab('ideas');
           document.getElementById('genBtn').click();
         };
@@ -651,21 +610,23 @@
       });
 
       sList.innerHTML = '';
-      (data?.sounds || []).forEach((snd, idx) => {
-        const soundObj = { ...snd, id: snd.id || `${data.region}-${idx}` };
-        const isPlaying = playingId === soundObj.id;
+      (data?.sounds || []).forEach((snd) => {
+        const links = snd.links || {};
         const card = document.createElement('div');
         card.className = 'sound-card';
         card.innerHTML = `
           <div class="sound-top">
             <div>
-              <strong>${soundObj.title}</strong>
-              <div class="muted">${soundObj.tag || 'TikTok'}</div>
+              <strong>${snd.title || ''}</strong>
+              <div class="muted">${snd.tag || 'TikTok'}</div>
             </div>
-            <button class="small ${isPlaying ? 'active-pill' : ''}">${isPlaying ? 'Stop' : 'Puść'}</button>
+            <div class="row">
+              ${links.tiktok ? `<a class="btn-link small" target="_blank" rel="noopener" href="${links.tiktok}">TikTok</a>` : ''}
+              ${links.youtube ? `<a class="btn-link small" target="_blank" rel="noopener" href="${links.youtube}">YT</a>` : ''}
+              ${links.spotify ? `<a class="btn-link small" target="_blank" rel="noopener" href="${links.spotify}">Spotify</a>` : ''}
+            </div>
           </div>
         `;
-        card.querySelector('button').onclick = () => toggleSound(soundObj);
         sList.appendChild(card);
       });
     }
@@ -677,8 +638,8 @@
       fetchTrends(false);
     }
 
-    document.getElementById('regionPL').onclick = () => { stopAudio(); state.trendRegion = 'PL'; saveState(); renderTrends(); };
-    document.getElementById('regionWORLD').onclick = () => { stopAudio(); state.trendRegion = 'WORLD'; saveState(); renderTrends(); };
+    document.getElementById('regionPL').onclick = () => { state.trendRegion = 'PL'; saveState(); renderTrends(); };
+    document.getElementById('regionWORLD').onclick = () => { state.trendRegion = 'WORLD'; saveState(); renderTrends(); };
 
     document.getElementById('seriesSelect').onchange = (e) => { state.selectedSeries = e.target.value; saveState(); renderIdea(); };
     document.getElementById('addSeriesFromIdeasBtn').onclick = () => {
