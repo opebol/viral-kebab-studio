@@ -7,16 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Viral Kebab" />
   <title>Viral Kebab Studio</title>
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23ffffff'/%3E%3Cpath d='M30 28h21l13 52 13-52h21L74 102H54L30 28z' fill='%23ff4fa3'/%3E%3C/svg%3E"
-  />
-  <link
-    rel="apple-touch-icon"
-    sizes="180x180"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23ffffff'/%3E%3Cpath d='M40 38h29l19 76 19-76h29l-33 106H73L40 38z' fill='%23ff4fa3'/%3E%3C/svg%3E"
-  />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.json" />
   <style>
     :root {
       --bg: #170a11; --card: #24101a; --card-2: #311624; --border: #4d2238;
@@ -247,7 +240,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'vk_studio_v10';
+    const STORAGE_KEY = 'vk_studio_v11';
     const DEFAULT_SERIES = ['POV w kolejce', 'Test smaku / Sosy', 'Waga & Cena', 'Kuchnia ASMR', 'Komentarz → Wideo', 'Nowość / Drop'];
     const defaultState = {
       giftSeen: false, holiday: true, devMode: false, seriesDays: 6, seriesDaysMap: {},
@@ -380,10 +373,21 @@
       });
     }
 
-    function openTikTokApp(appUrl, webUrl) {
-      const start = Date.now();
-      window.location.href = appUrl;
-      setTimeout(() => { if (Date.now() - start < 1800) window.location.href = webUrl; }, 900);
+    function openTikTokApp(queryOrTitle, webUrl) {
+      const q = encodeURIComponent(queryOrTitle || 'tiktok');
+      const ua = navigator.userAgent || '';
+      const isAndroid = /Android/i.test(ua);
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+      if (isAndroid) {
+        window.location.href = `intent://search?q=${q}#Intent;scheme=snssdk1233;package=com.zhiliaoapp.musically;end`;
+        return;
+      }
+      if (isIOS) {
+        window.location.href = `tiktok://search?q=${q}`;
+        return;
+      }
+      window.open(webUrl || `https://www.tiktok.com/search?q=${q}`, '_blank', 'noopener');
     }
 
     async function fetchTrends(force = false) {
@@ -415,10 +419,11 @@
 
       (data?.trends || []).slice(0, 5).forEach((tr) => {
         const card = document.createElement('div'); card.className = 'trend-card';
-        const q = encodeURIComponent(tr.query || tr.title || '');
-        card.innerHTML = `<strong>${tr.title}</strong><div class="muted">${tr.note || ''}</div><div class="row"><a class="btn-link small primary" target="_blank" rel="noopener" href="https://www.tiktok.com/search?q=${q}">TikTok</a><button class="small use-trend-btn">Użyj jako impuls</button></div>`;
+        const q = tr.query || tr.title || '';
+        card.innerHTML = `<strong>${tr.title}</strong><div class="muted">${tr.note || ''}</div><div class="row"><button class="small primary tt-trend-btn">Aplikacja TikTok</button><button class="small use-trend-btn">Użyj jako impuls</button></div>`;
+        card.querySelector('.tt-trend-btn').onclick = () => openTikTokApp(q, `https://www.tiktok.com/search?q=${encodeURIComponent(q)}`);
         card.querySelector('.use-trend-btn').onclick = () => {
-          document.getElementById('promptInput').value = tr.query || tr.title;
+          document.getElementById('promptInput').value = q;
           switchTab('ideas'); document.getElementById('genBtn').click();
         };
         tList.appendChild(card);
@@ -429,7 +434,7 @@
         const links = snd.links || {};
         const card = document.createElement('div'); card.className = 'sound-card';
         card.innerHTML = `<div class="sound-top"><div><strong>${snd.title}</strong><div class="muted">${snd.tag || ''}</div></div><div class="row"><button class="small primary tt-app-btn">Aplikacja TikTok</button>${links.youtube ? `<a class="btn-link small" target="_blank" rel="noopener" href="${links.youtube}">YT</a>` : ''}${links.spotify ? `<a class="btn-link small" target="_blank" rel="noopener" href="${links.spotify}">Spotify</a>` : ''}</div></div>`;
-        card.querySelector('.tt-app-btn').onclick = () => openTikTokApp(links.tiktokApp || 'snssdk1233://', links.tiktokWeb || 'https://www.tiktok.com/');
+        card.querySelector('.tt-app-btn').onclick = () => openTikTokApp(snd.title, links.tiktokWeb || 'https://www.tiktok.com/');
         sList.appendChild(card);
       });
 
