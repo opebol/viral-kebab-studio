@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Viral Kebab Studio</title>
   <style>
     :root {
@@ -17,82 +17,142 @@
       --holiday: #ffd166;
       --err: #ff5c5c;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
+      min-height: 100dvh;
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
     }
-    .wrap { max-width: 860px; margin: 0 auto; padding: 16px 16px 88px; }
+
+    /* Mobile-first: max width tuned for phone, scales cleanly on iPad, stays compact on desktop */
+    .wrap {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: calc(12px + env(safe-area-inset-top)) 14px 24px;
+    }
+    @media (min-width: 680px) {
+      .wrap { max-width: 760px; padding-top: 18px; }
+    }
+    @media (min-width: 1100px) {
+      .wrap { max-width: 620px; }
+    }
+
     header {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 14px 16px; background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; position: sticky; top: 12px; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; background: rgba(23, 21, 19, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 18px;
+      position: sticky; top: calc(8px + env(safe-area-inset-top)); z-index: 20;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.4px; }
-    .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
-    .holiday-badge { font-size: 12px; color: var(--holiday); display: none; }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 15px; letter-spacing: 0.3px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); flex-shrink: 0; }
+    .holiday-badge { font-size: 11px; color: var(--holiday); display: none; }
     body.holiday .holiday-badge { display: inline; }
-    .actions { display: flex; gap: 8px; }
+    .actions { display: flex; gap: 6px; }
+
     button {
       background: var(--card-2); color: var(--text); border: 1px solid var(--border);
-      padding: 9px 13px; border-radius: 11px; font-weight: 600; cursor: pointer;
+      padding: 11px 14px; min-height: 44px; border-radius: 13px;
+      font-weight: 600; font-size: 14px; cursor: pointer;
     }
-    button.primary { background: var(--accent); border-color: var(--accent); color: #111; }
+    button:active { transform: scale(0.98); }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #111; font-weight: 700; }
     button.primary:hover { background: var(--accent-2); }
-    button.active-pill { border-color: var(--accent); color: var(--accent-2); }
-    button.small { padding: 7px 10px; font-size: 12px; }
-    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
-    .tab.active { background: var(--accent); color: #111; border-color: var(--accent); }
+    button.active-pill { border-color: var(--accent); color: var(--accent-2); background: rgba(255,106,0,0.12); }
+    button.small { padding: 9px 11px; min-height: 38px; font-size: 12px; }
+
+    /* Bottom thumb-friendly tab bar on phones & iPads */
+    .tabs {
+      position: fixed; left: 50%; transform: translateX(-50%);
+      bottom: calc(10px + env(safe-area-inset-bottom));
+      width: calc(100% - 24px); max-width: 520px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      padding: 6px; background: rgba(23, 21, 19, 0.96);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: 20px; z-index: 30;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+    }
+    .tab { min-height: 46px; border-radius: 15px; border: 0; background: transparent; color: var(--muted); }
+    .tab.active { background: var(--accent); color: #111; font-weight: 800; }
+
     .card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 16px; margin-bottom: 14px;
+      border-radius: 20px; padding: 16px; margin-top: 12px;
+    }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+    @media (min-width: 680px) {
+      .prompt-row { display: flex; gap: 10px; align-items: stretch; }
+      .prompt-row button { flex-shrink: 0; }
     }
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
     input[type="text"], input:not([type]) {
       background: var(--card-2); color: var(--text); border: 1px solid var(--border);
-      padding: 11px 13px; border-radius: 11px; flex: 1; min-width: 210px; font-size: 15px;
+      padding: 13px 14px; min-height: 48px; border-radius: 14px;
+      width: 100%; font-size: 16px; /* 16px prevents iOS Safari auto-zoom */
     }
+    input:focus { outline: none; border-color: var(--accent); }
+
     .checklist { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
     .checklist li {
       background: var(--card-2); border: 1px solid var(--border);
-      border-radius: 10px; padding: 10px 12px; display: flex; gap: 10px; align-items: center;
+      border-radius: 13px; padding: 11px 12px; display: flex; gap: 10px; align-items: flex-start;
+      font-size: 14px; line-height: 1.4;
     }
-    .radar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+    .checklist input[type="checkbox"] { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); flex-shrink: 0; }
+
+    .radar-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 680px) {
+      .radar-grid { grid-template-columns: repeat(2, 1fr); }
+    }
     .radar-item {
       background: var(--card-2); border: 1px solid var(--border);
-      border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
+      border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px;
     }
-    .status-fresh { border-color: rgba(46, 204, 113, 0.7); }
-    .status-recent { border-color: rgba(241, 196, 15, 0.55); }
-    .muted { color: var(--muted); font-size: 13px; }
-    .err-text { color: var(--err); font-size: 13px; }
+    .status-fresh { border-color: rgba(46, 204, 113, 0.78); box-shadow: inset 0 0 0 1px rgba(46, 204, 113, 0.25); }
+    .status-recent { border-color: rgba(241, 196, 15, 0.62); }
+
+    .muted { color: var(--muted); font-size: 13px; line-height: 1.4; }
+    .err-text { color: var(--err); font-size: 13px; word-break: break-word; }
     .pill {
-      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
       background: rgba(255,106,0,0.16); color: var(--accent-2); font-size: 12px; font-weight: 700;
     }
+
     .dropzone {
-      border: 1.5px dashed var(--border); border-radius: 14px; padding: 16px;
+      border: 1.5px dashed var(--border); border-radius: 16px; padding: 18px 14px;
       text-align: center; cursor: pointer; background: var(--card-2); margin-bottom: 12px;
     }
     .dropzone.drag { border-color: var(--accent); }
     .canvas-wrap {
       display: flex; justify-content: center; background: #090807;
-      border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin: 12px 0;
+      border: 1px solid var(--border); border-radius: 16px; padding: 10px; margin: 12px 0;
     }
-    canvas { max-width: 100%; max-height: 460px; border-radius: 10px; }
-    .sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 10px 0; }
-    .slider-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
-    .slider-box label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-    .slider-box input[type="range"] { width: 100%; min-width: 0; padding: 0; accent-color: var(--accent); }
+    canvas { width: 100%; max-width: 390px; max-height: 440px; object-fit: contain; border-radius: 12px; }
+
+    .sliders { display: grid; grid-template-columns: 1fr; gap: 9px; margin: 10px 0; }
+    @media (min-width: 680px) {
+      .sliders { grid-template-columns: repeat(2, 1fr); }
+    }
+    .slider-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; }
+    .slider-box label { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .slider-box input[type="range"] { width: 100%; min-height: 28px; padding: 0; accent-color: var(--accent); }
+
     .modal {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.78);
-      display: none; align-items: center; justify-content: center; padding: 18px; z-index: 50;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.82);
+      display: none; align-items: flex-end; justify-content: center; padding: 14px; z-index: 60;
     }
+    @media (min-width: 680px) { .modal { align-items: center; } }
     .modal.open { display: flex; }
-    .modal-box { max-width: 460px; width: 100%; background: var(--card); border: 1px solid var(--accent); border-radius: 20px; padding: 22px; }
+    .modal-box {
+      max-width: 460px; width: 100%; background: var(--card);
+      border: 1px solid var(--accent); border-radius: 22px; padding: 22px;
+      margin-bottom: env(safe-area-inset-bottom);
+    }
     .hidden { display: none; }
   </style>
 </head>
@@ -105,20 +165,14 @@
         <span class="holiday-badge">✦ ŚWIĘTA</span>
       </div>
       <div class="actions">
-        <button id="toggleHoliday" title="Tryb świąteczny">✦</button>
-        <button id="openGift">Prezent</button>
+        <button id="toggleHoliday" class="small" title="Tryb świąteczny">✦</button>
+        <button id="openGift" class="small">Prezent</button>
       </div>
     </header>
 
-    <div class="tabs">
-      <button class="tab active" data-tab="ideas">Pomysły &amp; Ujęcia</button>
-      <button class="tab" data-tab="radar">Radar Serii</button>
-      <button class="tab" data-tab="photolab">Photo Lab</button>
-    </div>
-
     <section id="tab-ideas" class="card">
-      <div class="row">
-        <input id="promptInput" type="text" placeholder="Wpisz cokolwiek, np. trend teraz na tik toku..." />
+      <div class="stack prompt-row">
+        <input id="promptInput" type="text" placeholder="Np. trend teraz na tik toku, deszcz..." />
         <button class="primary" id="genBtn">Generuj pomysł</button>
       </div>
       <div class="muted" style="margin-top: 8px;" id="rerollInfo">
@@ -127,23 +181,23 @@
 
       <div id="ideaBox" style="margin-top: 16px;">
         <span class="pill" id="ideaFormat">AI</span>
-        <h2 id="ideaHook" style="margin: 8px 0 6px; font-size: 20px;">Wpisz temat i kliknij „Generuj pomysł”.</h2>
+        <h2 id="ideaHook" style="margin: 10px 0 6px; font-size: 20px; line-height: 1.28;">Wpisz temat i kliknij „Generuj pomysł”.</h2>
         <div class="muted" id="ideaMeta">Audio: — · CTA: —</div>
         <ul class="checklist" id="ideaShots"></ul>
         <div class="row">
-          <button id="copyIdeaBtn">Kopiuj scenariusz</button>
+          <button id="copyIdeaBtn">Kopiuj</button>
           <button id="markPostedBtn">Wrzucono dziś</button>
-          <button id="clearRejectedBtn" title="Zapomnij odrzucone pomysły dla bieżącego tematu">Reset wariantów</button>
-          <span class="muted" id="ideaSource"></span>
+          <button id="clearRejectedBtn" title="Zapomnij odrzucone pomysły dla bieżącego tematu">Reset</button>
         </div>
-        <div class="err-text" id="ideaError" style="margin-top: 10px;"></div>
+        <div class="muted" id="ideaSource" style="margin-top: 8px;"></div>
+        <div class="err-text" id="ideaError" style="margin-top: 8px;"></div>
       </div>
     </section>
 
     <section id="tab-radar" class="card hidden">
       <div style="margin-bottom: 12px;">
-        <h3 style="margin: 0;">Radar Serii</h3>
-        <div class="muted">Zielona ramka = 6+ dni (pora nagrać) · Żółta ramka = 3–5 dni.</div>
+        <h3 style="margin: 0 0 4px;">Radar Serii</h3>
+        <div class="muted">Zielona ramka = 6+ dni (pora nagrać) · Żółta = 3–5 dni.</div>
       </div>
       <div class="radar-grid" id="radarGrid"></div>
     </section>
@@ -151,22 +205,26 @@
     <section id="tab-photolab" class="card hidden">
       <div class="dropzone" id="dropzone">
         <strong>Wrzuć zdjęcie kebaba / boxa</strong>
-        <div class="muted">Kliknij, żeby wybrać z telefonu, albo przeciągnij plik</div>
+        <div class="muted">Dotknij, żeby wybrać z telefonu, albo przeciągnij plik</div>
         <input type="file" id="photoInput" accept="image/*" class="hidden" />
       </div>
 
       <div class="row" style="justify-content: space-between;">
         <div class="row">
-          <button data-preset="reset" class="active-pill">Reset</button>
-          <button data-preset="night">Nocny Vibe</button>
-          <button data-preset="lavash">Chrupki Lavash</button>
-          <button data-preset="clean">Clean Menu</button>
+          <button data-preset="reset" class="small active-pill">Reset</button>
+          <button data-preset="night" class="small">Nocny Vibe</button>
+          <button data-preset="lavash" class="small">Lavash</button>
+          <button data-preset="clean" class="small">Clean</button>
         </div>
         <div class="row">
-          <button data-ratio="9:16" class="active-pill">9:16</button>
-          <button data-ratio="4:5">4:5</button>
-          <button data-ratio="1:1">1:1</button>
+          <button data-ratio="9:16" class="small active-pill">9:16</button>
+          <button data-ratio="4:5" class="small">4:5</button>
+          <button data-ratio="1:1" class="small">1:1</button>
         </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="photoCanvas" width="1080" height="1920"></canvas>
       </div>
 
       <div class="sliders">
@@ -200,24 +258,24 @@
         </div>
       </div>
 
-      <div class="canvas-wrap">
-        <canvas id="photoCanvas" width="1080" height="1920"></canvas>
-      </div>
-
-      <div class="row">
-        <button class="primary" id="downloadPngBtn">Pobierz PNG</button>
-      </div>
+      <button class="primary" id="downloadPngBtn" style="width: 100%; margin-top: 6px;">Pobierz PNG</button>
     </section>
   </div>
+
+  <nav class="tabs" aria-label="Nawigacja">
+    <button class="tab active" data-tab="ideas">Pomysły</button>
+    <button class="tab" data-tab="radar">Radar</button>
+    <button class="tab" data-tab="photolab">Photo Lab</button>
+  </nav>
 
   <div class="modal" id="giftModal">
     <div class="modal-box">
       <span class="pill">Świąteczny drop</span>
       <h2 style="margin: 10px 0 8px;">Dla najlepszej osoby od marketingu ✦</h2>
-      <p class="muted" style="line-height: 1.5;">
-        Zrobione pod codzienne rolki, szybkie ujęcia i pilnowanie serii — żeby mniej dłubać, a więcej dowozić zasięgi.
+      <p class="muted" style="line-height: 1.55;">
+        Zrobione pod codzienne rolki, szybkie ujęcia na telefonie i pilnowanie serii — żeby mniej dłubać, a więcej dowozić zasięgi.
       </p>
-      <button class="primary" id="closeGift" style="width: 100%; margin-top: 8px;">Wejdź do studia</button>
+      <button class="primary" id="closeGift" style="width: 100%; margin-top: 10px;">Wejdź do studia</button>
     </div>
   </div>
 
@@ -321,7 +379,7 @@
 
       const rejectedCount = (state.rejectedHooks || []).length;
       document.getElementById('rerollInfo').textContent = rejectedCount
-        ? `Nie pasuje? Kliknij „Generuj pomysł” jeszcze raz bez ponownego wpisywania. (Odrzucone warianty: ${rejectedCount})`
+        ? `Nie pasuje? Kliknij „Generuj pomysł” jeszcze raz bez ponownego wpisywania. (Odrzucone: ${rejectedCount})`
         : 'Nie pasuje? Kliknij „Generuj pomysł” jeszcze raz bez ponownego wpisywania.';
     }
 
@@ -345,9 +403,7 @@
           saveState();
           renderRadar();
         };
-        div.querySelector('.remind-btn').onclick = () => {
-          downloadCalendarReminder(fmt, 6);
-        };
+        div.querySelector('.remind-btn').onclick = () => downloadCalendarReminder(fmt, 6);
         grid.appendChild(div);
       });
     }
@@ -360,6 +416,7 @@
         ['ideas', 'radar', 'photolab'].forEach((id) => {
           document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== t);
         });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
         if (t === 'radar') renderRadar();
         if (t === 'photolab') drawCanvas();
       };
