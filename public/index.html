@@ -392,15 +392,24 @@
 
     async function fetchTrends(force = false) {
       const reg = state.trendRegion === 'WORLD' ? 'WORLD' : 'PL';
+      const file = reg === 'WORLD' ? '/trends-world.json' : '/trends-pl.json';
       document.getElementById('trendList').innerHTML = '<div class="muted">Ładuję...</div>';
       try {
-        const res = await fetch(`/api/trends?region=${reg}${force ? '&force=1' : ''}`);
-        const data = await res.json();
-        renderTrendsData(data);
-      } catch {
-        document.getElementById('trendList').innerHTML = '<div class="err-text">Błąd /api/trends</div>';
-      }
-    }
+        if (!force) {
+          const staticRes = await fetch(`${file}?t=${Date.now()}`);
+          if (staticRes.ok) {
+            const data = await staticRes.json();
+            renderTrendsData(data);
+            return;
+          }
+        }
+    const res = await fetch(`/api/trends?region=${reg}${force ? '&force=1' : ''}`);
+    const data = await res.json();
+    renderTrendsData(data);
+  } catch {
+    document.getElementById('trendList').innerHTML = '<div class="err-text">Błąd ładowania trendów</div>';
+  }
+}
 
     function renderTrendsData(data) {
       const tList = document.getElementById('trendList');
