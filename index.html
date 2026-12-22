@@ -14,284 +14,183 @@
   />
   <link
     rel="apple-touch-icon"
+    sizes="180x180"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23ffffff'/%3E%3Cpath d='M40 38h29l19 76 19-76h29l-33 106H73L40 38z' fill='%23ff4fa3'/%3E%3C/svg%3E"
   />
   <style>
     :root {
-      --bg: #170a11;
-      --card: #24101a;
-      --card-2: #311624;
-      --border: #4d2238;
-      --text: #fff3f8;
-      --muted: #d1a7bc;
-      --accent: #ff4fa3;
-      --accent-2: #ff85c2;
-      --err: #ff5c7c;
-      --ok: #2ecc71;
-      --warn: #f1c40f;
-      --crit: #ff3b5c;
+      --bg: #170a11; --card: #24101a; --card-2: #311624; --border: #4d2238;
+      --text: #fff3f8; --muted: #d1a7bc; --accent: #ff4fa3; --accent-2: #ff85c2;
+      --err: #ff5c7c; --ok: #2ecc71; --warn: #f1c40f; --crit: #ff3b5c;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: radial-gradient(circle at top, #2d1120 0%, var(--bg) 65%);
-      color: var(--text);
-      min-height: 100dvh;
-      padding-bottom: calc(92px + env(safe-area-inset-bottom));
-      overflow-x: hidden;
+      color: var(--text); min-height: 100dvh;
+      padding-bottom: calc(92px + env(safe-area-inset-bottom)); overflow-x: hidden;
     }
-
-    .fx-layer {
-      position: fixed; inset: 0; pointer-events: none;
-      overflow: hidden; z-index: 5; display: none;
-    }
+    .fx-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; display: none; }
     body.holiday .fx-layer { display: block; }
     .fx-item {
       position: absolute; top: -40px; font-size: 20px; opacity: 0.72;
-      animation: fxFall linear infinite;
-      filter: drop-shadow(0 0 8px rgba(255, 133, 194, 0.35));
+      animation: fxFall linear infinite; filter: drop-shadow(0 0 8px rgba(255, 133, 194, 0.35));
     }
     @keyframes fxFall {
-      0% { transform: translateY(-40px) translateX(0) rotate(0deg); opacity: 0; }
+      0% { transform: translateY(-40px) rotate(0deg); opacity: 0; }
       12% { opacity: 0.78; }
       50% { transform: translateY(50dvh) translateX(18px) rotate(16deg); }
       88% { opacity: 0.72; }
       100% { transform: translateY(108dvh) translateX(-16px) rotate(-14deg); opacity: 0; }
     }
-
     .wrap {
       position: relative; z-index: 10; width: 100%; max-width: 540px;
       margin: 0 auto; padding: calc(12px + env(safe-area-inset-top)) 14px 24px;
     }
     @media (min-width: 680px) { .wrap { max-width: 760px; padding-top: 18px; } }
-    @media (min-width: 1100px) { .wrap { max-width: 620px; } }
-
     header {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 12px 14px; background: rgba(36, 16, 26, 0.9);
-      backdrop-filter: blur(12px);
+      padding: 12px 14px; background: rgba(36, 16, 26, 0.9); backdrop-filter: blur(12px);
       border: 1px solid var(--border); border-radius: 18px;
       position: sticky; top: calc(8px + env(safe-area-inset-top)); z-index: 25;
     }
-    .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 14px; letter-spacing: 0.3px; }
-    .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); flex-shrink: 0; }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 14px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
     .actions { display: flex; gap: 6px; }
-
     button, a.btn-link {
       background: var(--card-2); color: var(--text); border: 1px solid var(--border);
-      padding: 11px 14px; min-height: 44px; border-radius: 13px;
-      font-weight: 600; font-size: 14px; cursor: pointer;
-      text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+      padding: 11px 14px; min-height: 44px; border-radius: 13px; font-weight: 600; font-size: 14px;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
     }
-    button:active, a.btn-link:active { transform: scale(0.98); }
     button.primary, a.btn-link.primary { background: var(--accent); border-color: var(--accent); color: #1b0711; font-weight: 800; }
-    button.primary:hover, a.btn-link.primary:hover { background: var(--accent-2); }
     button.active-pill { border-color: var(--accent-2); color: var(--accent-2); background: rgba(255, 79, 163, 0.16); }
     button.small, a.btn-link.small { padding: 8px 10px; min-height: 36px; font-size: 12px; }
     button.danger { border-color: rgba(255, 92, 124, 0.5); color: #ff9ab0; }
-
     .tabs {
       position: fixed; left: 50%; transform: translateX(-50%);
-      bottom: calc(10px + env(safe-area-inset-bottom));
-      width: calc(100% - 24px); max-width: 540px;
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
-      padding: 6px; background: rgba(36, 16, 26, 0.96);
-      backdrop-filter: blur(14px);
+      bottom: calc(10px + env(safe-area-inset-bottom)); width: calc(100% - 24px); max-width: 540px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px;
+      background: rgba(36, 16, 26, 0.96); backdrop-filter: blur(14px);
       border: 1px solid var(--border); border-radius: 20px; z-index: 30;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.55);
     }
-    .tab { min-height: 46px; border-radius: 15px; border: 0; background: transparent; color: var(--muted); padding: 8px 6px; font-size: 12px; }
+    .tab { min-height: 46px; border-radius: 15px; border: 0; background: transparent; color: var(--muted); font-size: 12px; }
     .tab.active { background: var(--accent); color: #1b0711; font-weight: 800; }
-
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 20px; padding: 16px; margin-top: 12px;
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-top: 12px; }
     .stack { display: flex; flex-direction: column; gap: 10px; }
-    @media (min-width: 680px) {
-      .prompt-row { display: flex; gap: 10px; align-items: stretch; }
-      .prompt-row button { flex-shrink: 0; }
-    }
+    @media (min-width: 680px) { .prompt-row { display: flex; gap: 10px; } .prompt-row button { flex-shrink: 0; } }
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-
     input[type="text"], input[type="number"], select, input:not([type]) {
       background: var(--card-2); color: var(--text); border: 1px solid var(--border);
-      padding: 12px 13px; min-height: 46px; border-radius: 14px;
-      width: 100%; font-size: 16px;
+      padding: 12px 13px; min-height: 46px; border-radius: 14px; width: 100%; font-size: 16px;
     }
-    input:focus, select:focus { outline: none; border-color: var(--accent); }
-
     .series-picker { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
     @media (min-width: 680px) { .series-picker.has-new { grid-template-columns: 1fr 1fr auto; } }
-
     .checklist { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
-    .checklist li {
-      background: var(--card-2); border: 1px solid var(--border);
-      border-radius: 13px; padding: 11px 12px; display: flex; gap: 10px; align-items: flex-start;
-      font-size: 14px; line-height: 1.4;
-    }
-    .checklist input[type="checkbox"] { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); flex-shrink: 0; }
-
+    .checklist li { background: var(--card-2); border: 1px solid var(--border); border-radius: 13px; padding: 11px 12px; display: flex; gap: 10px; font-size: 14px; }
+    .checklist input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); }
     .radar-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 680px) { .radar-grid { grid-template-columns: repeat(2, 1fr); } }
-    .radar-item {
-      background: var(--card-2); border: 1px solid var(--border);
-      border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px;
-    }
-    .status-green { border-color: var(--ok); box-shadow: inset 0 0 0 1px rgba(46, 204, 113, 0.25); }
-    .status-yellow { border-color: var(--warn); box-shadow: inset 0 0 0 1px rgba(241, 196, 15, 0.22); }
-    .status-red { border-color: var(--crit); box-shadow: inset 0 0 0 1px rgba(255, 59, 92, 0.35); }
+    .radar-item { background: var(--card-2); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .status-green { border: 1px solid var(--ok); }
+    .status-yellow { border: 1px solid var(--warn); }
+    .status-red { border: 1px solid var(--crit); }
     .pct-badge { font-size: 12px; font-weight: 700; }
     .status-green .pct-badge { color: var(--ok); }
     .status-yellow .pct-badge { color: var(--warn); }
     .status-red .pct-badge { color: var(--crit); }
-
     .region-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-    .trend-list, .sound-list { display: grid; gap: 10px; }
-    .trend-card, .sound-card {
-      background: var(--card-2); border: 1px solid var(--border);
-      border-radius: 16px; padding: 13px; display: flex; flex-direction: column; gap: 8px;
-    }
+    .trend-list, .sound-list, .drama-list { display: grid; gap: 10px; }
+    .trend-card, .sound-card, .drama-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 16px; padding: 13px; display: flex; flex-direction: column; gap: 8px; }
     .sound-top { display: flex; flex-direction: column; gap: 10px; }
-    @media (min-width: 520px) {
-      .sound-top { flex-direction: row; justify-content: space-between; align-items: center; }
-    }
-
-    .dev-panel {
-      background: rgba(255, 79, 163, 0.08); border: 1px dashed var(--accent-2);
-      border-radius: 16px; padding: 12px; margin-bottom: 12px; display: none;
-    }
+    @media (min-width: 520px) { .sound-top { flex-direction: row; justify-content: space-between; align-items: center; } }
+    .dev-panel { background: rgba(255, 79, 163, 0.08); border: 1px dashed var(--accent-2); border-radius: 16px; padding: 12px; margin-bottom: 12px; display: none; }
     body.dev-mode .dev-panel { display: block; }
     .dev-only { display: none; }
     body.dev-mode .dev-only { display: inline-flex; }
-
     .muted { color: var(--muted); font-size: 13px; line-height: 1.4; }
-    .err-text { color: var(--err); font-size: 13px; word-break: break-word; }
-    .pill {
-      display: inline-block; padding: 4px 10px; border-radius: 999px;
-      background: rgba(255, 79, 163, 0.18); color: var(--accent-2); font-size: 12px; font-weight: 700;
-    }
-
-    .dropzone {
-      border: 1.5px dashed var(--border); border-radius: 16px; padding: 18px 14px;
-      text-align: center; cursor: pointer; background: var(--card-2); margin-bottom: 12px;
-    }
-    .dropzone.drag { border-color: var(--accent); }
-    .canvas-wrap {
-      display: flex; justify-content: center; background: #10060b;
-      border: 1px solid var(--border); border-radius: 16px; padding: 10px; margin: 12px 0;
-    }
+    .err-text { color: var(--err); font-size: 13px; }
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(255, 79, 163, 0.18); color: var(--accent-2); font-size: 12px; font-weight: 700; }
+    .dropzone { border: 1.5px dashed var(--border); border-radius: 16px; padding: 18px 14px; text-align: center; cursor: pointer; background: var(--card-2); margin-bottom: 12px; }
+    .canvas-wrap { display: flex; justify-content: center; background: #10060b; border: 1px solid var(--border); border-radius: 16px; padding: 10px; margin: 12px 0; }
     canvas { width: 100%; max-width: 390px; max-height: 440px; object-fit: contain; border-radius: 12px; }
-
     .sliders { display: grid; grid-template-columns: 1fr; gap: 9px; margin: 10px 0; }
     @media (min-width: 680px) { .sliders { grid-template-columns: repeat(2, 1fr); } }
     .slider-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; }
     .slider-box label { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-    .slider-box input[type="range"] { width: 100%; min-height: 28px; padding: 0; accent-color: var(--accent); }
-
+    .slider-box input[type="range"] { width: 100%; accent-color: var(--accent); }
     .toast {
       position: fixed; left: 50%; bottom: calc(78px + env(safe-area-inset-bottom));
-      transform: translate(-50%, 10px); background: rgba(36, 16, 26, 0.96);
-      color: var(--text); border: 1px solid var(--accent); border-radius: 999px;
-      padding: 9px 16px; font-size: 13px; font-weight: 600; opacity: 0;
-      pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 70; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      transform: translate(-50%, 10px); background: rgba(36, 16, 26, 0.96); color: var(--text);
+      border: 1px solid var(--accent); border-radius: 999px; padding: 9px 16px; font-size: 13px;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 70;
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-    .modal {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.82);
-      display: none; align-items: flex-end; justify-content: center; padding: 14px; z-index: 60;
-    }
-    @media (min-width: 680px) { .modal { align-items: center; } }
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.82); display: none; align-items: flex-end; justify-content: center; padding: 14px; z-index: 60; }
     .modal.open { display: flex; }
-    .modal-box {
-      max-width: 460px; width: 100%; background: var(--card);
-      border: 1px solid var(--accent); border-radius: 22px; padding: 22px;
-      margin-bottom: env(safe-area-inset-bottom);
-    }
+    .modal-box { max-width: 460px; width: 100%; background: var(--card); border: 1px solid var(--accent); border-radius: 22px; padding: 22px; }
     .hidden { display: none; }
   </style>
 </head>
 <body class="holiday">
   <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
-
   <div class="wrap">
     <header>
-      <div class="brand">
-        <span class="dot"></span>
-        <span>VIRAL KEBAB STUDIO</span>
-      </div>
+      <div class="brand"><span class="dot"></span><span>VIRAL KEBAB STUDIO</span></div>
       <div class="actions">
-        <button id="toggleHoliday" class="small active-pill" title="Serduszka i świąteczne dodatki">♡</button>
-        <button id="toggleDev" class="small" title="Tryb dewelopera">⚙</button>
+        <button id="toggleHoliday" class="small active-pill">♡</button>
+        <button id="toggleDev" class="small">⚙</button>
         <button id="openGift" class="small">Prezent</button>
       </div>
     </header>
 
     <section id="tab-ideas" class="card">
       <div class="stack prompt-row">
-        <input id="promptInput" type="text" placeholder="Np. trend teraz na tik toku, deszcz..." />
+        <input id="promptInput" type="text" placeholder="Np. trend teraz na tik toku..." />
         <button class="primary" id="genBtn">Generuj pomysł</button>
       </div>
-
       <div class="series-picker" id="seriesPicker">
-        <select id="seriesSelect" aria-label="Wybór serii dla TikToka"></select>
-        <input id="newSeriesFromIdeas" class="dev-only" type="text" placeholder="Nowa seria z poziomu pomysłów..." />
+        <select id="seriesSelect"></select>
+        <input id="newSeriesFromIdeas" class="dev-only" type="text" placeholder="Nowa seria..." />
         <button id="addSeriesFromIdeasBtn" class="small dev-only">+ Dodaj serię</button>
       </div>
-
-      <div class="muted" style="margin-top: 8px;" id="rerollInfo">
-        Nie pasuje? Kliknij „Generuj pomysł” jeszcze raz bez ponownego wpisywania.
-      </div>
-
-      <div id="ideaBox" style="margin-top: 16px;">
+      <div class="muted" style="margin-top:8px;" id="rerollInfo">Nie pasuje? Kliknij „Generuj pomysł” jeszcze raz.</div>
+      <div id="ideaBox" style="margin-top:16px;">
         <span class="pill" id="ideaFormat">AI</span>
-        <h2 id="ideaHook" style="margin: 10px 0 6px; font-size: 20px; line-height: 1.28;">Wpisz temat i kliknij „Generuj pomysł”.</h2>
+        <h2 id="ideaHook" style="margin:10px 0 6px;font-size:20px;">Wpisz temat i kliknij „Generuj pomysł”.</h2>
         <div class="muted" id="ideaMeta">Audio: — · CTA: —</div>
         <ul class="checklist" id="ideaShots"></ul>
         <div class="row">
           <button id="copyIdeaBtn">Kopiuj</button>
           <button id="markPostedBtn">Wrzucono dziś</button>
-          <button id="clearRejectedBtn" class="dev-only" title="Zapomnij odrzucone pomysły">Reset</button>
+          <button id="clearRejectedBtn" class="dev-only">Reset</button>
         </div>
-        <div class="muted" id="ideaSource" style="margin-top: 8px;"></div>
-        <div class="err-text" id="ideaError" style="margin-top: 8px;"></div>
+        <div class="muted" id="ideaSource" style="margin-top:8px;"></div>
+        <div class="err-text" id="ideaError" style="margin-top:8px;"></div>
       </div>
     </section>
 
     <section id="tab-radar" class="card hidden">
-      <div style="margin-bottom: 12px;">
-        <h3 style="margin: 0 0 4px;">Radar Serii</h3>
-        <div class="muted" id="radarLegend">Zielony: 0–29% · Żółty: 30–95% · Czerwony: 96–100%</div>
-      </div>
-
+      <div style="margin-bottom:12px;"><h3 style="margin:0;">Radar Serii</h3></div>
       <div class="dev-panel">
-        <div class="row" style="margin-bottom: 10px;">
-          <label class="muted" style="flex: 1;">
-            Dni cyklu serii:
-            <input id="seriesDaysInput" type="number" min="1" max="60" style="margin-top: 4px;" />
-          </label>
+        <div class="row" style="margin-bottom:10px;">
+          <label class="muted" style="flex:1;">Domyślne dni cyklu: <input id="seriesDaysInput" type="number" min="1" max="60" style="margin-top:4px;" /></label>
           <button id="saveDaysBtn" class="small primary">Zapisz dni</button>
         </div>
         <div class="row">
-          <input id="newSeriesRadarInput" type="text" placeholder="Nowy rodzaj serii..." style="flex: 1; min-width: 180px;" />
+          <input id="newSeriesRadarInput" type="text" placeholder="Nowy rodzaj serii..." style="flex:1;min-width:180px;" />
           <button id="addSeriesRadarBtn" class="small primary">Dodaj serię</button>
         </div>
       </div>
-
       <div class="radar-grid" id="radarGrid"></div>
     </section>
 
     <section id="tab-photolab" class="card hidden">
       <div class="dropzone" id="dropzone">
         <strong>Wrzuć zdjęcie kebaba / boxa</strong>
-        <div class="muted">Dotknij, żeby wybrać z telefonu, albo przeciągnij plik</div>
+        <div class="muted">Dotknij, żeby wybrać z telefonu</div>
         <input type="file" id="photoInput" accept="image/*" class="hidden" />
       </div>
-
-      <div class="row" style="justify-content: space-between;">
+      <div class="row" style="justify-content:space-between;">
         <div class="row">
           <button data-preset="reset" class="small active-pill">Reset</button>
           <button data-preset="night" class="small">Nocny Vibe</button>
@@ -299,27 +198,22 @@
           <button data-preset="clean" class="small">Clean</button>
         </div>
         <div class="row">
-          <button data-ratio="9:16" class="small active-pill">9:16</button>
-          <button data-ratio="4:5" class="small">4:5</button>
-          <button data-ratio="1:1" class="small">1:1</button>
+          <button data-ratio="9:16" class="small active-pill">9:16 (TikTok / Reels)</button>
+          <button data-ratio="4:5" class="small">4:5 (IG / FB)</button>
+          <button data-ratio="1:1" class="small">1:1 (Feed)</button>
         </div>
       </div>
-
-      <div class="canvas-wrap">
-        <canvas id="photoCanvas" width="1080" height="1920"></canvas>
-      </div>
-
+      <div class="canvas-wrap"><canvas id="photoCanvas" width="1080" height="1920"></canvas></div>
       <div class="sliders">
-        <div class="slider-box"><label><span>Kadr poziomo (X)</span><span id="v-posX">50%</span></label><input type="range" id="posX" min="0" max="100" value="50" /></div>
-        <div class="slider-box"><label><span>Kadr pionowo (Y)</span><span id="v-posY">50%</span></label><input type="range" id="posY" min="0" max="100" value="50" /></div>
+        <div class="slider-box"><label><span>Kadr X</span><span id="v-posX">50%</span></label><input type="range" id="posX" min="0" max="100" value="50" /></div>
+        <div class="slider-box"><label><span>Kadr Y</span><span id="v-posY">50%</span></label><input type="range" id="posY" min="0" max="100" value="50" /></div>
         <div class="slider-box"><label><span>Jasność</span><span id="v-brightness">100%</span></label><input type="range" id="brightness" min="70" max="135" value="100" /></div>
         <div class="slider-box"><label><span>Kontrast</span><span id="v-contrast">100%</span></label><input type="range" id="contrast" min="75" max="145" value="100" /></div>
         <div class="slider-box"><label><span>Nasycenie</span><span id="v-saturate">100%</span></label><input type="range" id="saturate" min="60" max="160" value="100" /></div>
         <div class="slider-box"><label><span>Ciepło</span><span id="v-warmth">0</span></label><input type="range" id="warmth" min="-25" max="35" value="0" /></div>
         <div class="slider-box"><label><span>Winieta</span><span id="v-vignette">25%</span></label><input type="range" id="vignette" min="0" max="75" value="25" /></div>
       </div>
-
-      <button class="primary" id="downloadPngBtn" style="width: 100%; margin-top: 6px;">Pobierz PNG</button>
+      <button class="primary" id="downloadPngBtn" style="width:100%;margin-top:6px;">Pobierz PNG</button>
     </section>
 
     <section id="tab-trends" class="card hidden">
@@ -327,63 +221,50 @@
         <button id="regionPL" class="active-pill">🇵🇱 Polska</button>
         <button id="regionWORLD">🌍 Świat</button>
       </div>
-
-      <h3 style="margin: 0 0 8px;">Trendy w internecie i na TikToku</h3>
+      <h3 style="margin:0 0 8px;">TOP 5 trendów</h3>
       <div class="trend-list" id="trendList"></div>
-
-      <h3 style="margin: 18px 0 8px;">Popularne piosenki i dźwięki</h3>
+      <h3 style="margin:18px 0 8px;">TOP 5 dźwięków</h3>
       <div class="sound-list" id="soundList"></div>
+      <h3 style="margin:18px 0 8px;">Afery i dramy (PL)</h3>
+      <div class="drama-list" id="dramaList"></div>
     </section>
   </div>
 
-  <nav class="tabs" aria-label="Nawigacja">
+  <nav class="tabs">
     <button class="tab active" data-tab="ideas">Pomysły</button>
     <button class="tab" data-tab="radar">Radar</button>
     <button class="tab" data-tab="photolab">Photo Lab</button>
     <button class="tab" data-tab="trends">Trendy</button>
   </nav>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
+  <div class="toast" id="toast"></div>
   <div class="modal" id="giftModal">
     <div class="modal-box">
       <span class="pill">Świąteczny drop</span>
-      <h2 style="margin: 10px 0 8px;">Dla najlepszej osoby od marketingu ✦</h2>
-      <p class="muted" style="line-height: 1.55;">
-        Zrobione pod codzienne rolki, szybkie ujęcia na telefonie i pilnowanie serii — żeby mniej dłubać, a więcej dowozić zasięgi.
-      </p>
-      <button class="primary" id="closeGift" style="width: 100%; margin-top: 10px;">Wejdź do studia</button>
+      <h2 style="margin:10px 0 8px;">Dla najlepszej osoby od marketingu ✦</h2>
+      <p class="muted">Codzienne rolki, szybkie ujęcia i pilnowanie serii bez zbędnego dłubania.</p>
+      <button class="primary" id="closeGift" style="width:100%;margin-top:10px;">Wejdź do studia</button>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'vk_studio_v7';
-    const DEFAULT_SERIES = [
-      'POV w kolejce', 'Test smaku / Sosy', 'Waga & Cena',
-      'Kuchnia ASMR', 'Komentarz → Wideo', 'Nowość / Drop'
-    ];
-
+    const STORAGE_KEY = 'vk_studio_v8';
+    const DEFAULT_SERIES = ['POV w kolejce', 'Test smaku / Sosy', 'Waga & Cena', 'Kuchnia ASMR', 'Komentarz → Wideo', 'Nowość / Drop'];
     const defaultState = {
-      giftSeen: false, holiday: true, devMode: false, seriesDays: 6,
-      seriesList: [...DEFAULT_SERIES], selectedSeries: DEFAULT_SERIES[0],
-      trendRegion: 'PL', lastPosted: {}, promptText: 'trend teraz na tik toku',
-      lastPromptUsed: '', rejectedHooks: [], rerollCount: 0,
-      currentIdea: null, currentSource: 'brak', lastError: ''
+      giftSeen: false, holiday: true, devMode: false, seriesDays: 6, seriesDaysMap: {},
+      seriesList: [...DEFAULT_SERIES], selectedSeries: DEFAULT_SERIES[0], trendRegion: 'PL',
+      lastPosted: {}, promptText: 'trend teraz na tik toku', lastPromptUsed: '',
+      rejectedHooks: [], rerollCount: 0, currentIdea: null, currentSource: 'brak', lastError: ''
     };
-
     function loadState() {
       try {
         const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
         const seriesList = Array.isArray(p.seriesList) && p.seriesList.length ? p.seriesList : [...DEFAULT_SERIES];
-        return {
-          ...defaultState, ...p, seriesList,
-          selectedSeries: seriesList.includes(p.selectedSeries) ? p.selectedSeries : seriesList[0],
-          trendRegion: p.trendRegion === 'WORLD' ? 'WORLD' : 'PL'
-        };
+        return { ...defaultState, ...p, seriesList, seriesDaysMap: p.seriesDaysMap || {}, selectedSeries: seriesList.includes(p.selectedSeries) ? p.selectedSeries : seriesList[0] };
       } catch { return { ...defaultState }; }
     }
     let state = loadState();
-    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    const saveState = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const getSeriesDays = (fmt) => Math.max(1, Number(state.seriesDaysMap?.[fmt] ?? state.seriesDays) || 6);
 
     function initFx() {
       const layer = document.getElementById('fxLayer');
@@ -391,434 +272,257 @@
       layer.innerHTML = '';
       for (let i = 0; i < 18; i++) {
         const el = document.createElement('span');
-        el.className = 'fx-item';
-        el.textContent = glyphs[i % glyphs.length];
-        el.style.left = `${(i * 5.7) % 98}%`;
-        el.style.animationDuration = `${7 + (i % 6) * 1.6}s`;
-        el.style.animationDelay = `${-(i * 1.3)}s`;
-        el.style.fontSize = `${16 + (i % 4) * 4}px`;
-        layer.appendChild(el);
+        el.className = 'fx-item'; el.textContent = glyphs[i % glyphs.length];
+        el.style.left = `${(i * 5.7) % 98}%`; el.style.animationDuration = `${7 + (i % 6) * 1.6}s`;
+        el.style.animationDelay = `${-(i * 1.3)}s`; layer.appendChild(el);
       }
     }
-
     let toastTimer = null;
     function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 1700);
+      const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 1700);
     }
-
-    function flashButton(btn, label, ms = 1400) {
-      if (!btn) return;
-      const prev = btn.dataset.origLabel || btn.textContent;
-      btn.dataset.origLabel = prev;
-      btn.textContent = label;
-      clearTimeout(btn._flashTimer);
-      btn._flashTimer = setTimeout(() => { btn.textContent = prev; }, ms);
-    }
-
     function switchTab(t) {
       document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === t));
-      ['ideas', 'radar', 'photolab', 'trends'].forEach((id) => {
-        document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== t);
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      ['ideas', 'radar', 'photolab', 'trends'].forEach((id) => document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== t));
       if (t === 'radar') renderRadar();
       if (t === 'photolab') drawCanvas();
       if (t === 'trends') renderTrends();
     }
+    document.querySelectorAll('.tab').forEach((b) => { b.onclick = () => switchTab(b.dataset.tab); });
 
-    document.querySelectorAll('.tab').forEach((btn) => {
-      btn.onclick = () => switchTab(btn.dataset.tab);
-    });
-
-    function daysSince(iso) {
-      if (!iso) return null;
-      return Math.max(0, (Date.now() - new Date(iso).getTime()) / 86400000);
-    }
-    function seriesProgressPct(iso) {
-      const days = Math.max(1, Number(state.seriesDays) || 6);
-      const elapsed = daysSince(iso);
+    const daysSince = (iso) => iso ? Math.max(0, (Date.now() - new Date(iso).getTime()) / 86400000) : null;
+    function seriesProgressPct(fmt) {
+      const elapsed = daysSince(state.lastPosted[fmt]);
       if (elapsed === null) return 100;
-      return Math.min(100, Math.round((elapsed / days) * 100));
+      return Math.min(100, Math.round((elapsed / getSeriesDays(fmt)) * 100));
     }
-    function colorClassForPct(pct) {
-      if (pct <= 29) return 'status-green';
-      if (pct <= 95) return 'status-yellow';
-      return 'status-red';
-    }
+    const colorClassForPct = (pct) => pct <= 29 ? 'status-green' : pct <= 95 ? 'status-yellow' : 'status-red';
 
     function syncSeriesSelect() {
       const sel = document.getElementById('seriesSelect');
       sel.innerHTML = '';
-      state.seriesList.forEach((name) => {
-        const opt = document.createElement('option');
-        opt.value = name; opt.textContent = name;
-        if (name === state.selectedSeries) opt.selected = true;
-        sel.appendChild(opt);
+      state.seriesList.forEach((n) => {
+        const o = document.createElement('option'); o.value = n; o.textContent = n;
+        if (n === state.selectedSeries) o.selected = true; sel.appendChild(o);
       });
       document.getElementById('seriesPicker').classList.toggle('has-new', state.devMode);
     }
-
     function addSeries(name) {
-      const clean = String(name || '').trim();
-      if (!clean) return;
+      const clean = String(name || '').trim(); if (!clean) return;
       if (!state.seriesList.includes(clean)) state.seriesList.push(clean);
-      state.selectedSeries = clean;
-      saveState(); syncSeriesSelect(); renderRadar();
-      showToast(`Dodano serię: ${clean}`);
+      state.selectedSeries = clean; saveState(); syncSeriesSelect(); renderRadar(); showToast(`Dodano: ${clean}`);
     }
-
     function removeSeries(name) {
-      if (state.seriesList.length <= 1) { showToast('Musi zostać co najmniej 1 seria'); return; }
+      if (state.seriesList.length <= 1) return;
       state.seriesList = state.seriesList.filter((s) => s !== name);
-      delete state.lastPosted[name];
+      delete state.lastPosted[name]; delete state.seriesDaysMap[name];
       if (state.selectedSeries === name) state.selectedSeries = state.seriesList[0];
       saveState(); syncSeriesSelect(); renderRadar();
-      showToast(`Usunięto serię: ${name}`);
     }
-
     function downloadCalendarReminder(fmt) {
-      const daysAhead = Math.max(1, Number(state.seriesDays) || 6);
-      const target = new Date(Date.now() + daysAhead * 86400000);
-      target.setHours(12, 0, 0, 0);
+      const daysAhead = getSeriesDays(fmt);
+      const target = new Date(Date.now() + daysAhead * 86400000); target.setHours(12, 0, 0, 0);
       const pad = (n) => String(n).padStart(2, '0');
-      const fmtDate = (d) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
-      const end = new Date(target.getTime() + 30 * 60000);
-      const ics = [
-        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Viral Kebab Studio//PL', 'BEGIN:VEVENT',
-        `UID:${Date.now()}@viralkebab`, `DTSTAMP:${fmtDate(new Date())}`,
-        `DTSTART:${fmtDate(target)}`, `DTEND:${fmtDate(end)}`,
-        `SUMMARY:Viral Kebab — czas na serię: ${fmt}`,
-        `DESCRIPTION:Minęło ${daysAhead} dni cyklu tej serii.`,
-        'BEGIN:VALARM', 'TRIGGER:-PT0M', 'ACTION:DISPLAY',
-        `DESCRIPTION:Przypomnienie: ${fmt}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'
-      ].join('\r\n');
+      const f = (d) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+      const ics = ['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT',`UID:${Date.now()}@vk`,`DTSTAMP:${f(new Date())}`,`DTSTART:${f(target)}`,`DTEND:${f(new Date(target.getTime()+1800000))}`,`SUMMARY:Viral Kebab — ${fmt}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
-      a.download = `przypomnienie-${fmt.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics`;
-      a.click();
-      showToast(`Pobrano alert za ${daysAhead} dni`);
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+      a.download = `alert-${fmt.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics`; a.click();
     }
 
     function renderIdea() {
-      const idea = state.currentIdea;
-      const ul = document.getElementById('ideaShots');
-      ul.innerHTML = '';
+      const idea = state.currentIdea, ul = document.getElementById('ideaShots'); ul.innerHTML = '';
       if (!idea) {
-        document.getElementById('ideaFormat').textContent = state.selectedSeries || 'AI';
+        document.getElementById('ideaFormat').textContent = state.selectedSeries;
         document.getElementById('ideaHook').textContent = 'Wpisz temat i kliknij „Generuj pomysł”.';
         document.getElementById('ideaMeta').textContent = 'Audio: — · CTA: —';
-        document.getElementById('ideaSource').textContent = '';
       } else {
         document.getElementById('ideaFormat').textContent = state.selectedSeries || idea.format || 'Pomysł';
         document.getElementById('ideaHook').textContent = idea.hook || '';
         document.getElementById('ideaMeta').textContent = `Audio: ${idea.audio || '—'} · CTA: ${idea.cta || '—'}`;
-        document.getElementById('ideaSource').textContent = `Źródło: ${state.currentSource || 'AI'}`;
         (idea.shots || []).forEach((s, i) => {
           const li = document.createElement('li');
-          li.innerHTML = `<input type="checkbox" id="shot-${i}" /> <label for="shot-${i}">${s}</label>`;
+          li.innerHTML = `<input type="checkbox" id="s-${i}" /><label for="s-${i}">${s}</label>`;
           ul.appendChild(li);
         });
       }
+      document.getElementById('ideaSource').textContent = state.currentSource ? `Źródło: ${state.currentSource}` : '';
       document.getElementById('ideaError').textContent = state.lastError ? `Błąd AI: ${state.lastError}` : '';
-      const rejectedCount = (state.rejectedHooks || []).length;
-      document.getElementById('rerollInfo').textContent = (state.devMode && rejectedCount)
-        ? `Nie pasuje? Kliknij „Generuj pomysł” jeszcze raz bez ponownego wpisywania. (Odrzucone: ${rejectedCount})`
-        : 'Nie pasuje? Kliknij „Generuj pomysł” jeszcze raz bez ponownego wpisywania.';
     }
 
     function renderRadar() {
-      const days = Math.max(1, Number(state.seriesDays) || 6);
-      document.getElementById('seriesDaysInput').value = days;
-      document.getElementById('radarLegend').textContent = `Cykl: ${days} dni · Zielony: 0–29% · Żółty: 30–95% · Czerwony: 96–100%`;
-      const grid = document.getElementById('radarGrid');
-      grid.innerHTML = '';
+      document.getElementById('seriesDaysInput').value = state.seriesDays;
+      const grid = document.getElementById('radarGrid'); grid.innerHTML = '';
       state.seriesList.forEach((fmt) => {
+        const days = getSeriesDays(fmt);
         const elapsed = daysSince(state.lastPosted[fmt]);
-        const pct = seriesProgressPct(state.lastPosted[fmt]);
+        const pct = seriesProgressPct(fmt);
         const div = document.createElement('div');
         div.className = `radar-item ${colorClassForPct(pct)}`;
         div.innerHTML = `
-          <div class="row" style="justify-content: space-between;">
-            <strong>${fmt}</strong><span class="pct-badge">${pct}%</span>
-          </div>
-          <span class="muted">${elapsed === null ? 'Jeszcze nie wrzucano' : `Ostatnio: ${Math.floor(elapsed)} dni temu`}</span>
+          <div class="row" style="justify-content:space-between;"><strong>${fmt}</strong><span class="pct-badge">${pct}%</span></div>
+          <span class="muted">${elapsed === null ? 'Jeszcze nie wrzucano' : `Ostatnio: ${Math.floor(elapsed)} dni temu`} · Alert: ${days} dni</span>
+          ${state.devMode ? `<div class="row"><input type="number" min="1" max="60" value="${days}" class="days-inp" style="width:90px;min-height:36px;padding:6px 10px;" /><button class="small save-series-days">Ustaw dni</button></div>` : ''}
           <button class="posted-btn">Wrzucono dziś</button>
           <button class="small remind-btn">Alert za ${days} dni (Kalendarz)</button>
           ${state.devMode ? '<button class="small danger del-btn">Usuń serię</button>' : ''}
         `;
-        div.querySelector('.posted-btn').onclick = (e) => {
-          state.lastPosted[fmt] = new Date().toISOString();
-          state.selectedSeries = fmt;
-          saveState(); syncSeriesSelect(); renderRadar();
-          flashButton(e.currentTarget, 'Zapisano ✓');
-          showToast(`Wrzucono dziś: ${fmt}`);
+        const saveBtn = div.querySelector('.save-series-days');
+        if (saveBtn) saveBtn.onclick = () => {
+          const val = Math.min(60, Math.max(1, Number(div.querySelector('.days-inp').value) || 6));
+          state.seriesDaysMap[fmt] = val; saveState(); renderRadar(); showToast(`${fmt}: ${val} dni`);
         };
+        div.querySelector('.posted-btn').onclick = () => { state.lastPosted[fmt] = new Date().toISOString(); state.selectedSeries = fmt; saveState(); syncSeriesSelect(); renderRadar(); };
         div.querySelector('.remind-btn').onclick = () => downloadCalendarReminder(fmt);
-        const del = div.querySelector('.del-btn');
-        if (del) del.onclick = () => removeSeries(fmt);
+        const del = div.querySelector('.del-btn'); if (del) del.onclick = () => removeSeries(fmt);
         grid.appendChild(div);
       });
     }
 
+    function openTikTokApp(appUrl, webUrl) {
+      const start = Date.now();
+      window.location.href = appUrl;
+      setTimeout(() => { if (Date.now() - start < 1800) window.location.href = webUrl; }, 900);
+    }
+
     async function fetchTrends(force = false) {
       const reg = state.trendRegion === 'WORLD' ? 'WORLD' : 'PL';
-      const tList = document.getElementById('trendList');
-      const sList = document.getElementById('soundList');
-      tList.innerHTML = '<div class="muted">Sprawdzam aktualne trendy...</div>';
-      sList.innerHTML = '';
-
+      document.getElementById('trendList').innerHTML = '<div class="muted">Ładuję...</div>';
       try {
         const res = await fetch(`/api/trends?region=${reg}${force ? '&force=1' : ''}`);
         const data = await res.json();
         renderTrendsData(data);
-        if (force) showToast('Trendy odświeżone');
       } catch {
-        tList.innerHTML = '<div class="err-text">Nie udało się pobrać trendów z /api/trends.</div>';
+        document.getElementById('trendList').innerHTML = '<div class="err-text">Błąd /api/trends</div>';
       }
     }
 
     function renderTrendsData(data) {
       const tList = document.getElementById('trendList');
       const sList = document.getElementById('soundList');
+      const dList = document.getElementById('dramaList');
       const updated = data?.updatedAt ? new Date(data.updatedAt).toLocaleString('pl-PL') : '—';
-
-      tList.innerHTML = `<div class="muted" style="margin-bottom:4px;">Odświeżanie co 24h · Ostatnio: ${updated} · <button class="small" id="forceTrendsBtn">Odśwież teraz</button></div>`;
+      tList.innerHTML = `<div class="muted">Odświeżanie 6:00 · Ostatnio: ${updated} · <button class="small" id="forceTrendsBtn">Odśwież teraz</button></div>`;
       document.getElementById('forceTrendsBtn').onclick = () => fetchTrends(true);
 
-      (data?.trends || []).forEach((tr) => {
-        const card = document.createElement('div');
-        card.className = 'trend-card';
-        const q = encodeURIComponent(tr.query || tr.prompt || tr.title || '');
-        card.innerHTML = `
-          <strong>${tr.title || ''}</strong>
-          <div class="muted">${tr.note || ''}</div>
-          <div class="row">
-            <a class="btn-link small primary" target="_blank" rel="noopener" href="https://www.tiktok.com/search?q=${q}">Szukaj na TikToku</a>
-            <button class="small use-trend-btn">Użyj jako impuls</button>
-          </div>
-        `;
-        card.querySelector('.use-trend-btn').onclick = () => {
-          document.getElementById('promptInput').value = tr.query || tr.prompt || tr.title || '';
-          switchTab('ideas');
-          document.getElementById('genBtn').click();
-        };
+      (data?.trends || []).slice(0, 5).forEach((tr) => {
+        const card = document.createElement('div'); card.className = 'trend-card';
+        const q = encodeURIComponent(tr.query || tr.title || '');
+        card.innerHTML = `<strong>${tr.title}</strong><div class="muted">${tr.note || ''}</div><div class="row"><a class="btn-link small primary" target="_blank" rel="noopener" href="https://www.tiktok.com/search?q=${q}">TikTok</a><button class="small use-trend-btn">Użyj jako impuls</button></div>`;
+        card.querySelector('.use-trend-btn').onclick = () => { document.getElementById('promptInput').value = tr.query || tr.title; switchTab('ideas'); document.getElementById('genBtn').click(); };
         tList.appendChild(card);
       });
 
       sList.innerHTML = '';
-      (data?.sounds || []).forEach((snd) => {
+      (data?.sounds || []).slice(0, 5).forEach((snd) => {
         const links = snd.links || {};
-        const card = document.createElement('div');
-        card.className = 'sound-card';
-        card.innerHTML = `
-          <div class="sound-top">
-            <div>
-              <strong>${snd.title || ''}</strong>
-              <div class="muted">${snd.tag || 'TikTok'}</div>
-            </div>
-            <div class="row">
-              ${links.tiktok ? `<a class="btn-link small" target="_blank" rel="noopener" href="${links.tiktok}">TikTok</a>` : ''}
-              ${links.youtube ? `<a class="btn-link small" target="_blank" rel="noopener" href="${links.youtube}">YT</a>` : ''}
-              ${links.spotify ? `<a class="btn-link small" target="_blank" rel="noopener" href="${links.spotify}">Spotify</a>` : ''}
-            </div>
-          </div>
-        `;
+        const card = document.createElement('div'); card.className = 'sound-card';
+        card.innerHTML = `<div class="sound-top"><div><strong>${snd.title}</strong><div class="muted">${snd.tag || ''}</div></div><div class="row"><button class="small primary tt-app-btn">Aplikacja TikTok</button>${links.youtube ? `<a class="btn-link small" target="_blank" rel="noopener" href="${links.youtube}">YT</a>` : ''}${links.spotify ? `<a class="btn-link small" target="_blank" rel="noopener" href="${links.spotify}">Spotify</a>` : ''}</div></div>`;
+        card.querySelector('.tt-app-btn').onclick = () => openTikTokApp(links.tiktokApp || 'snssdk1233://', links.tiktokWeb || 'https://www.tiktok.com/');
         sList.appendChild(card);
+      });
+
+      dList.innerHTML = '';
+      (data?.dramas || []).forEach((dr) => {
+        const card = document.createElement('div'); card.className = 'drama-card';
+        card.innerHTML = `<strong>${dr.title}</strong><div class="muted">${dr.note || ''}</div><button class="small primary drama-btn">Wymyśl TikToka (bezpiecznie)</button>`;
+        card.querySelector('.drama-btn').onclick = () => {
+          const safePrompt = `Bezpieczny TikTok bez hejtu, pomówień i ryzyka cancela (z dystansem i humorem marki): ${dr.safeTopic || dr.title}`;
+          document.getElementById('promptInput').value = safePrompt;
+          switchTab('ideas'); document.getElementById('genBtn').click();
+        };
+        dList.appendChild(card);
       });
     }
 
     function renderTrends() {
-      const reg = state.trendRegion === 'WORLD' ? 'WORLD' : 'PL';
-      document.getElementById('regionPL').classList.toggle('active-pill', reg === 'PL');
-      document.getElementById('regionWORLD').classList.toggle('active-pill', reg === 'WORLD');
+      document.getElementById('regionPL').classList.toggle('active-pill', state.trendRegion === 'PL');
+      document.getElementById('regionWORLD').classList.toggle('active-pill', state.trendRegion === 'WORLD');
       fetchTrends(false);
     }
-
     document.getElementById('regionPL').onclick = () => { state.trendRegion = 'PL'; saveState(); renderTrends(); };
     document.getElementById('regionWORLD').onclick = () => { state.trendRegion = 'WORLD'; saveState(); renderTrends(); };
-
     document.getElementById('seriesSelect').onchange = (e) => { state.selectedSeries = e.target.value; saveState(); renderIdea(); };
-    document.getElementById('addSeriesFromIdeasBtn').onclick = () => {
-      const inp = document.getElementById('newSeriesFromIdeas'); addSeries(inp.value); inp.value = '';
-    };
-    document.getElementById('addSeriesRadarBtn').onclick = () => {
-      const inp = document.getElementById('newSeriesRadarInput'); addSeries(inp.value); inp.value = '';
-    };
-    document.getElementById('saveDaysBtn').onclick = () => {
-      const val = Math.min(60, Math.max(1, Number(document.getElementById('seriesDaysInput').value) || 6));
-      state.seriesDays = val; saveState(); renderRadar(); showToast(`Ustawiono cykl: ${val} dni`);
-    };
+    document.getElementById('addSeriesFromIdeasBtn').onclick = () => { const i = document.getElementById('newSeriesFromIdeas'); addSeries(i.value); i.value = ''; };
+    document.getElementById('addSeriesRadarBtn').onclick = () => { const i = document.getElementById('newSeriesRadarInput'); addSeries(i.value); i.value = ''; };
+    document.getElementById('saveDaysBtn').onclick = () => { state.seriesDays = Math.min(60, Math.max(1, Number(document.getElementById('seriesDaysInput').value) || 6)); saveState(); renderRadar(); showToast('Zapisano'); };
 
-    const promptInput = document.getElementById('promptInput');
-    promptInput.value = state.promptText || '';
-
+    const promptInput = document.getElementById('promptInput'); promptInput.value = state.promptText || '';
     document.getElementById('genBtn').onclick = async () => {
       const typed = promptInput.value.trim();
-      const sameTopic = typed === (state.lastPromptUsed || '');
-      if (sameTopic && state.currentIdea?.hook) {
+      if (typed === state.lastPromptUsed && state.currentIdea?.hook) {
         state.rejectedHooks = [...(state.rejectedHooks || []), state.currentIdea.hook].slice(-25);
         state.rerollCount = (state.rerollCount || 0) + 1;
       } else state.rerollCount = 0;
-
       state.promptText = typed; state.lastPromptUsed = typed; state.lastError = '';
-      const days = Math.max(1, Number(state.seriesDays) || 6);
-      const recentFormats = Object.entries(state.lastPosted || {})
-        .filter(([, iso]) => { const d = daysSince(iso); return d !== null && d <= Math.ceil(days * 0.5); })
-        .map(([k]) => k);
-
-      const btn = document.getElementById('genBtn');
-      btn.disabled = true; btn.textContent = 'Myślę...';
+      const btn = document.getElementById('genBtn'); btn.disabled = true; btn.textContent = 'Myślę...';
       try {
         const res = await fetch('/api/ideas', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            promptText: typed, selectedSeries: state.selectedSeries,
-            rejectedHooks: state.rejectedHooks || [], recentFormats, rerollCount: state.rerollCount || 0
-          })
+          body: JSON.stringify({ promptText: typed, selectedSeries: state.selectedSeries, rejectedHooks: state.rejectedHooks, rerollCount: state.rerollCount })
         });
         const data = await res.json().catch(() => ({}));
-        if (res.ok && data?.idea?.hook) {
-          state.currentIdea = data.idea;
-          state.currentSource = data.model ? `AI (${data.model})` : 'AI (/api/ideas)';
-          state.lastError = '';
-        } else state.lastError = data?.error || `HTTP ${res.status}`;
-      } catch (err) { state.lastError = err?.message || 'Błąd połączenia z /api/ideas'; }
+        if (res.ok && data?.idea?.hook) { state.currentIdea = data.idea; state.currentSource = data.model || 'AI'; }
+        else state.lastError = data?.error || `HTTP ${res.status}`;
+      } catch (e) { state.lastError = e?.message || 'Błąd'; }
       finally { btn.disabled = false; btn.textContent = 'Generuj pomysł'; saveState(); renderIdea(); }
     };
-
-    document.getElementById('clearRejectedBtn').onclick = (e) => {
-      state.rejectedHooks = []; state.rerollCount = 0; saveState(); renderIdea();
-      flashButton(e.currentTarget, 'Zresetowano ✓'); showToast('Warianty zresetowane');
+    document.getElementById('clearRejectedBtn').onclick = () => { state.rejectedHooks = []; state.rerollCount = 0; saveState(); renderIdea(); };
+    document.getElementById('copyIdeaBtn').onclick = async () => {
+      if (!state.currentIdea) return;
+      await navigator.clipboard?.writeText(`${state.currentIdea.hook}\n${(state.currentIdea.shots || []).join('\n')}`).catch(() => {});
+      showToast('Skopiowano');
     };
-
-    document.getElementById('copyIdeaBtn').onclick = async (e) => {
-      const idea = state.currentIdea;
-      if (!idea) { showToast('Najpierw wygeneruj pomysł'); return; }
-      const text = [
-        `[${state.selectedSeries || idea.format || 'Pomysł'}] ${idea.hook || ''}`,
-        `Audio: ${idea.audio || '—'}`, 'Ujęcia:',
-        ...(idea.shots || []).map((s, i) => `${i + 1}. ${s}`), `CTA: ${idea.cta || '—'}`
-      ].join('\n');
-      try { await navigator.clipboard.writeText(text); } catch {}
-      flashButton(e.currentTarget, 'Skopiowano ✓'); showToast('Scenariusz skopiowany');
-    };
-
-    document.getElementById('markPostedBtn').onclick = (e) => {
-      const fmt = state.selectedSeries || state.seriesList[0];
-      state.lastPosted[fmt] = new Date().toISOString(); saveState(); renderRadar();
-      flashButton(e.currentTarget, 'Zapisano ✓'); showToast(`Wrzucono dziś: ${fmt}`);
-    };
-
-    document.getElementById('toggleHoliday').onclick = (e) => {
-      state.holiday = !state.holiday; document.body.classList.toggle('holiday', state.holiday);
-      e.currentTarget.classList.toggle('active-pill', state.holiday); saveState();
-      showToast(state.holiday ? 'Animacja włączona' : 'Animacja wyłączona');
-    };
-
-    document.getElementById('toggleDev').onclick = (e) => {
-      state.devMode = !state.devMode; document.body.classList.toggle('dev-mode', state.devMode);
-      e.currentTarget.classList.toggle('active-pill', state.devMode); saveState();
-      syncSeriesSelect(); renderIdea(); renderRadar();
-      showToast(state.devMode ? 'Tryb dewelopera: ON' : 'Tryb dewelopera: OFF');
-    };
-
+    document.getElementById('markPostedBtn').onclick = () => { state.lastPosted[state.selectedSeries] = new Date().toISOString(); saveState(); renderRadar(); showToast('Zapisano'); };
+    document.getElementById('toggleHoliday').onclick = (e) => { state.holiday = !state.holiday; document.body.classList.toggle('holiday', state.holiday); e.currentTarget.classList.toggle('active-pill', state.holiday); saveState(); };
+    document.getElementById('toggleDev').onclick = (e) => { state.devMode = !state.devMode; document.body.classList.toggle('dev-mode', state.devMode); e.currentTarget.classList.toggle('active-pill', state.devMode); saveState(); syncSeriesSelect(); renderRadar(); };
     const modal = document.getElementById('giftModal');
     document.getElementById('openGift').onclick = () => modal.classList.add('open');
     document.getElementById('closeGift').onclick = () => { state.giftSeen = true; saveState(); modal.classList.remove('open'); };
 
-    // Photo Lab
-    const canvas = document.getElementById('photoCanvas');
-    const ctx = canvas.getContext('2d');
+    const canvas = document.getElementById('photoCanvas'), ctx = canvas.getContext('2d');
     let loadedImg = null, currentRatio = '9:16';
     const RATIOS = { '9:16': [1080, 1920], '4:5': [1080, 1350], '1:1': [1080, 1080] };
     const sliders = ['posX', 'posY', 'brightness', 'contrast', 'saturate', 'warmth', 'vignette'];
-
-    function getSliders() { return Object.fromEntries(sliders.map((id) => [id, +document.getElementById(id).value])); }
+    const getSliders = () => Object.fromEntries(sliders.map((id) => [id, +document.getElementById(id).value]));
     function syncSliderLabels() {
       const v = getSliders();
-      document.getElementById('v-posX').textContent = `${v.posX}%`;
-      document.getElementById('v-posY').textContent = `${v.posY}%`;
-      document.getElementById('v-brightness').textContent = `${v.brightness}%`;
-      document.getElementById('v-contrast').textContent = `${v.contrast}%`;
-      document.getElementById('v-saturate').textContent = `${v.saturate}%`;
+      ['posX','posY','brightness','contrast','saturate','vignette'].forEach((k) => { document.getElementById(`v-${k}`).textContent = `${v[k]}%`; });
       document.getElementById('v-warmth').textContent = v.warmth > 0 ? `+${v.warmth}` : `${v.warmth}`;
-      document.getElementById('v-vignette').textContent = `${v.vignette}%`;
     }
     function applyPreset(name) {
-      const presets = {
-        reset:  { posX: 50, posY: 50, brightness: 100, contrast: 100, saturate: 100, warmth: 0,  vignette: 25 },
-        night:  { brightness: 94,  contrast: 122, saturate: 118, warmth: 16, vignette: 48 },
-        lavash: { brightness: 106, contrast: 118, saturate: 126, warmth: 22, vignette: 20 },
-        clean:  { brightness: 112, contrast: 106, saturate: 108, warmth: 6,  vignette: 10 }
-      };
-      const p = presets[name] || presets.reset;
-      Object.entries(p).forEach(([k, val]) => { document.getElementById(k).value = val; });
+      const presets = { reset:{posX:50,posY:50,brightness:100,contrast:100,saturate:100,warmth:0,vignette:25}, night:{brightness:94,contrast:122,saturate:118,warmth:16,vignette:48}, lavash:{brightness:106,contrast:118,saturate:126,warmth:22,vignette:20}, clean:{brightness:112,contrast:106,saturate:108,warmth:6,vignette:10} };
+      Object.entries(presets[name] || presets.reset).forEach(([k, val]) => { document.getElementById(k).value = val; });
       document.querySelectorAll('[data-preset]').forEach((b) => b.classList.toggle('active-pill', b.dataset.preset === name));
       syncSliderLabels(); drawCanvas();
     }
     function drawCanvas() {
-      const [w, h] = RATIOS[currentRatio];
-      canvas.width = w; canvas.height = h;
-      const v = getSliders();
+      const [w, h] = RATIOS[currentRatio]; canvas.width = w; canvas.height = h; const v = getSliders();
       ctx.fillStyle = '#1b0d14'; ctx.fillRect(0, 0, w, h);
       if (loadedImg) {
-        ctx.save();
-        ctx.filter = `brightness(${v.brightness}%) contrast(${v.contrast}%) saturate(${v.saturate}%)`;
+        ctx.save(); ctx.filter = `brightness(${v.brightness}%) contrast(${v.contrast}%) saturate(${v.saturate}%)`;
         const scale = Math.max(w / loadedImg.width, h / loadedImg.height);
         const dw = loadedImg.width * scale, dh = loadedImg.height * scale;
-        ctx.drawImage(loadedImg, (w - dw) * (v.posX / 100), (h - dh) * (v.posY / 100), dw, dh);
-        ctx.restore();
-        if (v.warmth !== 0) {
-          ctx.save(); ctx.globalCompositeOperation = 'overlay';
-          ctx.fillStyle = v.warmth > 0 ? `rgba(255, 110, 175, ${Math.min(0.32, v.warmth / 100)})` : `rgba(110, 165, 255, ${Math.min(0.28, Math.abs(v.warmth) / 100)})`;
-          ctx.fillRect(0, 0, w, h); ctx.restore();
-        }
-      } else {
-        ctx.fillStyle = '#d1a7bc'; ctx.font = '600 34px system-ui, sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText(`Podgląd ${currentRatio} — wrzuć zdjęcie`, w / 2, h / 2);
+        ctx.drawImage(loadedImg, (w - dw) * (v.posX / 100), (h - dh) * (v.posY / 100), dw, dh); ctx.restore();
       }
       if (v.vignette > 0) {
-        const grad = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.28, w / 2, h / 2, Math.max(w, h) * 0.72);
-        grad.addColorStop(0, 'rgba(0,0,0,0)'); grad.addColorStop(1, `rgba(0,0,0,${v.vignette / 100})`);
-        ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+        const g = ctx.createRadialGradient(w/2, h/2, Math.min(w,h)*0.28, w/2, h/2, Math.max(w,h)*0.72);
+        g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${v.vignette/100})`);
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
       }
-    }
-    function handlePhotoFile(file) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => { loadedImg = img; document.getElementById('posX').value = 50; document.getElementById('posY').value = 50; syncSliderLabels(); drawCanvas(); };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
     }
     const dropzone = document.getElementById('dropzone'), photoInput = document.getElementById('photoInput');
     dropzone.onclick = () => photoInput.click();
-    photoInput.onchange = (e) => handlePhotoFile(e.target.files?.[0]);
-    dropzone.ondragover = (e) => { e.preventDefault(); dropzone.classList.add('drag'); };
-    dropzone.ondragleave = () => dropzone.classList.remove('drag');
-    dropzone.ondrop = (e) => { e.preventDefault(); dropzone.classList.remove('drag'); handlePhotoFile(e.dataTransfer.files?.[0]); };
+    photoInput.onchange = (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { const img = new Image(); img.onload = () => { loadedImg = img; drawCanvas(); }; img.src = r.result; }; r.readAsDataURL(f); };
     document.querySelectorAll('[data-preset]').forEach((b) => { b.onclick = () => applyPreset(b.dataset.preset); });
-    document.querySelectorAll('[data-ratio]').forEach((b) => {
-      b.onclick = () => { currentRatio = b.dataset.ratio; document.querySelectorAll('[data-ratio]').forEach((x) => x.classList.toggle('active-pill', x === b)); drawCanvas(); };
-    });
+    document.querySelectorAll('[data-ratio]').forEach((b) => { b.onclick = () => { currentRatio = b.dataset.ratio; document.querySelectorAll('[data-ratio]').forEach((x) => x.classList.toggle('active-pill', x === b)); drawCanvas(); }; });
     sliders.forEach((id) => { document.getElementById(id).oninput = () => { syncSliderLabels(); drawCanvas(); }; });
-    document.getElementById('downloadPngBtn').onclick = () => {
-      const a = document.createElement('a');
-      a.download = `viral-kebab-${currentRatio.replace(':', 'x')}.png`;
-      a.href = canvas.toDataURL('image/png'); a.click(); showToast('Pobrano PNG');
-    };
+    document.getElementById('downloadPngBtn').onclick = () => { const a = document.createElement('a'); a.download = 'viral-kebab.png'; a.href = canvas.toDataURL('image/png'); a.click(); };
 
     initFx();
     document.body.classList.toggle('holiday', state.holiday);
     document.body.classList.toggle('dev-mode', state.devMode);
-    document.getElementById('toggleHoliday').classList.toggle('active-pill', state.holiday);
-    document.getElementById('toggleDev').classList.toggle('active-pill', state.devMode);
     if (!state.giftSeen) modal.classList.add('open');
     syncSeriesSelect(); syncSliderLabels(); renderIdea(); renderRadar(); drawCanvas();
   </script>
