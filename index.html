@@ -27,7 +27,6 @@
       padding-bottom: calc(88px + env(safe-area-inset-bottom));
     }
 
-    /* Mobile-first: max width tuned for phone, scales cleanly on iPad, stays compact on desktop */
     .wrap {
       width: 100%;
       max-width: 540px;
@@ -65,7 +64,6 @@
     button.active-pill { border-color: var(--accent); color: var(--accent-2); background: rgba(255,106,0,0.12); }
     button.small { padding: 9px 11px; min-height: 38px; font-size: 12px; }
 
-    /* Bottom thumb-friendly tab bar on phones & iPads */
     .tabs {
       position: fixed; left: 50%; transform: translateX(-50%);
       bottom: calc(10px + env(safe-area-inset-bottom));
@@ -93,7 +91,7 @@
     input[type="text"], input:not([type]) {
       background: var(--card-2); color: var(--text); border: 1px solid var(--border);
       padding: 13px 14px; min-height: 48px; border-radius: 14px;
-      width: 100%; font-size: 16px; /* 16px prevents iOS Safari auto-zoom */
+      width: 100%; font-size: 16px;
     }
     input:focus { outline: none; border-color: var(--accent); }
 
@@ -141,6 +139,30 @@
     .slider-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; }
     .slider-box label { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
     .slider-box input[type="range"] { width: 100%; min-height: 28px; padding: 0; accent-color: var(--accent); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(76px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 10px);
+      background: rgba(23, 21, 19, 0.96);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 70;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
 
     .modal {
       position: fixed; inset: 0; background: rgba(0,0,0,0.82);
@@ -268,6 +290,8 @@
     <button class="tab" data-tab="photolab">Photo Lab</button>
   </nav>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <div class="modal" id="giftModal">
     <div class="modal-box">
       <span class="pill">Świąteczny drop</span>
@@ -313,6 +337,26 @@
     let state = loadState();
     function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 1700);
+    }
+
+    function flashButton(btn, label, ms = 1400) {
+      if (!btn) return;
+      const prev = btn.dataset.origLabel || btn.textContent;
+      btn.dataset.origLabel = prev;
+      btn.textContent = label;
+      clearTimeout(btn._flashTimer);
+      btn._flashTimer = setTimeout(() => {
+        btn.textContent = prev;
+      }, ms);
+    }
+
     function daysSince(iso) {
       if (!iso) return 999;
       return Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
@@ -351,6 +395,7 @@
       a.href = URL.createObjectURL(blob);
       a.download = `przypomnienie-${fmt.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics`;
       a.click();
+      showToast(`Pobrano alert za 6 dni: ${fmt}`);
     }
 
     function renderIdea() {
@@ -398,10 +443,10 @@
           <button class="posted-btn">Wrzucono dziś</button>
           <button class="small remind-btn">Alert za 6 dni (Kalendarz)</button>
         `;
-        div.querySelector('.posted-btn').onclick = () => {
-          state.lastPosted[fmt] = new Date().toISOString();
-          saveState();
-          renderRadar();
+        div.querySelector('.posted-btn').onclick = (e) => {
+          markPosted(fmt);
+          flashButton(e.currentTarget, 'Zapisano ✓');
+          showToast(`Wrzucono dziś: ${fmt}`);
         };
         div.querySelector('.remind-btn').onclick = () => downloadCalendarReminder(fmt, 6);
         grid.appendChild(div);
@@ -477,16 +522,21 @@
       }
     };
 
-    document.getElementById('clearRejectedBtn').onclick = () => {
+    document.getElementById('clearRejectedBtn').onclick = (e) => {
       state.rejectedHooks = [];
       state.rerollCount = 0;
       saveState();
       renderIdea();
+      flashButton(e.currentTarget, 'Zresetowano ✓');
+      showToast('Warianty zresetowane');
     };
 
-    document.getElementById('copyIdeaBtn').onclick = () => {
+    document.getElementById('copyIdeaBtn').onclick = async (e) => {
       const idea = state.currentIdea;
-      if (!idea) return;
+      if (!idea) {
+        showToast('Najpierw wygeneruj pomysł');
+        return;
+      }
       const text = [
         `[${idea.format || 'Pomysł'}] ${idea.hook || ''}`,
         `Audio: ${idea.audio || '—'}`,
@@ -494,7 +544,19 @@
         ...(idea.shots || []).map((s, i) => `${i + 1}. ${s}`),
         `CTA: ${idea.cta || '—'}`
       ].join('\n');
-      navigator.clipboard?.writeText(text);
+
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      flashButton(e.currentTarget, 'Skopiowano ✓');
+      showToast('Scenariusz skopiowany');
     };
 
     function markPosted(fmt) {
@@ -503,15 +565,18 @@
       renderRadar();
     }
 
-    document.getElementById('markPostedBtn').onclick = () => {
+    document.getElementById('markPostedBtn').onclick = (e) => {
       const fmt = FORMATS.includes(state.currentIdea?.format) ? state.currentIdea.format : FORMATS[0];
       markPosted(fmt);
+      flashButton(e.currentTarget, 'Zapisano ✓');
+      showToast(`Wrzucono dziś: ${fmt}`);
     };
 
     document.getElementById('toggleHoliday').onclick = () => {
       state.holiday = !state.holiday;
       document.body.classList.toggle('holiday', state.holiday);
       saveState();
+      showToast(state.holiday ? 'Tryb świąteczny włączony' : 'Tryb świąteczny wyłączony');
     };
 
     const modal = document.getElementById('giftModal');
@@ -664,6 +729,7 @@
       a.download = `viral-kebab-${currentRatio.replace(':', 'x')}.png`;
       a.href = canvas.toDataURL('image/png');
       a.click();
+      showToast('Pobrano PNG');
     };
 
     // Init
