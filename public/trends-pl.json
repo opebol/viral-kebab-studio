@@ -1,0 +1,110 @@
+{
+  "region": "PL",
+  "source": "github-actions-rss (gemini-3.8-flash)",
+  "updatedAt": "2026-12-22T21:19:16.623Z",
+  "nextRefreshAt": "2026-12-23T05:00:00.000Z",
+  "trends": [
+    {
+      "title": "Kevin sam w domu z kebabem",
+      "note": "Parodia Kevina, który zamiast zastawiać pułapki, czeka na dostawcę kebaba i broni rollo przed 'Mokrymi Bandytami'.",
+      "query": "kevin sam w domu"
+    },
+    {
+      "title": "Biedronka zamknięta, kebab otwarty",
+      "note": "Sklepy pozamykane, lodówka pusta — Viral Kebab jako jedyny ratunek dla nocnych głodomorów.",
+      "query": "biedronka godziny otwarcia"
+    },
+    {
+      "title": "Czy kurier dowiezie w nocy?",
+      "note": "Nawiązanie do trendu wyszukiwania kurierów w święta — pokazanie, że nasz dostawca idzie przez każdą zamieć o 3:00 rano.",
+      "query": "czy kurierzy pracuja w wigilie 2026"
+    },
+    {
+      "title": "Potężny strzał jak Bartosz Kurek",
+      "note": "Serwowanie kilogramowego kebaba z dynamiką i siłą ataku czołowego polskiego siatkarza.",
+      "query": "bartosz kurek"
+    },
+    {
+      "title": "180 punktów w rzutkach i idealny sos",
+      "note": "Styl mistrzów darta (Anderson/Barneveld): mistrzowskie celowanie strumieniem sosu czosnkowego prosto w mięso.",
+      "query": "gary anderson"
+    }
+  ],
+  "sounds": [
+    {
+      "id": "PL-s-0",
+      "title": "Somewhere in My Memory (Home Alone Theme)",
+      "tag": "#kevin #święta #nostalgia",
+      "links": {
+        "tiktokApp": "https://www.tiktok.com/search?q=kevin%20sam%20w%20domu%20soundtrack",
+        "tiktokWeb": "https://www.tiktok.com/search?q=kevin%20sam%20w%20domu%20soundtrack",
+        "youtube": "https://www.youtube.com/results?search_query=kevin%20sam%20w%20domu%20soundtrack",
+        "spotify": "https://open.spotify.com/search/kevin%20sam%20w%20domu%20soundtrack"
+      }
+    },
+    {
+      "id": "PL-s-1",
+      "title": "Chase The Sun - Planet Funk (Darts Anthem)",
+      "tag": "#darts #180 #kebabmaster",
+      "links": {
+        "tiktokApp": "https://www.tiktok.com/search?q=chase%20the%20sun%20darts%20theme",
+        "tiktokWeb": "https://www.tiktok.com/search?q=chase%20the%20sun%20darts%20theme",
+        "youtube": "https://www.youtube.com/results?search_query=chase%20the%20sun%20darts%20theme",
+        "spotify": "https://open.spotify.com/search/chase%20the%20sun%20darts%20theme"
+      }
+    },
+    {
+      "id": "PL-s-2",
+      "title": "Montagem Mysterious Game (Phonk)",
+      "tag": "#gigachad #masnybiceps #kurek",
+      "links": {
+        "tiktokApp": "https://www.tiktok.com/search?q=phonk%20gym%20trend",
+        "tiktokWeb": "https://www.tiktok.com/search?q=phonk%20gym%20trend",
+        "youtube": "https://www.youtube.com/results?search_query=phonk%20gym%20trend",
+        "spotify": "https://open.spotify.com/search/phonk%20gym%20trend"
+      }
+    },
+    {
+      "id": "PL-s-3",
+      "title": "Funny Pizzicato Meme Sound",
+      "tag": "#nocnygłód #kolejka #humor",
+      "links": {
+        "tiktokApp": "https://www.tiktok.com/search?q=funny%20suspense%20pizzicato%20tiktok%20sound",
+        "tiktokWeb": "https://www.tiktok.com/search?q=funny%20suspense%20pizzicato%20tiktok%20sound",
+        "youtube": "https://www.youtube.com/results?search_query=funny%20suspense%20pizzicato%20tiktok%20sound",
+        "spotify": "https://open.spotify.com/search/funny%20suspense%20pizzicato%20tiktok%20sound"
+      }
+    },
+    {
+      "id": "PL-s-4",
+      "title": "Oh No No No Laugh",
+      "tag": "#wpadka #ostrysos #memy",
+      "links": {
+        "tiktokApp": "https://www.tiktok.com/search?q=funny%20wheezing%20laugh%20sound%20effect",
+        "tiktokWeb": "https://www.tiktok.com/search?q=funny%20wheezing%20laugh%20sound%20effect",
+        "youtube": "https://www.youtube.com/results?search_query=funny%20wheezing%20laugh%20sound%20effect",
+        "spotify": "https://open.spotify.com/search/funny%20wheezing%20laugh%20sound%20effect"
+      }
+    }
+  ],
+  "dramas": [
+    {
+      "id": "PL-d-0",
+      "title": "Wielka afera sosowa: Łagodny do wora?",
+      "note": "Parodia filmów śledczych z polskiego YT na temat tego, czy jedzenie kebaba z łagodnym sosem zasługuje na 'cancel'.",
+      "safeTopic": "Odwieczna wojna podniebień: ostry kontra łagodny bez obrażania nikogo."
+    },
+    {
+      "id": "PL-d-1",
+      "title": "Znikające frytki: Śledztwo w Viral Kebabie",
+      "note": "Konopskyy style: analiza monitoringu z 'kradzieży' frytki przez ziomka w trakcie powrotu z imprezy.",
+      "safeTopic": "Zabawna sytuacja podkradania jedzenia znajomym z paczki."
+    },
+    {
+      "id": "PL-d-2",
+      "title": "Nocna kolejka o 3:00 — bitwa o ostatnią baraninę",
+      "note": "Dramatyczna relacja z kolejki imprezowiczów czekających na ostatnie nocne zamówienie.",
+      "safeTopic": "Humorystyczne ukazanie nocnego życia miasta i głodu po imprezie."
+    }
+  ]
+}

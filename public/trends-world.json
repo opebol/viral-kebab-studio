@@ -1,0 +1,110 @@
+{
+  "region": "WORLD",
+  "source": "github-actions-rss (gemini-3.6-flash)",
+  "updatedAt": "2026-12-22T21:19:37.220Z",
+  "nextRefreshAt": "2026-12-23T05:00:00.000Z",
+  "trends": [
+    {
+      "title": "Kosmiczny apetyt o 3 w nocy",
+      "note": "Gdy start Rakiet SpaceX przypomina Ci o Twoim kosmicznym głodzie na kebaba w środku nocy.",
+      "query": "spacex starship flight 16 launch"
+    },
+    {
+      "title": "Oreo Kebab – Nowy sos?",
+      "note": "Memowa zapowiedź słodko-słonego kebaba z posypką Oreo z przymrużeniem oka.",
+      "query": "oreo"
+    },
+    {
+      "title": "Tornado Watch vs Warning: Sos Ostrzy",
+      "note": "Różnica między 'zastanawiam się nad ostrym' a 'dostałem prawdziwą harissę na mięso'.",
+      "query": "tornado watch vs warning"
+    },
+    {
+      "title": "Precyzyjne podanie jak Jared Goff",
+      "note": "Przerzucanie sosu i zawijanie tortilla z precyzją rozgrywającego NFL.",
+      "query": "jared goff"
+    },
+    {
+      "title": "Wielkie starcie: Syracuse vs Binghamton",
+      "note": "Odwieczny pojedynek gigantów: Sos Czosnkowy kontra Sos Mieszany.",
+      "query": "binghamton vs syracuse"
+    }
+  ],
+  "sounds": [
+    {
+      "id": "WORLD-s-0",
+      "title": "Interstellar Main Theme",
+      "tag": "#nocnygłod #spacex",
+      "links": {
+        "tiktokApp": "https://www.tiktok.com/search?q=Interstellar%20TikTok%20sound",
+        "tiktokWeb": "https://www.tiktok.com/search?q=Interstellar%20TikTok%20sound",
+        "youtube": "https://www.youtube.com/results?search_query=Interstellar%20TikTok%20sound",
+        "spotify": "https://open.spotify.com/search/Interstellar%20TikTok%20sound"
+      }
+    },
+    {
+      "id": "WORLD-s-1",
+      "title": "Funny Laugh Meme Sound",
+      "tag": "#oreokebab #memy",
+      "links": {
+        "tiktokApp": "https://www.tiktok.com/search?q=viral%20laugh%20sound%20effect",
+        "tiktokWeb": "https://www.tiktok.com/search?q=viral%20laugh%20sound%20effect",
+        "youtube": "https://www.youtube.com/results?search_query=viral%20laugh%20sound%20effect",
+        "spotify": "https://open.spotify.com/search/viral%20laugh%20sound%20effect"
+      }
+    },
+    {
+      "id": "WORLD-s-2",
+      "title": "Emergency Siren Sound",
+      "tag": "#ostrysos #tornado",
+      "links": {
+        "tiktokApp": "https://www.tiktok.com/search?q=siren%20sound%20effect%20TikTok",
+        "tiktokWeb": "https://www.tiktok.com/search?q=siren%20sound%20effect%20TikTok",
+        "youtube": "https://www.youtube.com/results?search_query=siren%20sound%20effect%20TikTok",
+        "spotify": "https://open.spotify.com/search/siren%20sound%20effect%20TikTok"
+      }
+    },
+    {
+      "id": "WORLD-s-3",
+      "title": "NFL Stadium Organ / Sports Theme",
+      "tag": "#jaredgoff #kebabianin",
+      "links": {
+        "tiktokApp": "https://www.tiktok.com/search?q=stadium%20organ%20sports%20theme",
+        "tiktokWeb": "https://www.tiktok.com/search?q=stadium%20organ%20sports%20theme",
+        "youtube": "https://www.youtube.com/results?search_query=stadium%20organ%20sports%20theme",
+        "spotify": "https://open.spotify.com/search/stadium%20organ%20sports%20theme"
+      }
+    },
+    {
+      "id": "WORLD-s-4",
+      "title": "Epic Dramatic Fight Music",
+      "tag": "#bitwasosow #kebab",
+      "links": {
+        "tiktokApp": "https://www.tiktok.com/search?q=dramatic%20fight%20soundtrack%20TikTok",
+        "tiktokWeb": "https://www.tiktok.com/search?q=dramatic%20fight%20soundtrack%20TikTok",
+        "youtube": "https://www.youtube.com/results?search_query=dramatic%20fight%20soundtrack%20TikTok",
+        "spotify": "https://open.spotify.com/search/dramatic%20fight%20soundtrack%20TikTok"
+      }
+    }
+  ],
+  "dramas": [
+    {
+      "id": "WORLD-d-0",
+      "title": "Operacja: Eliminacja Głodu (Killing Castro)",
+      "note": "Tajna nocna misja pokonania największego wroga – głodu o 4 rano.",
+      "safeTopic": "Zabawna inszenizacja nocnego powrotu z imprezy w poszukiwaniu ratunku w kebabie."
+    },
+    {
+      "id": "WORLD-d-1",
+      "title": "Afera z wpychaniem się w kolejkę (Corey Lewandowski)",
+      "note": "Ktoś próbuje minąć 20 osób stojących po kebaba o 2:00 rano.",
+      "safeTopic": "Humorystyczny poradnik savoir-vivre stojącego w kolejce po nocne jedzenie."
+    },
+    {
+      "id": "WORLD-d-2",
+      "title": "Komentarz sportowy do plamy z sosu (Joe Buck)",
+      "note": "Dramatyczna relacja na żywo z momentu, gdy sos czosnkowy kapie na białą koszulkę.",
+      "safeTopic": "Podejście z dystansem do niedoli jedzenia kebaba w eleganckim ubraniu."
+    }
+  ]
+}
