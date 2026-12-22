@@ -1,4 +1,5 @@
 const MODELS = [
+  'gemini-4-hydrogen',
   'gemini-3.8-flash',
   'gemini-3.6-flash',
   'gemini-3.5-flash-lite',
@@ -56,76 +57,116 @@ function fallbackData(region) {
   const isWorld = region === 'WORLD';
   return {
     region,
-    source: 'fallback',
+    source: 'fallback-real-dec-2026',
     trends: isWorld
       ? [
-          { title: 'Late-night POV cuts', note: 'Szybkie cięcia nocą — łatwe do przełożenia na wydawkę.', query: 'late night pov tiktok trend' },
-          { title: 'Year-in-review receipts', note: 'Podsumowanie roku w liczbach — pod wagę, sosy i kolejki.', query: 'tiktok year in review trend' },
-          { title: 'Before / After texture', note: 'Kontrast przed i po — idealny pod lawasz i box.', query: 'before after food tiktok trend' },
-          { title: 'Looping sound transitions', note: 'Zapętlone wejście w kadr bez pauzy.', query: 'tiktok loop transition' },
-          { title: 'Unpopular opinion card', note: 'Krótka teza wywołująca komentarze pod rolką.', query: 'unpopular opinion tiktok trend' }
+          {
+            title: 'The "Boy, Man, Kebab" trend',
+            note: '3 klipy jeden pod drugim: jak reaguje chłopiec, mężczyzna i... kebab. Idealne wprost pod Viral Kebab.',
+            query: 'boy man kebab tiktok trend'
+          },
+          {
+            title: 'Someone’s gotta hold it down',
+            note: 'Inni są na evencie, a jedna osoba trzyma fort (ostatnia zmiana / nocna kuchnia). Dźwięk: Ain’t In LA – ADÉLA.',
+            query: 'someones gotta hold it down aint in la'
+          },
+          {
+            title: 'I feel like I haven’t done much this year',
+            note: 'Tekst na start, a potem szybki montaż osiągnięć miesiąc po miesiącu z całego 2026.',
+            query: 'i feel like i havent done much this year tiktok'
+          },
+          {
+            title: 'Famous (I’m the One) – kontrast',
+            note: 'Ktoś udaje spokojnego, a potem cięcie na stare nagranie / chaos na kuchni.',
+            query: 'famous im the one tiktok trend'
+          },
+          {
+            title: 'Wabi-sabi (drobne niedoskonałości)',
+            note: 'Celebrowanie niedoskonałości zamiast idealnego kadru — krzywy lawasz, który i tak schodzi w 30 sekund.',
+            query: 'wabi sabi tiktok trend'
+          }
         ]
       : [
-          { title: 'Podsumowanie roku w 7 sekund', note: 'Szybkie ujęcia z lokalu pod koniec roku.', query: 'polski tiktok podsumowanie roku' },
-          { title: 'POV „ostatnie zamówienie”', note: 'Klimat nocnego powrotu i głodu.', query: 'polski tiktok pov noc' },
-          { title: 'Test 1 vs 10', note: 'Skala ostrości lub dodatków w prostym montażu.', query: 'tiktok test skala polska' },
-          { title: 'Reakcja na komentarz z dołu', note: 'Odpowiedź wideo na najczęstszy zarzut.', query: 'tiktok odpowiedz na komentarz' },
-          { title: 'Nocny przejazd pod dźwięk', note: 'Światła miasta i szybkie cięcie na bułkę.', query: 'nocny tiktok polska' }
+          {
+            title: 'Trend „Someone’s gotta hold it down”',
+            note: 'Wszyscy poszli na imprezę, a Ty trzymasz fort na zmianie w lokalu. Dźwięk: Ain’t In LA – ADÉLA.',
+            query: 'someones gotta hold it down tiktok'
+          },
+          {
+            title: 'Trend „How different our lives are”',
+            note: 'Kontrast: ktoś wsiada do samolotu, a ktoś kręci mięso na nocnej zmianie. Zero narzekania, czysty klimat.',
+            query: 'how different our lives are tiktok'
+          },
+          {
+            title: '„Everything Hallelujah” (6–8 cięć)',
+            note: 'Szybkie cięcia pod rytm słowa „hallelujah” — poranek, pierwsza bułka, sos, wydawka.',
+            query: 'everything hallelujah tiktok trend'
+          },
+          {
+            title: 'Trend „Boy, Man, Kebab”',
+            note: '3 pionowe panele reakcji (chłopiec / mężczyzna / kebab) — darmowy strzał pod viral dla lokalu.',
+            query: 'boy man kebab tiktok'
+          },
+          {
+            title: '„We felt the mog all the way across the gym”',
+            note: 'Wirusowe audio pod memy o „zdominowaniu” konkurencji rozmiarem lub jakością porcji.',
+            query: 'we felt the mog tiktok audio'
+          }
         ],
     sounds: isWorld
       ? [
-          { id: 'w-1', title: 'Rockin’ Around The Christmas Tree', tag: 'Holiday / Global', links: makeSoundLinks('Rockin Around The Christmas Tree') },
-          { id: 'w-2', title: 'My Moon My Man (FINNEAS)', tag: 'Mood / Global', links: makeSoundLinks('FINNEAS My Moon My Man') },
-          { id: 'w-3', title: 'Babydoll (Jamie Miller)', tag: 'Dance / Global', links: makeSoundLinks('Jamie Miller Babydoll') },
-          { id: 'w-4', title: 'The One That Got Away', tag: 'Throwback / Global', links: makeSoundLinks('Katy Perry The One That Got Away') },
-          { id: 'w-5', title: 'Midnight Sun (Zara Larsson)', tag: 'Pop / Global', links: makeSoundLinks('Zara Larsson Midnight Sun') }
+          { id: 'w-1', title: 'We Wish you a Merry Christmas (cover) – neozilla', tag: '+50K / dzień', links: makeSoundLinks('We Wish you a Merry Christmas neozilla') },
+          { id: 'w-2', title: 'The End Of The World – SIENNA SPIRO', tag: 'Avengers: Doomsday', links: makeSoundLinks('The End Of The World SIENNA SPIRO') },
+          { id: 'w-3', title: 'Rockin’ Around The Christmas Tree – Brenda Lee', tag: 'Holiday Top', links: makeSoundLinks('Rockin Around The Christmas Tree Brenda Lee') },
+          { id: 'w-4', title: 'My Moon My Man – FINNEAS', tag: 'Cover Viral', links: makeSoundLinks('My Moon My Man FINNEAS') },
+          { id: 'w-5', title: 'Christmas Bells – Lil New Prophet', tag: 'Commercial Safe', links: makeSoundLinks('Christmas Bells Lil New Prophet') }
         ]
       : [
-          { id: 'p-1', title: 'Flower in a Hurricane', tag: 'Top PL', links: makeSoundLinks('Flower in a Hurricane') },
-          { id: 'p-2', title: '5 malin (Mata)', tag: 'Top PL', links: makeSoundLinks('Mata 5 malin') },
-          { id: 'p-3', title: 'Babydoll (Jamie Miller)', tag: 'Trend PL', links: makeSoundLinks('Jamie Miller Babydoll') },
-          { id: 'p-4', title: 'The One That Got Away', tag: 'Nostalgia PL', links: makeSoundLinks('Katy Perry The One That Got Away') },
-          { id: 'p-5', title: 'Midnight Sun (Zara Larsson)', tag: 'Pop PL', links: makeSoundLinks('Zara Larsson Midnight Sun') }
+          { id: 'p-1', title: 'Ain’t In LA – ADÉLA', tag: 'Trend Hold It Down', links: makeSoundLinks('Aint In LA ADELA') },
+          { id: 'p-2', title: 'We Wish you a Merry Christmas – neozilla', tag: 'Top Święta', links: makeSoundLinks('We Wish you a Merry Christmas neozilla') },
+          { id: 'p-3', title: 'The End Of The World – SIENNA SPIRO', tag: 'Viral Audio', links: makeSoundLinks('The End Of The World SIENNA SPIRO') },
+          { id: 'p-4', title: 'My Moon My Man – FINNEAS', tag: 'Mood PL', links: makeSoundLinks('My Moon My Man FINNEAS') },
+          { id: 'p-5', title: 'Kung Fu Fighting', tag: 'Meme Trend', links: makeSoundLinks('Kung Fu Fighting tiktok trend') }
         ],
     dramas: isWorld
       ? [
           {
             id: 'dw-1',
-            title: 'Oświadczenia marek po wpadkach w sieci',
-            note: 'Twórcy i internauci punktują sztywne PR-owe przeprosiny.',
-            safeTopic: 'Parodia korpo-przeprosin za zbyt ostry sos: zero lania wody, dokładamy jogurt.'
+            title: 'Trend audio „we felt the mog” (Clavicular)',
+            note: 'Wirusowy klip z podcastu o „moggingu” wywołujący memy i dyskusje w sieci.',
+            safeTopic: 'Żartobliwy kąt dla Viral Kebab: kiedy nasz kebab wchodzi na ladę i „mogguje” konkurencję samą wagą.'
           },
           {
             id: 'dw-2',
-            title: 'Spory o „prawdziwość” kadrów i AI',
-            note: 'Dyskusje o podkręcaniu zdjęć i filtrach w socialach.',
-            safeTopic: 'Dystans do podkręcania fotek: u nas na zdjęciu i na tacce jest ten sam rozmiar.'
+            title: 'Szał na Avengers: Doomsday i audio SIENNA SPIRO',
+            note: 'Dyskusje fanów i zalew edytów pod „The End Of The World”.',
+            safeTopic: 'Dramatyczny montaż w stylu zwiastuna: „Koniec świata? Nie, po prostu zamknęliśmy kuchnię o 2:00”.'
           },
           {
             id: 'dw-3',
-            title: 'Wojny o algorytm i rage-bait',
-            note: 'Komentarze, że sztuczne kłótnie już nie niosą tak jak kiedyś.',
-            safeTopic: 'Komentarz w stylu YT: zamiast sztucznej dramy lepiej pokazać prawdziwy ruch na kuchni.'
+            title: 'Fala memów „Boy, Man, Kebab”',
+            note: 'Światowy format 3-panelowych reakcji na sytuacje konfliktowe.',
+            safeTopic: 'Wrzuć własną wersję z lokalu: jak reaguje klient głodny, wściekły i po pierwszym gryzie.'
           }
         ]
       : [
           {
             id: 'dp-1',
-            title: 'Komentarzowe wojenki twórców o „rzetelność”',
-            note: 'Kolejna odsłona internetowych rozliczeń i screenów w stylu YT.',
-            safeTopic: 'Dystans do „śledztw z TikToka”: jedyny audyt u nas to waga porcji i temperatura.'
+            title: 'Konopskyy wezwany za promowanie kasyn & Gimper przed sądem',
+            note: 'Głośny temat z grudnia 2026: wezwania sądowe w sprawach promowania hazardu i dawnych loterii.',
+            safeTopic: 'Bezpieczny żart z dystansem (zero oskarżeń): „Jedyny hazard u nas to jak bierzesz najostrzejszy sos bez jogurtu”.'
           },
           {
             id: 'dp-2',
-            title: 'Spory o regulaminy, cenniki i „ukryte haczyki”',
-            note: 'Internauci prześwietlają drobny druk u marek i organizatorów.',
-            safeTopic: 'Żart z drobnego druku: u nas gwiazdka oznacza tylko extra mięso albo ostrość.'
+            title: 'Oskarżenia Sandry Staniszewskiej wobec Denisa Załęckiego',
+            note: 'Głośna drama ze świata freak fightów, którą żyje polski internet w grudniu 2026.',
+            safeTopic: 'Neutralny mem bez wchodzenia w prywatne brudy: „U nas jedyne dramy są o to, czy brać mieszany czy ostry”.'
           },
           {
             id: 'dp-3',
-            title: 'Odklejki w komentarzach pod viralowymi recenzjami',
-            note: 'Komentarze „ekspertów”, którzy nie byli na miejscu, ale wiedzą lepiej.',
-            safeTopic: 'Komentarz w stylu Konopa/Gimpera: recenzja z kanapy vs prawdziwa kolejka o 1:00.'
+            title: 'Wycieki danych (Vienna Life / biznes.gov.pl / Autopay)',
+            note: 'Grudniowa fala cyberataków i ostrzeżeń o wyciekach PESEL-i i kart w Polsce.',
+            safeTopic: 'Lekki hook z dystansem: „Nie potrzebujemy Twojego PESEL-u ani maila — wystarczy, że powiesz czy na cienkim czy na grubym”.'
           }
         ]
   };
@@ -143,7 +184,7 @@ async function callGeminiWithFallback(apiKey, prompt) {
           body: JSON.stringify({
             tools: [{ google_search: {} }],
             contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { temperature: 0.55 }
+            generationConfig: { responseMimeType: 'application/json' }
           })
         }
       );
@@ -187,17 +228,18 @@ export default async function handler(req, res) {
 
   if (apiKey) {
     const scope = region === 'WORLD'
-      ? 'globalnym internecie i światowym TikToku'
-      : 'polskim internecie i polskim TikToku';
+      ? 'globalnym TikToku i światowym internecie'
+      : 'polskim TikToku i polskim internecie (w tym afery w stylu Konopskyy / Gimper / freak fighty)';
 
     const prompt = [
-      `Zbierz aktualne dane dla ${scope} (grudzień 2026) — KAŻDA pozycja musi mieć praktyczny zaczep pod social media lokalu typu kebab (nocne POV, kolejki, ceny, ostrość, dystans, memy).`,
-      'Zwróć WYŁĄCZNIE poprawny JSON bez markdownu:',
+      `Wyszukaj PRAWDZIWE, aktualne trendy, dźwięki i afery na ${scope} na dzień ${dayKey} (grudzień 2026).`,
+      'NIE zmyślaj fikcyjnych dram ani ogólników. Każdy wynik musi odnosić się do realnego, obecnego teraz trendu, piosenki lub afery, a następnie mieć dopisane jak to wykorzystać w social mediach lokalu Viral Kebab.',
+      'Zwróć WYŁĄCZNIE poprawny JSON:',
       '{"trends":[{"title":"","note":"","query":""}],"sounds":[{"title":"","tag":"","query":""}],"dramas":[{"title":"","note":"","safeTopic":""}]}',
       'Wymagania:',
-      '- trends: dokładnie 5 trendów/formatów wideo, które da się zaadaptować na TikToka Viral Kebab.',
-      '- sounds: dokładnie 5 popularnych dźwięków/piosenek.',
-      '- dramas: dokładnie 3 głośne afery/dramy w stylu polskiego komentarza YT (jak Konopskyy / Gimper), w "safeTopic" konkretny bezpieczny kąt pod Viral Kebab (zero hejtu, pomówień i ryzyka cancela).'
+      '- trends: dokładnie 5 prawdziwych trendów TikTokowych (w "note" napisz na czym polega + krótko jak podpiąć pod Viral Kebab).',
+      '- sounds: dokładnie 5 prawdziwych viralowych piosenek/dźwięków.',
+      '- dramas: dokładnie 3 prawdziwe aktualne afery/dramy (w "safeTopic" konkretny, bezpieczny kąt na TikToka dla Viral Kebab bez hejtu i pomówień).'
     ].join('\n');
 
     const result = await callGeminiWithFallback(apiKey, prompt);
