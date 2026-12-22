@@ -3,7 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Viral Kebab" />
   <title>Viral Kebab Studio</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23ffffff'/%3E%3Cpath d='M30 28h21l13 52 13-52h21L74 102H54L30 28z' fill='%23ff4fa3'/%3E%3C/svg%3E"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23ffffff'/%3E%3Cpath d='M40 38h29l19 76 19-76h29l-33 106H73L40 38z' fill='%23ff4fa3'/%3E%3C/svg%3E"
+  />
   <style>
     :root {
       --bg: #170a11;
@@ -26,25 +38,17 @@
       background: radial-gradient(circle at top, #2d1120 0%, var(--bg) 65%);
       color: var(--text);
       min-height: 100dvh;
-      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
       overflow-x: hidden;
     }
 
-    /* Floating hearts & holiday items layer */
     .fx-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 5;
-      display: none;
+      position: fixed; inset: 0; pointer-events: none;
+      overflow: hidden; z-index: 5; display: none;
     }
     body.holiday .fx-layer { display: block; }
     .fx-item {
-      position: absolute;
-      top: -40px;
-      font-size: 20px;
-      opacity: 0.72;
+      position: absolute; top: -40px; font-size: 20px; opacity: 0.72;
       animation: fxFall linear infinite;
       filter: drop-shadow(0 0 8px rgba(255, 133, 194, 0.35));
     }
@@ -57,12 +61,8 @@
     }
 
     .wrap {
-      position: relative;
-      z-index: 10;
-      width: 100%;
-      max-width: 540px;
-      margin: 0 auto;
-      padding: calc(12px + env(safe-area-inset-top)) 14px 24px;
+      position: relative; z-index: 10; width: 100%; max-width: 540px;
+      margin: 0 auto; padding: calc(12px + env(safe-area-inset-top)) 14px 24px;
     }
     @media (min-width: 680px) { .wrap { max-width: 760px; padding-top: 18px; } }
     @media (min-width: 1100px) { .wrap { max-width: 620px; } }
@@ -93,14 +93,14 @@
     .tabs {
       position: fixed; left: 50%; transform: translateX(-50%);
       bottom: calc(10px + env(safe-area-inset-bottom));
-      width: calc(100% - 24px); max-width: 520px;
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      width: calc(100% - 24px); max-width: 540px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
       padding: 6px; background: rgba(36, 16, 26, 0.96);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border); border-radius: 20px; z-index: 30;
       box-shadow: 0 10px 30px rgba(0,0,0,0.55);
     }
-    .tab { min-height: 46px; border-radius: 15px; border: 0; background: transparent; color: var(--muted); }
+    .tab { min-height: 46px; border-radius: 15px; border: 0; background: transparent; color: var(--muted); padding: 8px 6px; font-size: 12px; }
     .tab.active { background: var(--accent); color: #1b0711; font-weight: 800; }
 
     .card {
@@ -121,15 +121,8 @@
     }
     input:focus, select:focus { outline: none; border-color: var(--accent); }
 
-    .series-picker {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    @media (min-width: 680px) {
-      .series-picker.has-new { grid-template-columns: 1fr 1fr auto; }
-    }
+    .series-picker { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
+    @media (min-width: 680px) { .series-picker.has-new { grid-template-columns: 1fr 1fr auto; } }
 
     .checklist { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
     .checklist li {
@@ -153,13 +146,17 @@
     .status-yellow .pct-badge { color: var(--warn); }
     .status-red .pct-badge { color: var(--crit); }
 
+    .region-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .trend-list, .sound-list { display: grid; gap: 10px; }
+    .trend-card, .sound-card {
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 16px; padding: 13px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .sound-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
     .dev-panel {
-      background: rgba(255, 79, 163, 0.08);
-      border: 1px dashed var(--accent-2);
-      border-radius: 16px;
-      padding: 12px;
-      margin-bottom: 12px;
-      display: none;
+      background: rgba(255, 79, 163, 0.08); border: 1px dashed var(--accent-2);
+      border-radius: 16px; padding: 12px; margin-bottom: 12px; display: none;
     }
     body.dev-mode .dev-panel { display: block; }
     .dev-only { display: none; }
@@ -190,7 +187,7 @@
     .slider-box input[type="range"] { width: 100%; min-height: 28px; padding: 0; accent-color: var(--accent); }
 
     .toast {
-      position: fixed; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom));
+      position: fixed; left: 50%; bottom: calc(78px + env(safe-area-inset-bottom));
       transform: translate(-50%, 10px); background: rgba(36, 16, 26, 0.96);
       color: var(--text); border: 1px solid var(--accent); border-radius: 999px;
       padding: 9px 16px; font-size: 13px; font-weight: 600; opacity: 0;
@@ -320,12 +317,26 @@
 
       <button class="primary" id="downloadPngBtn" style="width: 100%; margin-top: 6px;">Pobierz PNG</button>
     </section>
+
+    <section id="tab-trends" class="card hidden">
+      <div class="region-switch">
+        <button id="regionPL" class="active-pill">🇵🇱 Polska</button>
+        <button id="regionWORLD">🌍 Świat</button>
+      </div>
+
+      <h3 style="margin: 0 0 8px;">Trendy na TikToku</h3>
+      <div class="trend-list" id="trendList"></div>
+
+      <h3 style="margin: 18px 0 8px;">Dźwięki (odsłuch urywku)</h3>
+      <div class="sound-list" id="soundList"></div>
+    </section>
   </div>
 
   <nav class="tabs" aria-label="Nawigacja">
     <button class="tab active" data-tab="ideas">Pomysły</button>
     <button class="tab" data-tab="radar">Radar</button>
     <button class="tab" data-tab="photolab">Photo Lab</button>
+    <button class="tab" data-tab="trends">Trendy</button>
   </nav>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -342,48 +353,30 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'vk_studio_v4';
+    const STORAGE_KEY = 'vk_studio_v6';
     const DEFAULT_SERIES = [
-      'POV w kolejce',
-      'Test smaku / Sosy',
-      'Waga & Cena',
-      'Kuchnia ASMR',
-      'Komentarz → Wideo',
-      'Nowość / Drop'
+      'POV w kolejce', 'Test smaku / Sosy', 'Waga & Cena',
+      'Kuchnia ASMR', 'Komentarz → Wideo', 'Nowość / Drop'
     ];
 
     const defaultState = {
-      giftSeen: false,
-      holiday: true,
-      devMode: false,
-      seriesDays: 6,
-      seriesList: [...DEFAULT_SERIES],
-      selectedSeries: DEFAULT_SERIES[0],
-      lastPosted: {},
-      promptText: 'trend teraz na tik toku',
-      lastPromptUsed: '',
-      rejectedHooks: [],
-      rerollCount: 0,
-      currentIdea: null,
-      currentSource: 'brak',
-      lastError: ''
+      giftSeen: false, holiday: true, devMode: false, seriesDays: 6,
+      seriesList: [...DEFAULT_SERIES], selectedSeries: DEFAULT_SERIES[0],
+      trendRegion: 'PL', lastPosted: {}, promptText: 'trend teraz na tik toku',
+      lastPromptUsed: '', rejectedHooks: [], rerollCount: 0,
+      currentIdea: null, currentSource: 'brak', lastError: ''
     };
 
     function loadState() {
       try {
-        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-        const seriesList = Array.isArray(parsed.seriesList) && parsed.seriesList.length
-          ? parsed.seriesList
-          : [...DEFAULT_SERIES];
+        const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        const seriesList = Array.isArray(p.seriesList) && p.seriesList.length ? p.seriesList : [...DEFAULT_SERIES];
         return {
-          ...defaultState,
-          ...parsed,
-          seriesList,
-          selectedSeries: seriesList.includes(parsed.selectedSeries) ? parsed.selectedSeries : seriesList[0]
+          ...defaultState, ...p, seriesList,
+          selectedSeries: seriesList.includes(p.selectedSeries) ? p.selectedSeries : seriesList[0],
+          trendRegion: p.trendRegion === 'WORLD' ? 'WORLD' : 'PL'
         };
-      } catch {
-        return { ...defaultState };
-      }
+      } catch { return { ...defaultState }; }
     }
     let state = loadState();
     function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
@@ -422,18 +415,79 @@
       btn._flashTimer = setTimeout(() => { btn.textContent = prev; }, ms);
     }
 
+    let audioCtx = null;
+    let audioTimer = null;
+    let playingId = null;
+    let lastTrendsData = null;
+
+    function stopAudio() {
+      clearTimeout(audioTimer);
+      playingId = null;
+      if (lastTrendsData) renderTrendsData(lastTrendsData);
+    }
+
+    function toggleSound(sound) {
+      if (playingId === sound.id) {
+        stopAudio();
+        return;
+      }
+      stopAudio();
+      playingId = sound.id;
+      if (lastTrendsData) renderTrendsData(lastTrendsData);
+
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) { showToast('Przeglądarka nie wspiera audio'); return; }
+      audioCtx = audioCtx || new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const notes = Array.isArray(sound.notes) && sound.notes.length
+        ? sound.notes
+        : [523.25, 659.25, 783.99, 659.25, 880.0];
+      const now = audioCtx.currentTime;
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(Number(freq) || 523.25, now + idx * 0.22);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.22);
+        gain.gain.exponentialRampToValueAtTime(0.12, now + idx * 0.22 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.22 + 0.2);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(now + idx * 0.22);
+        osc.stop(now + idx * 0.22 + 0.22);
+      });
+
+      audioTimer = setTimeout(() => {
+        playingId = null;
+        if (lastTrendsData) renderTrendsData(lastTrendsData);
+      }, notes.length * 220 + 120);
+    }
+
+    function switchTab(t) {
+      document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === t));
+      ['ideas', 'radar', 'photolab', 'trends'].forEach((id) => {
+        document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== t);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (t === 'radar') renderRadar();
+      if (t === 'photolab') drawCanvas();
+      if (t === 'trends') renderTrends();
+    }
+
+    document.querySelectorAll('.tab').forEach((btn) => {
+      btn.onclick = () => switchTab(btn.dataset.tab);
+    });
+
     function daysSince(iso) {
       if (!iso) return null;
       return Math.max(0, (Date.now() - new Date(iso).getTime()) / 86400000);
     }
-
     function seriesProgressPct(iso) {
       const days = Math.max(1, Number(state.seriesDays) || 6);
       const elapsed = daysSince(iso);
       if (elapsed === null) return 100;
       return Math.min(100, Math.round((elapsed / days) * 100));
     }
-
     function colorClassForPct(pct) {
       if (pct <= 29) return 'status-green';
       if (pct <= 95) return 'status-yellow';
@@ -445,8 +499,7 @@
       sel.innerHTML = '';
       state.seriesList.forEach((name) => {
         const opt = document.createElement('option');
-        opt.value = name;
-        opt.textContent = name;
+        opt.value = name; opt.textContent = name;
         if (name === state.selectedSeries) opt.selected = true;
         sel.appendChild(opt);
       });
@@ -456,29 +509,18 @@
     function addSeries(name) {
       const clean = String(name || '').trim();
       if (!clean) return;
-      if (!state.seriesList.includes(clean)) {
-        state.seriesList.push(clean);
-      }
+      if (!state.seriesList.includes(clean)) state.seriesList.push(clean);
       state.selectedSeries = clean;
-      saveState();
-      syncSeriesSelect();
-      renderRadar();
+      saveState(); syncSeriesSelect(); renderRadar();
       showToast(`Dodano serię: ${clean}`);
     }
 
     function removeSeries(name) {
-      if (state.seriesList.length <= 1) {
-        showToast('Musi zostać co najmniej 1 seria');
-        return;
-      }
+      if (state.seriesList.length <= 1) { showToast('Musi zostać co najmniej 1 seria'); return; }
       state.seriesList = state.seriesList.filter((s) => s !== name);
       delete state.lastPosted[name];
-      if (state.selectedSeries === name) {
-        state.selectedSeries = state.seriesList[0];
-      }
-      saveState();
-      syncSeriesSelect();
-      renderRadar();
+      if (state.selectedSeries === name) state.selectedSeries = state.seriesList[0];
+      saveState(); syncSeriesSelect(); renderRadar();
       showToast(`Usunięto serię: ${name}`);
     }
 
@@ -487,10 +529,8 @@
       const target = new Date(Date.now() + daysAhead * 86400000);
       target.setHours(12, 0, 0, 0);
       const pad = (n) => String(n).padStart(2, '0');
-      const fmtDate = (d) =>
-        `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+      const fmtDate = (d) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
       const end = new Date(target.getTime() + 30 * 60000);
-
       const ics = [
         'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Viral Kebab Studio//PL', 'BEGIN:VEVENT',
         `UID:${Date.now()}@viralkebab`, `DTSTAMP:${fmtDate(new Date())}`,
@@ -500,10 +540,8 @@
         'BEGIN:VALARM', 'TRIGGER:-PT0M', 'ACTION:DISPLAY',
         `DESCRIPTION:Przypomnienie: ${fmt}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'
       ].join('\r\n');
-
-      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
       a.download = `przypomnienie-${fmt.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics`;
       a.click();
       showToast(`Pobrano alert za ${daysAhead} dni`);
@@ -513,7 +551,6 @@
       const idea = state.currentIdea;
       const ul = document.getElementById('ideaShots');
       ul.innerHTML = '';
-
       if (!idea) {
         document.getElementById('ideaFormat').textContent = state.selectedSeries || 'AI';
         document.getElementById('ideaHook').textContent = 'Wpisz temat i kliknij „Generuj pomysł”.';
@@ -530,7 +567,6 @@
           ul.appendChild(li);
         });
       }
-
       document.getElementById('ideaError').textContent = state.lastError ? `Błąd AI: ${state.lastError}` : '';
       const rejectedCount = (state.rejectedHooks || []).length;
       document.getElementById('rerollInfo').textContent = (state.devMode && rejectedCount)
@@ -541,25 +577,19 @@
     function renderRadar() {
       const days = Math.max(1, Number(state.seriesDays) || 6);
       document.getElementById('seriesDaysInput').value = days;
-      document.getElementById('radarLegend').textContent =
-        `Cykl: ${days} dni · Zielony: 0–29% · Żółty: 30–95% · Czerwony: 96–100%`;
-
+      document.getElementById('radarLegend').textContent = `Cykl: ${days} dni · Zielony: 0–29% · Żółty: 30–95% · Czerwony: 96–100%`;
       const grid = document.getElementById('radarGrid');
       grid.innerHTML = '';
       state.seriesList.forEach((fmt) => {
         const elapsed = daysSince(state.lastPosted[fmt]);
         const pct = seriesProgressPct(state.lastPosted[fmt]);
-        const label = elapsed === null ? 'Jeszcze nie wrzucano' : `Ostatnio: ${Math.floor(elapsed)} dni temu`;
-        const cls = colorClassForPct(pct);
-
         const div = document.createElement('div');
-        div.className = `radar-item ${cls}`;
+        div.className = `radar-item ${colorClassForPct(pct)}`;
         div.innerHTML = `
           <div class="row" style="justify-content: space-between;">
-            <strong>${fmt}</strong>
-            <span class="pct-badge">${pct}%</span>
+            <strong>${fmt}</strong><span class="pct-badge">${pct}%</span>
           </div>
-          <span class="muted">${label}</span>
+          <span class="muted">${elapsed === null ? 'Jeszcze nie wrzucano' : `Ostatnio: ${Math.floor(elapsed)} dni temu`}</span>
           <button class="posted-btn">Wrzucono dziś</button>
           <button class="small remind-btn">Alert za ${days} dni (Kalendarz)</button>
           ${state.devMode ? '<button class="small danger del-btn">Usuń serię</button>' : ''}
@@ -567,57 +597,99 @@
         div.querySelector('.posted-btn').onclick = (e) => {
           state.lastPosted[fmt] = new Date().toISOString();
           state.selectedSeries = fmt;
-          saveState();
-          syncSeriesSelect();
-          renderRadar();
+          saveState(); syncSeriesSelect(); renderRadar();
           flashButton(e.currentTarget, 'Zapisano ✓');
           showToast(`Wrzucono dziś: ${fmt}`);
         };
         div.querySelector('.remind-btn').onclick = () => downloadCalendarReminder(fmt);
-        const delBtn = div.querySelector('.del-btn');
-        if (delBtn) delBtn.onclick = () => removeSeries(fmt);
+        const del = div.querySelector('.del-btn');
+        if (del) del.onclick = () => removeSeries(fmt);
         grid.appendChild(div);
       });
     }
 
-    document.querySelectorAll('.tab').forEach((btn) => {
-      btn.onclick = () => {
-        document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        const t = btn.dataset.tab;
-        ['ideas', 'radar', 'photolab'].forEach((id) => {
-          document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== t);
-        });
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        if (t === 'radar') renderRadar();
-        if (t === 'photolab') drawCanvas();
-      };
-    });
+    async function fetchTrends(force = false) {
+      const reg = state.trendRegion === 'WORLD' ? 'WORLD' : 'PL';
+      const tList = document.getElementById('trendList');
+      const sList = document.getElementById('soundList');
+      tList.innerHTML = '<div class="muted">Sprawdzam trendy...</div>';
+      sList.innerHTML = '';
 
-    document.getElementById('seriesSelect').onchange = (e) => {
-      state.selectedSeries = e.target.value;
-      saveState();
-      renderIdea();
-    };
+      try {
+        const res = await fetch(`/api/trends?region=${reg}${force ? '&force=1' : ''}`);
+        const data = await res.json();
+        lastTrendsData = data;
+        renderTrendsData(data);
+        if (force) showToast('Trendy odświeżone');
+      } catch {
+        tList.innerHTML = '<div class="err-text">Nie udało się pobrać trendów z /api/trends.</div>';
+      }
+    }
 
+    function renderTrendsData(data) {
+      const tList = document.getElementById('trendList');
+      const sList = document.getElementById('soundList');
+      const updated = data?.updatedAt ? new Date(data.updatedAt).toLocaleString('pl-PL') : '—';
+
+      tList.innerHTML = `<div class="muted" style="margin-bottom:4px;">Aktualizacja (co 24h): ${updated} · <button class="small" id="forceTrendsBtn">Odśwież teraz</button></div>`;
+      document.getElementById('forceTrendsBtn').onclick = () => fetchTrends(true);
+
+      (data?.trends || []).forEach((tr) => {
+        const card = document.createElement('div');
+        card.className = 'trend-card';
+        card.innerHTML = `
+          <strong>${tr.title}</strong>
+          <div class="muted">${tr.note}</div>
+          <button class="small primary use-trend-btn">Generuj pomysł pod wirala</button>
+        `;
+        card.querySelector('.use-trend-btn').onclick = () => {
+          document.getElementById('promptInput').value = tr.prompt || tr.title;
+          switchTab('ideas');
+          document.getElementById('genBtn').click();
+        };
+        tList.appendChild(card);
+      });
+
+      sList.innerHTML = '';
+      (data?.sounds || []).forEach((snd, idx) => {
+        const soundObj = { ...snd, id: snd.id || `${data.region}-${idx}` };
+        const isPlaying = playingId === soundObj.id;
+        const card = document.createElement('div');
+        card.className = 'sound-card';
+        card.innerHTML = `
+          <div class="sound-top">
+            <div>
+              <strong>${soundObj.title}</strong>
+              <div class="muted">${soundObj.tag || 'TikTok'}</div>
+            </div>
+            <button class="small ${isPlaying ? 'active-pill' : ''}">${isPlaying ? 'Stop' : 'Puść'}</button>
+          </div>
+        `;
+        card.querySelector('button').onclick = () => toggleSound(soundObj);
+        sList.appendChild(card);
+      });
+    }
+
+    function renderTrends() {
+      const reg = state.trendRegion === 'WORLD' ? 'WORLD' : 'PL';
+      document.getElementById('regionPL').classList.toggle('active-pill', reg === 'PL');
+      document.getElementById('regionWORLD').classList.toggle('active-pill', reg === 'WORLD');
+      fetchTrends(false);
+    }
+
+    document.getElementById('regionPL').onclick = () => { stopAudio(); state.trendRegion = 'PL'; saveState(); renderTrends(); };
+    document.getElementById('regionWORLD').onclick = () => { stopAudio(); state.trendRegion = 'WORLD'; saveState(); renderTrends(); };
+
+    document.getElementById('seriesSelect').onchange = (e) => { state.selectedSeries = e.target.value; saveState(); renderIdea(); };
     document.getElementById('addSeriesFromIdeasBtn').onclick = () => {
-      const inp = document.getElementById('newSeriesFromIdeas');
-      addSeries(inp.value);
-      inp.value = '';
+      const inp = document.getElementById('newSeriesFromIdeas'); addSeries(inp.value); inp.value = '';
     };
-
     document.getElementById('addSeriesRadarBtn').onclick = () => {
-      const inp = document.getElementById('newSeriesRadarInput');
-      addSeries(inp.value);
-      inp.value = '';
+      const inp = document.getElementById('newSeriesRadarInput'); addSeries(inp.value); inp.value = '';
     };
-
     document.getElementById('saveDaysBtn').onclick = () => {
       const val = Math.min(60, Math.max(1, Number(document.getElementById('seriesDaysInput').value) || 6));
-      state.seriesDays = val;
-      saveState();
-      renderRadar();
-      showToast(`Ustawiono cykl: ${val} dni`);
+      state.seriesDays = val; saveState(); renderRadar(); showToast(`Ustawiono cykl: ${val} dni`);
     };
 
     const promptInput = document.getElementById('promptInput');
@@ -626,40 +698,25 @@
     document.getElementById('genBtn').onclick = async () => {
       const typed = promptInput.value.trim();
       const sameTopic = typed === (state.lastPromptUsed || '');
-
       if (sameTopic && state.currentIdea?.hook) {
         state.rejectedHooks = [...(state.rejectedHooks || []), state.currentIdea.hook].slice(-25);
         state.rerollCount = (state.rerollCount || 0) + 1;
-      } else {
-        state.rerollCount = 0;
-      }
+      } else state.rerollCount = 0;
 
-      state.promptText = typed;
-      state.lastPromptUsed = typed;
-      state.lastError = '';
-
+      state.promptText = typed; state.lastPromptUsed = typed; state.lastError = '';
       const days = Math.max(1, Number(state.seriesDays) || 6);
       const recentFormats = Object.entries(state.lastPosted || {})
-        .filter(([, iso]) => {
-          const d = daysSince(iso);
-          return d !== null && d <= Math.ceil(days * 0.5);
-        })
+        .filter(([, iso]) => { const d = daysSince(iso); return d !== null && d <= Math.ceil(days * 0.5); })
         .map(([k]) => k);
 
       const btn = document.getElementById('genBtn');
-      btn.disabled = true;
-      btn.textContent = 'Myślę...';
-
+      btn.disabled = true; btn.textContent = 'Myślę...';
       try {
         const res = await fetch('/api/ideas', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            promptText: typed,
-            selectedSeries: state.selectedSeries,
-            rejectedHooks: state.rejectedHooks || [],
-            recentFormats,
-            rerollCount: state.rerollCount || 0
+            promptText: typed, selectedSeries: state.selectedSeries,
+            rejectedHooks: state.rejectedHooks || [], recentFormats, rerollCount: state.rerollCount || 0
           })
         });
         const data = await res.json().catch(() => ({}));
@@ -667,26 +724,14 @@
           state.currentIdea = data.idea;
           state.currentSource = data.model ? `AI (${data.model})` : 'AI (/api/ideas)';
           state.lastError = '';
-        } else {
-          state.lastError = data?.error || `HTTP ${res.status}`;
-        }
-      } catch (err) {
-        state.lastError = err?.message || 'Błąd połączenia z /api/ideas';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Generuj pomysł';
-        saveState();
-        renderIdea();
-      }
+        } else state.lastError = data?.error || `HTTP ${res.status}`;
+      } catch (err) { state.lastError = err?.message || 'Błąd połączenia z /api/ideas'; }
+      finally { btn.disabled = false; btn.textContent = 'Generuj pomysł'; saveState(); renderIdea(); }
     };
 
     document.getElementById('clearRejectedBtn').onclick = (e) => {
-      state.rejectedHooks = [];
-      state.rerollCount = 0;
-      saveState();
-      renderIdea();
-      flashButton(e.currentTarget, 'Zresetowano ✓');
-      showToast('Warianty zresetowane');
+      state.rejectedHooks = []; state.rerollCount = 0; saveState(); renderIdea();
+      flashButton(e.currentTarget, 'Zresetowano ✓'); showToast('Warianty zresetowane');
     };
 
     document.getElementById('copyIdeaBtn').onclick = async (e) => {
@@ -694,63 +739,44 @@
       if (!idea) { showToast('Najpierw wygeneruj pomysł'); return; }
       const text = [
         `[${state.selectedSeries || idea.format || 'Pomysł'}] ${idea.hook || ''}`,
-        `Audio: ${idea.audio || '—'}`,
-        'Ujęcia:',
-        ...(idea.shots || []).map((s, i) => `${i + 1}. ${s}`),
-        `CTA: ${idea.cta || '—'}`
+        `Audio: ${idea.audio || '—'}`, 'Ujęcia:',
+        ...(idea.shots || []).map((s, i) => `${i + 1}. ${s}`), `CTA: ${idea.cta || '—'}`
       ].join('\n');
       try { await navigator.clipboard.writeText(text); } catch {}
-      flashButton(e.currentTarget, 'Skopiowano ✓');
-      showToast('Scenariusz skopiowany');
+      flashButton(e.currentTarget, 'Skopiowano ✓'); showToast('Scenariusz skopiowany');
     };
 
     document.getElementById('markPostedBtn').onclick = (e) => {
       const fmt = state.selectedSeries || state.seriesList[0];
-      state.lastPosted[fmt] = new Date().toISOString();
-      saveState();
-      renderRadar();
-      flashButton(e.currentTarget, 'Zapisano ✓');
-      showToast(`Wrzucono dziś: ${fmt}`);
+      state.lastPosted[fmt] = new Date().toISOString(); saveState(); renderRadar();
+      flashButton(e.currentTarget, 'Zapisano ✓'); showToast(`Wrzucono dziś: ${fmt}`);
     };
 
     document.getElementById('toggleHoliday').onclick = (e) => {
-      state.holiday = !state.holiday;
-      document.body.classList.toggle('holiday', state.holiday);
-      e.currentTarget.classList.toggle('active-pill', state.holiday);
-      saveState();
+      state.holiday = !state.holiday; document.body.classList.toggle('holiday', state.holiday);
+      e.currentTarget.classList.toggle('active-pill', state.holiday); saveState();
       showToast(state.holiday ? 'Animacja włączona' : 'Animacja wyłączona');
     };
 
     document.getElementById('toggleDev').onclick = (e) => {
-      state.devMode = !state.devMode;
-      document.body.classList.toggle('dev-mode', state.devMode);
-      e.currentTarget.classList.toggle('active-pill', state.devMode);
-      saveState();
-      syncSeriesSelect();
-      renderIdea();
-      renderRadar();
+      state.devMode = !state.devMode; document.body.classList.toggle('dev-mode', state.devMode);
+      e.currentTarget.classList.toggle('active-pill', state.devMode); saveState();
+      syncSeriesSelect(); renderIdea(); renderRadar();
       showToast(state.devMode ? 'Tryb dewelopera: ON' : 'Tryb dewelopera: OFF');
     };
 
     const modal = document.getElementById('giftModal');
     document.getElementById('openGift').onclick = () => modal.classList.add('open');
-    document.getElementById('closeGift').onclick = () => {
-      state.giftSeen = true;
-      saveState();
-      modal.classList.remove('open');
-    };
+    document.getElementById('closeGift').onclick = () => { state.giftSeen = true; saveState(); modal.classList.remove('open'); };
 
     // Photo Lab
     const canvas = document.getElementById('photoCanvas');
     const ctx = canvas.getContext('2d');
-    let loadedImg = null;
-    let currentRatio = '9:16';
+    let loadedImg = null, currentRatio = '9:16';
     const RATIOS = { '9:16': [1080, 1920], '4:5': [1080, 1350], '1:1': [1080, 1080] };
     const sliders = ['posX', 'posY', 'brightness', 'contrast', 'saturate', 'warmth', 'vignette'];
 
-    function getSliders() {
-      return Object.fromEntries(sliders.map((id) => [id, +document.getElementById(id).value]));
-    }
+    function getSliders() { return Object.fromEntries(sliders.map((id) => [id, +document.getElementById(id).value])); }
     function syncSliderLabels() {
       const v = getSliders();
       document.getElementById('v-posX').textContent = `${v.posX}%`;
@@ -771,8 +797,7 @@
       const p = presets[name] || presets.reset;
       Object.entries(p).forEach(([k, val]) => { document.getElementById(k).value = val; });
       document.querySelectorAll('[data-preset]').forEach((b) => b.classList.toggle('active-pill', b.dataset.preset === name));
-      syncSliderLabels();
-      drawCanvas();
+      syncSliderLabels(); drawCanvas();
     }
     function drawCanvas() {
       const [w, h] = RATIOS[currentRatio];
@@ -783,17 +808,13 @@
         ctx.save();
         ctx.filter = `brightness(${v.brightness}%) contrast(${v.contrast}%) saturate(${v.saturate}%)`;
         const scale = Math.max(w / loadedImg.width, h / loadedImg.height);
-        const dw = loadedImg.width * scale; const dh = loadedImg.height * scale;
+        const dw = loadedImg.width * scale, dh = loadedImg.height * scale;
         ctx.drawImage(loadedImg, (w - dw) * (v.posX / 100), (h - dh) * (v.posY / 100), dw, dh);
         ctx.restore();
         if (v.warmth !== 0) {
-          ctx.save();
-          ctx.globalCompositeOperation = 'overlay';
-          ctx.fillStyle = v.warmth > 0
-            ? `rgba(255, 110, 175, ${Math.min(0.32, v.warmth / 100)})`
-            : `rgba(110, 165, 255, ${Math.min(0.28, Math.abs(v.warmth) / 100)})`;
-          ctx.fillRect(0, 0, w, h);
-          ctx.restore();
+          ctx.save(); ctx.globalCompositeOperation = 'overlay';
+          ctx.fillStyle = v.warmth > 0 ? `rgba(255, 110, 175, ${Math.min(0.32, v.warmth / 100)})` : `rgba(110, 165, 255, ${Math.min(0.28, Math.abs(v.warmth) / 100)})`;
+          ctx.fillRect(0, 0, w, h); ctx.restore();
         }
       } else {
         ctx.fillStyle = '#d1a7bc'; ctx.font = '600 34px system-ui, sans-serif'; ctx.textAlign = 'center';
@@ -801,8 +822,7 @@
       }
       if (v.vignette > 0) {
         const grad = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.28, w / 2, h / 2, Math.max(w, h) * 0.72);
-        grad.addColorStop(0, 'rgba(0,0,0,0)');
-        grad.addColorStop(1, `rgba(0,0,0,${v.vignette / 100})`);
+        grad.addColorStop(0, 'rgba(0,0,0,0)'); grad.addColorStop(1, `rgba(0,0,0,${v.vignette / 100})`);
         ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
       }
     }
@@ -811,18 +831,12 @@
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
-        img.onload = () => {
-          loadedImg = img;
-          document.getElementById('posX').value = 50;
-          document.getElementById('posY').value = 50;
-          syncSliderLabels(); drawCanvas();
-        };
+        img.onload = () => { loadedImg = img; document.getElementById('posX').value = 50; document.getElementById('posY').value = 50; syncSliderLabels(); drawCanvas(); };
         img.src = reader.result;
       };
       reader.readAsDataURL(file);
     }
-    const dropzone = document.getElementById('dropzone');
-    const photoInput = document.getElementById('photoInput');
+    const dropzone = document.getElementById('dropzone'), photoInput = document.getElementById('photoInput');
     dropzone.onclick = () => photoInput.click();
     photoInput.onchange = (e) => handlePhotoFile(e.target.files?.[0]);
     dropzone.ondragover = (e) => { e.preventDefault(); dropzone.classList.add('drag'); };
@@ -830,33 +844,22 @@
     dropzone.ondrop = (e) => { e.preventDefault(); dropzone.classList.remove('drag'); handlePhotoFile(e.dataTransfer.files?.[0]); };
     document.querySelectorAll('[data-preset]').forEach((b) => { b.onclick = () => applyPreset(b.dataset.preset); });
     document.querySelectorAll('[data-ratio]').forEach((b) => {
-      b.onclick = () => {
-        currentRatio = b.dataset.ratio;
-        document.querySelectorAll('[data-ratio]').forEach((x) => x.classList.toggle('active-pill', x === b));
-        drawCanvas();
-      };
+      b.onclick = () => { currentRatio = b.dataset.ratio; document.querySelectorAll('[data-ratio]').forEach((x) => x.classList.toggle('active-pill', x === b)); drawCanvas(); };
     });
     sliders.forEach((id) => { document.getElementById(id).oninput = () => { syncSliderLabels(); drawCanvas(); }; });
     document.getElementById('downloadPngBtn').onclick = () => {
       const a = document.createElement('a');
       a.download = `viral-kebab-${currentRatio.replace(':', 'x')}.png`;
-      a.href = canvas.toDataURL('image/png');
-      a.click();
-      showToast('Pobrano PNG');
+      a.href = canvas.toDataURL('image/png'); a.click(); showToast('Pobrano PNG');
     };
 
-    // Init
     initFx();
     document.body.classList.toggle('holiday', state.holiday);
     document.body.classList.toggle('dev-mode', state.devMode);
     document.getElementById('toggleHoliday').classList.toggle('active-pill', state.holiday);
     document.getElementById('toggleDev').classList.toggle('active-pill', state.devMode);
     if (!state.giftSeen) modal.classList.add('open');
-    syncSeriesSelect();
-    syncSliderLabels();
-    renderIdea();
-    renderRadar();
-    drawCanvas();
+    syncSeriesSelect(); syncSliderLabels(); renderIdea(); renderRadar(); drawCanvas();
   </script>
 </body>
 </html>
