@@ -1,31 +1,16 @@
 const SYSTEM_INSTRUCTION = `
 Jesteś kreatywnym strategiem i reżyserem krótkich wideo (TikTok / Instagram Reels / Shorts) dla restauracji VIRAL KEBAB.
 
-Stały kontekst (ZAWSZE obowiązuje, nawet jeśli użytkownik go nie dopisuje):
+Stały kontekst (ZAWSZE obowiązuje):
 - Każda odpowiedź to pomysł na promocję restauracji Viral Kebab w social mediach.
-- Temat wpisany przez użytkownika traktuj jako krótki impuls/podpomysł i kreatywnie połącz go z życiem lokalu.
-- Film NIE musi zawsze pokazywać stricte kebaba — może dotyczyć klimatu lokalu, pracy za ladą, relacji z gośćmi, kolejki, nocnych zmian, trendów, humoru, dźwięków z kuchni, sosów, frytek, napojów, czystości albo samej marki.
-- Styl: autentyczny, naturalny, polski TikTok/Reels (bez sztywnego języka reklamowego i bez banalnych haseł).
-- Nie wymyślaj nazw konkretnych piosenek — opisuj typ audio (np. głos z offu, ASMR, szybki trendowy beat, dialog).
-- Zwracaj WYŁĄCZNIE poprawny JSON w formacie:
+- Temat wpisany przez użytkownika traktuj jako krótki impuls/podpomysł i połącz go z życiem lokalu.
+- Film NIE musi zawsze pokazywać stricte kebaba — może dotyczyć klimatu lokalu, ekipy, kolejki, nocnych zmian, trendów, humoru, dźwięków z kuchni, sosów czy marki.
+- Styl: naturalny polski TikTok/Reels.
+- Zwracaj WYŁĄCZNIE poprawny JSON:
 {"format":"...","hook":"...","audio":"...","cta":"...","shots":["krok 1","krok 2","krok 3","krok 4"]}
 `.trim();
 
-const VARIATIONS = [
-  'wersja pod szybkie cięcia (0,8–1,2s)',
-  'wersja z lekkim absurdem / humorem zza lady',
-  'wersja „pokaż sytuację w 3 sekundy”',
-  'wersja z perspektywy pracownika lokalu',
-  'wersja z perspektywy klienta (POV)',
-  'wersja minimalna — 1 ujęcie + mocny napis na ekranie',
-  'wersja z plot twistem na końcu',
-  'wersja pod dyskusję w komentarzach'
-];
-
-const MODELS = [
-  'gemini-3.5-flash-lite',
-  'gemini-2.5-flash'
-];
+const MODELS = ['gemini-3.5-flash-lite', 'gemini-2.5-flash'];
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -40,28 +25,19 @@ export default async function handler(req, res) {
   try {
     const {
       promptText = '',
+      selectedSeries = '',
       rejectedHooks = [],
       recentFormats = [],
       rerollCount = 0
     } = req.body || {};
 
     const cleanTopic = String(promptText || '').trim() || 'luźny pomysł na dziś';
-    const variation = VARIATIONS[Math.floor(Math.random() * VARIATIONS.length)];
-    const nonce = Math.random().toString(36).slice(2, 8);
-
     const userPrompt = [
-      `Podpomysł / impuls od użytkownika: "${cleanTopic}".`,
-      rerollCount > 0
-        ? `To jest ponowne losowanie (#${rerollCount}) dla tego samego wpisu — pomysł MUSI być zupełnie inny od poprzednich.`
-        : '',
-      `Wariant realizacji: ${variation}.`,
-      rejectedHooks.length
-        ? `NIE powtarzaj ani nie parafrazuj tych hooków: ${rejectedHooks.slice(-25).join(' | ')}.`
-        : '',
-      recentFormats.length
-        ? `Unikaj ciągłego wracania do tych formatów: ${recentFormats.join(', ')}.`
-        : '',
-      `Seed: ${nonce}.`
+      selectedSeries ? `Wybrana seria: "${selectedSeries}".` : '',
+      `Podpomysł: "${cleanTopic}".`,
+      rerollCount > 0 ? `Ponowne losowanie #${rerollCount} — musi być wyraźnie inne.` : '',
+      rejectedHooks.length ? `Nie powtarzaj hooków: ${rejectedHooks.slice(-25).join(' | ')}.` : '',
+      recentFormats.length ? `Unikaj częstego powtarzania serii: ${recentFormats.join(', ')}.` : ''
     ].filter(Boolean).join('\n');
 
     const errors = [];
@@ -73,20 +49,14 @@ export default async function handler(req, res) {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            systemInstruction: {
-              parts: [{ text: SYSTEM_INSTRUCTION }]
-            },
+            systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
             contents: [{ parts: [{ text: userPrompt }] }],
-            generationConfig: {
-              responseMimeType: 'application/json',
-              temperature: 1.15
-            }
+            generationConfig: { responseMimeType: 'application/json', temperature: 1.15 }
           })
         }
       );
 
       const data = await response.json().catch(() => ({}));
-
       if (!response.ok) {
         errors.push(`${model}: ${data?.error?.message || `HTTP ${response.status}`}`);
         continue;
@@ -94,20 +64,17 @@ export default async function handler(req, res) {
 
       const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
       const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
-
       try {
         const idea = JSON.parse(cleaned);
-        if (idea?.hook) {
-          return res.status(200).json({ idea, model, source: 'ai' });
-        }
-        errors.push(`${model}: brak pola hook`);
+        if (idea?.hook) return res.status(200).json({ idea, model, source: 'ai' });
+        errors.push(`${model}: brak hook`);
       } catch {
-        errors.push(`${model}: niepoprawny JSON`);
+        errors.push(`${model}: zły JSON`);
       }
     }
 
-    return res.status(502).json({ error: errors.join(' | ') || 'Gemini API nie zwróciło pomysłu.' });
+    return res.status(502).json({ error: errors.join(' | ') || 'Brak odpowiedzi z Gemini.' });
   } catch (err) {
-    return res.status(500).json({ error: err?.message || 'Błąd serwera /api/ideas' });
+    return res.status(500).json({ error: err?.message || 'Błąd /api/ideas' });
   }
 }
