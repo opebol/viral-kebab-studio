@@ -1,0 +1,32 @@
+name: Update Viral Kebab Trends
+
+on:
+  schedule:
+    - cron: '0 5 * * *' # 06:00 rano czasu polskiego (zima)
+  workflow_dispatch: # pozwala odpalić ręcznie jednym kliknięciem
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Pobierz prawdziwe trendy i zapisz JSON
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/update-trends.mjs
+
+      - name: Zapisz nowe pliki w repozytorium
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/trends-pl.json public/trends-world.json || true
+          git diff --cached --quiet || git commit -m "Auto: aktualizuj trendy $(date +%Y-%m-%d)"
+          git push
