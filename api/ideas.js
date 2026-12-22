@@ -9,10 +9,10 @@ const VARIATIONS = [
   'wersja z plot twistem na końcu'
 ];
 
+// Zostawiamy tylko aktualne modele (bez wycofanego 1.5-flash)
 const MODELS = [
   'gemini-2.5-flash',
-  'gemini-2.0-flash',
-  'gemini-1.5-flash'
+  'gemini-2.5-flash-lite'
 ];
 
 export default async function handler(req, res) {
@@ -46,7 +46,7 @@ export default async function handler(req, res) {
         : '',
       `Wariant realizacji: ${variation}.`,
       rejectedHooks.length
-        ? `NIE powtarzaj ani nie parafrazuj tych hooków: ${rejectedHooks.slice(-20).join(' | ')}.`
+        ? `NIE powtarzaj ani nie parafrazuj tych hooków: ${rejectedHooks.slice(-25).join(' | ')}.`
         : '',
       recentFormats.length
         ? `Unikaj ciągłego wracania do tych formatów: ${recentFormats.join(', ')}.`
@@ -57,7 +57,7 @@ export default async function handler(req, res) {
       '{"format":"...","hook":"...","audio":"...","cta":"...","shots":["krok 1","krok 2","krok 3","krok 4"]}'
     ].filter(Boolean).join('\n');
 
-    let lastError = null;
+    const errors = [];
 
     for (const model of MODELS) {
       const response = await fetch(
@@ -78,7 +78,7 @@ export default async function handler(req, res) {
       const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        lastError = data?.error?.message || `HTTP ${response.status} (${model})`;
+        errors.push(`${model}: ${data?.error?.message || `HTTP ${response.status}`}`);
         continue;
       }
 
@@ -90,13 +90,13 @@ export default async function handler(req, res) {
         if (idea?.hook) {
           return res.status(200).json({ idea, model, source: 'ai' });
         }
-        lastError = `Brak pola hook w odpowiedzi (${model})`;
+        errors.push(`${model}: brak pola hook`);
       } catch {
-        lastError = `Niepoprawny JSON z modelu (${model})`;
+        errors.push(`${model}: niepoprawny JSON`);
       }
     }
 
-    return res.status(502).json({ error: lastError || 'Gemini API nie zwróciło pomysłu.' });
+    return res.status(502).json({ error: errors.join(' | ') || 'Gemini API nie zwróciło pomysłu.' });
   } catch (err) {
     return res.status(500).json({ error: err?.message || 'Błąd serwera /api/ideas' });
   }
