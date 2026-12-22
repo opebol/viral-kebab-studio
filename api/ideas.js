@@ -9,6 +9,12 @@ const VARIATIONS = [
   'wersja z plot twistem na końcu'
 ];
 
+const MODELS = [
+  'gemini-2.5-flash',
+  'gemini-2.0-flash',
+  'gemini-1.5-flash'
+];
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -16,7 +22,7 @@ export default async function handler(req, res) {
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return res.status(503).json({ error: 'Missing GEMINI_API_KEY', fallback: true });
+    return res.status(503).json({ error: 'Brak GEMINI_API_KEY w zmiennych środowiskowych Vercela.' });
   }
 
   try {
@@ -34,48 +40,64 @@ export default async function handler(req, res) {
     const prompt = [
       'Jesteś kreatywnym reżyserem krótkich wideo (TikTok / Reels / Shorts) dla marki VIRAL KEBAB.',
       `Użytkownik wpisał dokładnie: "${cleanTopic}".`,
-      'Zignoruj sztywne kategorie — wymyśl 1 konkretny, świeży pomysł na rolkę dopasowany do tego wpisu.',
+      'Wymyśl 1 konkretny, świeży pomysł na rolkę dopasowany do tego wpisu.',
       rerollCount > 0
         ? `To jest ponowne losowanie (#${rerollCount}) dla tego samego wpisu — MUSI być wyraźnie inne od poprzednich.`
         : '',
       `Wariant realizacji: ${variation}.`,
       rejectedHooks.length
-        ? `NIE powtarzaj ani nie parafrazuj tych hooków/pomysłów: ${rejectedHooks.slice(-20).join(' | ')}.`
+        ? `NIE powtarzaj ani nie parafrazuj tych hooków: ${rejectedHooks.slice(-20).join(' | ')}.`
         : '',
       recentFormats.length
-        ? `Staraj się nie wracać ciągle do tych formatów: ${recentFormats.join(', ')}.`
+        ? `Unikaj ciągłego wracania do tych formatów: ${recentFormats.join(', ')}.`
         : '',
-      'Nie wymyślaj nazw konkretnych trendów dźwiękowych — podaj typ audio (np. głos z offu, ASMR, szybki beat).',
+      'Nie wymyślaj nazw konkretnych trendów dźwiękowych — podaj typ audio.',
       `Seed: ${nonce}.`,
       'Zwróć WYŁĄCZNIE poprawny JSON:',
       '{"format":"...","hook":"...","audio":"...","cta":"...","shots":["krok 1","krok 2","krok 3","krok 4"]}'
     ].filter(Boolean).join('\n');
 
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: {
-            responseMimeType: 'application/json',
-            temperature: 1.15
-          }
-        })
-      }
-    );
+    let lastError = null;
 
-    if (!response.ok) {
-      return res.status(502).json({ error: 'Upstream AI error', fallback: true });
+    for (const model of MODELS) {
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+              responseMimeType: 'application/json',
+              temperature: 1.15
+            }
+          })
+        }
+      );
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        lastError = data?.error?.message || `HTTP ${response.status} (${model})`;
+        continue;
+      }
+
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+
+      try {
+        const idea = JSON.parse(cleaned);
+        if (idea?.hook) {
+          return res.status(200).json({ idea, model, source: 'ai' });
+        }
+        lastError = `Brak pola hook w odpowiedzi (${model})`;
+      } catch {
+        lastError = `Niepoprawny JSON z modelu (${model})`;
+      }
     }
 
-    const data = await response.json();
-    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
-    const parsed = JSON.parse(rawText);
-
-    return res.status(200).json({ idea: parsed, source: 'ai' });
+    return res.status(502).json({ error: lastError || 'Gemini API nie zwróciło pomysłu.' });
   } catch (err) {
-    return res.status(500).json({ error: err.message, fallback: true });
+    return res.status(500).json({ error: err?.message || 'Błąd serwera /api/ideas' });
   }
 }
