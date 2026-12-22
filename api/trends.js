@@ -160,7 +160,7 @@ export default async function handler(req, res) {
       'Wymagania:',
       '- trends: dokładnie 5 aktualnych trendów/formatów wideo.',
       '- sounds: dokładnie 5 popularnych piosenek lub dźwięków.',
-      '- dramas: dokładnie 3 aktualne afery/dramy internetowe (neutralny opis faktów/sporów + safeTopic bez hejtu, pomówień i ryzyka cancela).'
+      '- dramas: dokładnie 3 głośne afery/dramy w stylu polskiego YouTube-komentarza (jak Konopskyy / Gimper): twórcy, sponsorzy, regulaminy, odklejki, kulisy branży. W "note" krótko o co chodzi, w "safeTopic" konkretny kąt na TikToka dla Viral Kebab (dystans, mem, porównanie do lokalu — zero hejtu i pomówień).'
     ].join('\n');
 
     try {
