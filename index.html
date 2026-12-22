@@ -145,7 +145,7 @@
 
     <section id="tab-ideas" class="card">
       <div class="stack prompt-row">
-        <input id="promptInput" type="text" placeholder="Np. trend teraz na tik toku..." />
+        <input id="promptInput" type="text" placeholder="Wpisz temat (opcjonalnie)..." />
         <button class="primary" id="genBtn">Generuj pomysł</button>
       </div>
       <div class="series-picker" id="seriesPicker">
@@ -156,7 +156,7 @@
       <div class="muted" style="margin-top:8px;" id="rerollInfo">Nie pasuje? Kliknij „Generuj pomysł” jeszcze raz.</div>
       <div id="ideaBox" style="margin-top:16px;">
         <span class="pill" id="ideaFormat">AI</span>
-        <h2 id="ideaHook" style="margin:10px 0 6px;font-size:20px;">Wpisz temat i kliknij „Generuj pomysł”.</h2>
+        <h2 id="ideaHook" style="margin:10px 0 6px;font-size:20px;">Wpisz temat albo kliknij „Generuj pomysł”.</h2>
         <div class="muted" id="ideaMeta">Audio: — · CTA: —</div>
         <ul class="checklist" id="ideaShots"></ul>
         <div class="row">
@@ -247,12 +247,12 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'vk_studio_v9';
+    const STORAGE_KEY = 'vk_studio_v10';
     const DEFAULT_SERIES = ['POV w kolejce', 'Test smaku / Sosy', 'Waga & Cena', 'Kuchnia ASMR', 'Komentarz → Wideo', 'Nowość / Drop'];
     const defaultState = {
       giftSeen: false, holiday: true, devMode: false, seriesDays: 6, seriesDaysMap: {},
       seriesList: [...DEFAULT_SERIES], selectedSeries: DEFAULT_SERIES[0], trendRegion: 'PL',
-      lastPosted: {}, promptText: 'trend teraz na tik toku', lastPromptUsed: '',
+      lastPosted: {}, promptText: '', lastPromptUsed: '',
       rejectedHooks: [], rerollCount: 0, currentIdea: null, currentSource: 'brak', lastError: ''
     };
     function loadState() {
@@ -335,7 +335,7 @@
       const idea = state.currentIdea, ul = document.getElementById('ideaShots'); ul.innerHTML = '';
       if (!idea) {
         document.getElementById('ideaFormat').textContent = state.selectedSeries;
-        document.getElementById('ideaHook').textContent = 'Wpisz temat i kliknij „Generuj pomysł”.';
+        document.getElementById('ideaHook').textContent = 'Wpisz temat albo kliknij „Generuj pomysł”.';
         document.getElementById('ideaMeta').textContent = 'Audio: — · CTA: —';
       } else {
         document.getElementById('ideaFormat').textContent = state.selectedSeries || idea.format || 'Pomysł';
@@ -405,9 +405,7 @@
       const dHeading = document.getElementById('dramaHeading');
       const isWorld = (data?.region || state.trendRegion) === 'WORLD';
 
-      if (dHeading) {
-        dHeading.textContent = isWorld ? 'Afery i dramy — Świat' : 'Afery i dramy — Polska';
-      }
+      if (dHeading) dHeading.textContent = isWorld ? 'Afery i dramy — Świat' : 'Afery i dramy — Polska';
 
       const updated = data?.updatedAt ? new Date(data.updatedAt).toLocaleString('pl-PL') : '—';
       const nextRef = data?.nextRefreshAt ? new Date(data.nextRefreshAt).toLocaleString('pl-PL') : 'jutro 06:00';
@@ -440,7 +438,7 @@
         const card = document.createElement('div'); card.className = 'drama-card';
         card.innerHTML = `<strong>${dr.title}</strong><div class="muted">${dr.note || ''}</div><button class="small primary drama-btn">Wymyśl TikToka (bezpiecznie)</button>`;
         card.querySelector('.drama-btn').onclick = () => {
-          const safePrompt = `Bezpieczny TikTok bez hejtu, pomówień i ryzyka cancela (z dystansem i humorem marki): ${dr.safeTopic || dr.title}`;
+          const safePrompt = `Kąt pod Viral Kebab w stylu komentarza YT (bez hejtu, pomówień i ryzyka cancela): ${dr.safeTopic || dr.title}`;
           document.getElementById('promptInput').value = safePrompt;
           switchTab('ideas'); document.getElementById('genBtn').click();
         };
