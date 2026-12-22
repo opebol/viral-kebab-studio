@@ -15,6 +15,7 @@
       --accent: #ff6a00;
       --accent-2: #ff8c38;
       --holiday: #ffd166;
+      --err: #ff5c5c;
     }
     * { box-sizing: border-box; }
     body {
@@ -66,6 +67,7 @@
     .status-fresh { border-color: rgba(46, 204, 113, 0.55); }
     .status-recent { border-color: rgba(241, 196, 15, 0.45); }
     .muted { color: var(--muted); font-size: 13px; }
+    .err-text { color: var(--err); font-size: 13px; }
     .pill {
       display: inline-block; padding: 3px 9px; border-radius: 999px;
       background: rgba(255,106,0,0.16); color: var(--accent-2); font-size: 12px; font-weight: 700;
@@ -123,7 +125,7 @@
       </div>
 
       <div id="ideaBox" style="margin-top: 16px;">
-        <span class="pill" id="ideaFormat">Pomysł</span>
+        <span class="pill" id="ideaFormat">AI</span>
         <h2 id="ideaHook" style="margin: 8px 0 6px; font-size: 20px;">Wpisz temat i kliknij „Generuj pomysł”.</h2>
         <div class="muted" id="ideaMeta">Audio: — · CTA: —</div>
         <ul class="checklist" id="ideaShots"></ul>
@@ -133,6 +135,7 @@
           <button id="clearRejectedBtn" title="Zapomnij odrzucone pomysły dla bieżącego tematu">Reset wariantów</button>
           <span class="muted" id="ideaSource"></span>
         </div>
+        <div class="err-text" id="ideaError" style="margin-top: 10px;"></div>
       </div>
     </section>
 
@@ -219,7 +222,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'vk_studio_v2';
+    const STORAGE_KEY = 'vk_studio_v3';
     const FORMATS = [
       'POV w kolejce',
       'Test smaku / Sosy',
@@ -227,36 +230,6 @@
       'Kuchnia ASMR',
       'Komentarz → Wideo',
       'Nowość / Drop'
-    ];
-    const FALLBACK_IDEAS = [
-      {
-        format: 'Kuchnia ASMR',
-        hook: 'Zero muzyki. Tylko nóż i chrupiący lawasz.',
-        audio: 'Czyste ASMR bez podkładu',
-        cta: 'Który sos wchodzi pierwszy?',
-        shots: ['Zbliżenie na krojenie mięsa (2s)', 'Rozkładanie lawasza i sosów (2s)', 'Ciasne zwinięcie (2s)', 'Przekrój na pół w kadrze (2s)']
-      },
-      {
-        format: 'Waga & Cena',
-        hook: 'Sprawdzamy, czy największy box naprawdę ma tyle mięsa.',
-        audio: 'Dynamiczny głos z offu',
-        cta: 'Zjadłbyś sam czy dzielisz się na pół?',
-        shots: ['Pusty box na wadze (1.5s)', 'Dokładanie mięsa i dodatków (3s)', 'Wynik końcowy na wadze (2s)', 'Krótki gryz do kamery (2s)']
-      },
-      {
-        format: 'Komentarz → Wideo',
-        hook: '„Za mało sosu” — pokażmy jak to wygląda na żywo.',
-        audio: 'Szybki beat z lekkim basem',
-        cta: 'Zostaw swój typ na kolejny odcinek.',
-        shots: ['Screen/cytat komentarza (1.5s)', 'Polewanie sosem od krawędzi do krawędzi (3s)', 'Przekrój środka (2s)']
-      },
-      {
-        format: 'POV w kolejce',
-        hook: 'Stoisz o 23:40 i próbujesz nie zmienić zamówienia na większe.',
-        audio: 'Głos z offu + lekki podkład',
-        cta: 'Dajesz radę czy od razu XL?',
-        shots: ['Wejście do lokalu z perspektywy klienta (2s)', 'Spojrzenie na menu/ladę (2s)', 'Wydanie zamówienia (2s)', 'Szybki uśmiech do kamery (1.5s)']
-      }
     ];
 
     const defaultState = {
@@ -267,8 +240,9 @@
       lastPromptUsed: '',
       rejectedHooks: [],
       rerollCount: 0,
-      currentIdea: FALLBACK_IDEAS[0],
-      currentSource: 'bank offline'
+      currentIdea: null,
+      currentSource: 'brak',
+      lastError: ''
     };
 
     function loadState() {
@@ -287,23 +261,33 @@
     }
 
     function renderIdea() {
-      const idea = state.currentIdea || FALLBACK_IDEAS[0];
-      document.getElementById('ideaFormat').textContent = idea.format || 'Pomysł';
-      document.getElementById('ideaHook').textContent = idea.hook || '';
-      document.getElementById('ideaMeta').textContent = `Audio: ${idea.audio || '—'} · CTA: ${idea.cta || '—'}`;
-      document.getElementById('ideaSource').textContent = `Źródło: ${state.currentSource}`;
+      const idea = state.currentIdea;
+      const ul = document.getElementById('ideaShots');
+      ul.innerHTML = '';
+
+      if (!idea) {
+        document.getElementById('ideaFormat').textContent = 'AI';
+        document.getElementById('ideaHook').textContent = 'Wpisz temat i kliknij „Generuj pomysł”.';
+        document.getElementById('ideaMeta').textContent = 'Audio: — · CTA: —';
+        document.getElementById('ideaSource').textContent = '';
+      } else {
+        document.getElementById('ideaFormat').textContent = idea.format || 'Pomysł';
+        document.getElementById('ideaHook').textContent = idea.hook || '';
+        document.getElementById('ideaMeta').textContent = `Audio: ${idea.audio || '—'} · CTA: ${idea.cta || '—'}`;
+        document.getElementById('ideaSource').textContent = `Źródło: ${state.currentSource || 'AI'}`;
+        (idea.shots || []).forEach((s, i) => {
+          const li = document.createElement('li');
+          li.innerHTML = `<input type="checkbox" id="shot-${i}" /> <label for="shot-${i}">${s}</label>`;
+          ul.appendChild(li);
+        });
+      }
+
+      document.getElementById('ideaError').textContent = state.lastError ? `Błąd AI: ${state.lastError}` : '';
+
       const rejectedCount = (state.rejectedHooks || []).length;
       document.getElementById('rerollInfo').textContent = rejectedCount
         ? `Nie pasuje? Kliknij „Generuj pomysł” jeszcze raz bez ponownego wpisywania. (Odrzucone warianty: ${rejectedCount})`
         : 'Nie pasuje? Kliknij „Generuj pomysł” jeszcze raz bez ponownego wpisywania.';
-
-      const ul = document.getElementById('ideaShots');
-      ul.innerHTML = '';
-      (idea.shots || []).forEach((s, i) => {
-        const li = document.createElement('li');
-        li.innerHTML = `<input type="checkbox" id="shot-${i}" /> <label for="shot-${i}">${s}</label>`;
-        ul.appendChild(li);
-      });
     }
 
     function renderRadar() {
@@ -358,6 +342,7 @@
 
       state.promptText = typed;
       state.lastPromptUsed = typed;
+      state.lastError = '';
 
       const recentFormats = Object.entries(state.lastPosted || {})
         .filter(([, iso]) => daysSince(iso) <= 3)
@@ -378,22 +363,16 @@
             rerollCount: state.rerollCount || 0
           })
         });
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         if (res.ok && data?.idea?.hook) {
           state.currentIdea = data.idea;
-          state.currentSource = 'AI (/api/ideas)';
+          state.currentSource = data.model ? `AI (${data.model})` : 'AI (/api/ideas)';
+          state.lastError = '';
         } else {
-          throw new Error('fallback');
+          state.lastError = data?.error || `HTTP ${res.status}`;
         }
-      } catch {
-        const unused = FALLBACK_IDEAS.filter((x) => !(state.rejectedHooks || []).includes(x.hook));
-        const pool = unused.length ? unused : FALLBACK_IDEAS;
-        const base = pool[Math.floor(Math.random() * pool.length)];
-        state.currentIdea = {
-          ...base,
-          hook: typed ? `${base.hook} (${typed})` : base.hook
-        };
-        state.currentSource = 'bank offline';
+      } catch (err) {
+        state.lastError = err?.message || 'Błąd połączenia z /api/ideas';
       } finally {
         btn.disabled = false;
         btn.textContent = 'Generuj pomysł';
@@ -411,12 +390,13 @@
 
     document.getElementById('copyIdeaBtn').onclick = () => {
       const idea = state.currentIdea;
+      if (!idea) return;
       const text = [
-        `[${idea.format}] ${idea.hook}`,
-        `Audio: ${idea.audio}`,
+        `[${idea.format || 'Pomysł'}] ${idea.hook || ''}`,
+        `Audio: ${idea.audio || '—'}`,
         'Ujęcia:',
         ...(idea.shots || []).map((s, i) => `${i + 1}. ${s}`),
-        `CTA: ${idea.cta}`
+        `CTA: ${idea.cta || '—'}`
       ].join('\n');
       navigator.clipboard?.writeText(text);
     };
@@ -428,7 +408,7 @@
     }
 
     document.getElementById('markPostedBtn').onclick = () => {
-      const fmt = FORMATS.includes(state.currentIdea.format) ? state.currentIdea.format : FORMATS[0];
+      const fmt = FORMATS.includes(state.currentIdea?.format) ? state.currentIdea.format : FORMATS[0];
       markPosted(fmt);
     };
 
