@@ -43,6 +43,7 @@
     button.primary { background: var(--accent); border-color: var(--accent); color: #111; }
     button.primary:hover { background: var(--accent-2); }
     button.active-pill { border-color: var(--accent); color: var(--accent-2); }
+    button.small { padding: 7px 10px; font-size: 12px; }
     .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
     .tab.active { background: var(--accent); color: #111; border-color: var(--accent); }
     .card {
@@ -64,8 +65,8 @@
       background: var(--card-2); border: 1px solid var(--border);
       border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
     }
-    .status-fresh { border-color: rgba(46, 204, 113, 0.55); }
-    .status-recent { border-color: rgba(241, 196, 15, 0.45); }
+    .status-fresh { border-color: rgba(46, 204, 113, 0.7); }
+    .status-recent { border-color: rgba(241, 196, 15, 0.55); }
     .muted { color: var(--muted); font-size: 13px; }
     .err-text { color: var(--err); font-size: 13px; }
     .pill {
@@ -140,16 +141,9 @@
     </section>
 
     <section id="tab-radar" class="card hidden">
-      <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
-        <div>
-          <h3 style="margin: 0;">Radar Serii</h3>
-          <div class="muted">Zielona ramka = dawno nie było, warto teraz nagrać.</div>
-        </div>
-        <div class="row">
-          <button id="exportJsonBtn">Eksport JSON</button>
-          <button id="importJsonBtn">Import JSON</button>
-          <input type="file" id="importFile" accept=".json" class="hidden" />
-        </div>
+      <div style="margin-bottom: 12px;">
+        <h3 style="margin: 0;">Radar Serii</h3>
+        <div class="muted">Zielona ramka = 6+ dni (pora nagrać) · Żółta ramka = 3–5 dni.</div>
       </div>
       <div class="radar-grid" id="radarGrid"></div>
     </section>
@@ -176,6 +170,14 @@
       </div>
 
       <div class="sliders">
+        <div class="slider-box">
+          <label><span>Kadr poziomo (X)</span><span id="v-posX">50%</span></label>
+          <input type="range" id="posX" min="0" max="100" value="50" />
+        </div>
+        <div class="slider-box">
+          <label><span>Kadr pionowo (Y)</span><span id="v-posY">50%</span></label>
+          <input type="range" id="posY" min="0" max="100" value="50" />
+        </div>
         <div class="slider-box">
           <label><span>Jasność</span><span id="v-brightness">100%</span></label>
           <input type="range" id="brightness" min="70" max="135" value="100" />
@@ -204,8 +206,6 @@
 
       <div class="row">
         <button class="primary" id="downloadPngBtn">Pobierz PNG</button>
-        <button id="photoPostedBtn">Wrzucono dziś (Radar)</button>
-        <span class="muted" id="photoStatus"></span>
       </div>
     </section>
   </div>
@@ -260,6 +260,41 @@
       return Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
     }
 
+    function downloadCalendarReminder(fmt, daysAhead = 6) {
+      const target = new Date(Date.now() + daysAhead * 86400000);
+      target.setHours(12, 0, 0, 0);
+      const pad = (n) => String(n).padStart(2, '0');
+      const fmtDate = (d) =>
+        `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+      const end = new Date(target.getTime() + 30 * 60000);
+
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Viral Kebab Studio//PL',
+        'BEGIN:VEVENT',
+        `UID:${Date.now()}@viralkebab`,
+        `DTSTAMP:${fmtDate(new Date())}`,
+        `DTSTART:${fmtDate(target)}`,
+        `DTEND:${fmtDate(end)}`,
+        `SUMMARY:Viral Kebab — czas na serię: ${fmt}`,
+        'DESCRIPTION:Minęło 6 dni od ostatniego wrzucenia tego formatu.',
+        'BEGIN:VALARM',
+        'TRIGGER:-PT0M',
+        'ACTION:DISPLAY',
+        `DESCRIPTION:Przypomnienie: ${fmt}`,
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `przypomnienie-${fmt.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics`;
+      a.click();
+    }
+
     function renderIdea() {
       const idea = state.currentIdea;
       const ul = document.getElementById('ideaShots');
@@ -296,18 +331,22 @@
       FORMATS.forEach((fmt) => {
         const d = daysSince(state.lastPosted[fmt]);
         const label = d === 999 ? 'Jeszcze nie wrzucano' : `Ostatnio: ${d} dni temu`;
-        const cls = d >= 4 ? 'status-fresh' : d >= 2 ? 'status-recent' : '';
+        const cls = d >= 6 ? 'status-fresh' : (d >= 3 && d <= 5) ? 'status-recent' : '';
         const div = document.createElement('div');
         div.className = `radar-item ${cls}`;
         div.innerHTML = `
           <strong>${fmt}</strong>
           <span class="muted">${label}</span>
-          <button data-fmt="${fmt}">Wrzucono dziś</button>
+          <button class="posted-btn">Wrzucono dziś</button>
+          <button class="small remind-btn">Alert za 6 dni (Kalendarz)</button>
         `;
-        div.querySelector('button').onclick = () => {
+        div.querySelector('.posted-btn').onclick = () => {
           state.lastPosted[fmt] = new Date().toISOString();
           saveState();
           renderRadar();
+        };
+        div.querySelector('.remind-btn').onclick = () => {
+          downloadCalendarReminder(fmt, 6);
         };
         grid.appendChild(div);
       });
@@ -426,24 +465,6 @@
       modal.classList.remove('open');
     };
 
-    document.getElementById('exportJsonBtn').onclick = () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'viral-kebab-studio-backup.json';
-      a.click();
-    };
-    document.getElementById('importJsonBtn').onclick = () => document.getElementById('importFile').click();
-    document.getElementById('importFile').onchange = async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      state = { ...defaultState, ...JSON.parse(await file.text()) };
-      promptInput.value = state.promptText || '';
-      saveState();
-      renderIdea();
-      renderRadar();
-    };
-
     // Photo Lab
     const canvas = document.getElementById('photoCanvas');
     const ctx = canvas.getContext('2d');
@@ -456,9 +477,11 @@
       '1:1': [1080, 1080]
     };
 
-    const sliders = ['brightness', 'contrast', 'saturate', 'warmth', 'vignette'];
+    const sliders = ['posX', 'posY', 'brightness', 'contrast', 'saturate', 'warmth', 'vignette'];
     function getSliders() {
       return {
+        posX: +document.getElementById('posX').value,
+        posY: +document.getElementById('posY').value,
         brightness: +document.getElementById('brightness').value,
         contrast: +document.getElementById('contrast').value,
         saturate: +document.getElementById('saturate').value,
@@ -468,6 +491,8 @@
     }
     function syncSliderLabels() {
       const v = getSliders();
+      document.getElementById('v-posX').textContent = `${v.posX}%`;
+      document.getElementById('v-posY').textContent = `${v.posY}%`;
       document.getElementById('v-brightness').textContent = `${v.brightness}%`;
       document.getElementById('v-contrast').textContent = `${v.contrast}%`;
       document.getElementById('v-saturate').textContent = `${v.saturate}%`;
@@ -477,7 +502,7 @@
 
     function applyPreset(name) {
       const presets = {
-        reset:  { brightness: 100, contrast: 100, saturate: 100, warmth: 0,  vignette: 25 },
+        reset:  { posX: 50, posY: 50, brightness: 100, contrast: 100, saturate: 100, warmth: 0,  vignette: 25 },
         night:  { brightness: 94,  contrast: 122, saturate: 118, warmth: 16, vignette: 48 },
         lavash: { brightness: 106, contrast: 118, saturate: 126, warmth: 22, vignette: 20 },
         clean:  { brightness: 112, contrast: 106, saturate: 108, warmth: 6,  vignette: 10 }
@@ -504,7 +529,9 @@
         const scale = Math.max(w / loadedImg.width, h / loadedImg.height);
         const dw = loadedImg.width * scale;
         const dh = loadedImg.height * scale;
-        ctx.drawImage(loadedImg, (w - dw) / 2, (h - dh) / 2, dw, dh);
+        const dx = (w - dw) * (v.posX / 100);
+        const dy = (h - dh) * (v.posY / 100);
+        ctx.drawImage(loadedImg, dx, dy, dw, dh);
         ctx.restore();
 
         if (v.warmth !== 0) {
@@ -537,7 +564,13 @@
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
-        img.onload = () => { loadedImg = img; drawCanvas(); };
+        img.onload = () => {
+          loadedImg = img;
+          document.getElementById('posX').value = 50;
+          document.getElementById('posY').value = 50;
+          syncSliderLabels();
+          drawCanvas();
+        };
         img.src = reader.result;
       };
       reader.readAsDataURL(file);
@@ -574,10 +607,6 @@
       a.download = `viral-kebab-${currentRatio.replace(':', 'x')}.png`;
       a.href = canvas.toDataURL('image/png');
       a.click();
-    };
-    document.getElementById('photoPostedBtn').onclick = () => {
-      markPosted('Nowość / Drop');
-      document.getElementById('photoStatus').textContent = 'Zapisano w Radarze Serii.';
     };
 
     // Init
