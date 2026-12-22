@@ -225,7 +225,7 @@
       <div class="trend-list" id="trendList"></div>
       <h3 style="margin:18px 0 8px;">TOP 5 dźwięków</h3>
       <div class="sound-list" id="soundList"></div>
-      <h3 style="margin:18px 0 8px;">Afery i dramy (PL)</h3>
+      <h3 id="dramaHeading" style="margin:18px 0 8px;">Afery i dramy — Polska</h3>
       <div class="drama-list" id="dramaList"></div>
     </section>
   </div>
@@ -247,7 +247,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'vk_studio_v8';
+    const STORAGE_KEY = 'vk_studio_v9';
     const DEFAULT_SERIES = ['POV w kolejce', 'Test smaku / Sosy', 'Waga & Cena', 'Kuchnia ASMR', 'Komentarz → Wideo', 'Nowość / Drop'];
     const defaultState = {
       giftSeen: false, holiday: true, devMode: false, seriesDays: 6, seriesDaysMap: {},
@@ -402,15 +402,27 @@
       const tList = document.getElementById('trendList');
       const sList = document.getElementById('soundList');
       const dList = document.getElementById('dramaList');
+      const dHeading = document.getElementById('dramaHeading');
+      const isWorld = (data?.region || state.trendRegion) === 'WORLD';
+
+      if (dHeading) {
+        dHeading.textContent = isWorld ? 'Afery i dramy — Świat' : 'Afery i dramy — Polska';
+      }
+
       const updated = data?.updatedAt ? new Date(data.updatedAt).toLocaleString('pl-PL') : '—';
-      tList.innerHTML = `<div class="muted">Odświeżanie 6:00 · Ostatnio: ${updated} · <button class="small" id="forceTrendsBtn">Odśwież teraz</button></div>`;
+      const nextRef = data?.nextRefreshAt ? new Date(data.nextRefreshAt).toLocaleString('pl-PL') : 'jutro 06:00';
+
+      tList.innerHTML = `<div class="muted">Cykl 06:00 · Ostatnio: ${updated} · Następne: ${nextRef} <button class="small" id="forceTrendsBtn" style="margin-left:6px;">Odśwież teraz</button></div>`;
       document.getElementById('forceTrendsBtn').onclick = () => fetchTrends(true);
 
       (data?.trends || []).slice(0, 5).forEach((tr) => {
         const card = document.createElement('div'); card.className = 'trend-card';
         const q = encodeURIComponent(tr.query || tr.title || '');
         card.innerHTML = `<strong>${tr.title}</strong><div class="muted">${tr.note || ''}</div><div class="row"><a class="btn-link small primary" target="_blank" rel="noopener" href="https://www.tiktok.com/search?q=${q}">TikTok</a><button class="small use-trend-btn">Użyj jako impuls</button></div>`;
-        card.querySelector('.use-trend-btn').onclick = () => { document.getElementById('promptInput').value = tr.query || tr.title; switchTab('ideas'); document.getElementById('genBtn').click(); };
+        card.querySelector('.use-trend-btn').onclick = () => {
+          document.getElementById('promptInput').value = tr.query || tr.title;
+          switchTab('ideas'); document.getElementById('genBtn').click();
+        };
         tList.appendChild(card);
       });
 
@@ -424,7 +436,7 @@
       });
 
       dList.innerHTML = '';
-      (data?.dramas || []).forEach((dr) => {
+      (data?.dramas || []).slice(0, 3).forEach((dr) => {
         const card = document.createElement('div'); card.className = 'drama-card';
         card.innerHTML = `<strong>${dr.title}</strong><div class="muted">${dr.note || ''}</div><button class="small primary drama-btn">Wymyśl TikToka (bezpiecznie)</button>`;
         card.querySelector('.drama-btn').onclick = () => {
