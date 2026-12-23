@@ -214,7 +214,7 @@
         <button id="regionPL" class="active-pill">🇵🇱 Polska</button>
         <button id="regionWORLD">🌍 Świat</button>
       </div>
-      <h3 style="margin:0 0 8px;">TOP 5 trendów</h3>
+      <h3 style="margin:0 0 8px;">TOP 5 trendów / tańców</h3>
       <div class="trend-list" id="trendList"></div>
       <h3 style="margin:18px 0 8px;">TOP 5 dźwięków</h3>
       <div class="sound-list" id="soundList"></div>
@@ -240,7 +240,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'vk_studio_v12';
+    const STORAGE_KEY = 'vk_studio_v13';
     const DEFAULT_SERIES = ['POV w kolejce', 'Test smaku / Sosy', 'Waga & Cena', 'Kuchnia ASMR', 'Komentarz → Wideo', 'Nowość / Drop'];
     const defaultState = {
       giftSeen: false, holiday: true, devMode: false, seriesDays: 6, seriesDaysMap: {},
@@ -376,7 +376,7 @@
     function slugHashtag(value) {
       return String(value || '')
         .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-zA-Z0-9]+/g, '').toLowerCase() || 'viralkebab';
+        .replace(/[^a-zA-Z0-9]+/g, '').toLowerCase() || 'tiktoktrend';
     }
 
     async function fetchTrends(force = false) {
@@ -440,10 +440,9 @@
       dList.innerHTML = '';
       (data?.dramas || []).slice(0, 3).forEach((dr) => {
         const card = document.createElement('div'); card.className = 'drama-card';
-        card.innerHTML = `<strong>${dr.title}</strong><div class="muted">${dr.sourceChannel ? `${dr.sourceChannel} · ` : ''}${dr.note || ''}</div><div class="row">${dr.sourceUrl ? `<a class="btn-link small" target="_blank" rel="noopener" href="${dr.sourceUrl}">Odcinek YT</a>` : ''}<button class="small primary drama-btn">Wymyśl TikToka (bezpiecznie)</button></div>`;
+        card.innerHTML = `<strong>${dr.title}</strong><div class="muted">${dr.sourceChannel ? `${dr.sourceChannel} · ` : ''}${dr.note || ''}</div><div class="row">${dr.sourceUrl ? `<a class="btn-link small primary" target="_blank" rel="noopener" href="${dr.sourceUrl}">Odcinek YT</a>` : ''}<button class="small drama-btn">Wrzuć do Pomysłów</button></div>`;
         card.querySelector('.drama-btn').onclick = () => {
-          const safePrompt = `Kąt pod Viral Kebab w stylu komentarza YT (bez hejtu, pomówień i ryzyka cancela): ${dr.safeTopic || dr.title}`;
-          document.getElementById('promptInput').value = safePrompt;
+          document.getElementById('promptInput').value = dr.title;
           switchTab('ideas'); document.getElementById('genBtn').click();
         };
         dList.appendChild(card);
