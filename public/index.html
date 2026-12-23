@@ -382,33 +382,48 @@
     async function fetchTrends(force = false) {
       const reg = state.trendRegion === 'WORLD' ? 'WORLD' : 'PL';
       const staticFile = reg === 'WORLD' ? '/trends-world.json' : '/trends-pl.json';
-      document.getElementById('trendList').innerHTML = '<div class="muted">Ładuję...</div>';
+      const trendList = document.getElementById('trendList');
+      const btn = document.getElementById('forceTrendsBtn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Odświeżam...'; }
+      trendList.innerHTML = '<div class="muted">Ładuję...</div>';
 
-      let staticData = null;
-      try {
-        const staticRes = await fetch(`${staticFile}?t=${Date.now()}`, { cache: 'no-store' });
-        if (staticRes.ok) staticData = await staticRes.json();
-      } catch {
-        // brak statycznego pliku
-      }
-
-      if (staticData) {
-        renderTrendsData(staticData);
-        return;
+      if (!force) {
+        try {
+          const staticRes = await fetch(`${staticFile}?t=${Date.now()}`, { cache: 'no-store' });
+          if (staticRes.ok) {
+            const staticData = await staticRes.json();
+            if (Array.isArray(staticData?.trends) && staticData.trends.length) {
+              renderTrendsData(staticData);
+              return;
+            }
+          }
+        } catch {
+          // brak statycznego pliku
+        }
       }
 
       try {
         const res = await fetch(`/api/trends?region=${reg}${force ? '&force=1' : ''}&t=${Date.now()}`, { cache: 'no-store' });
-        if (res.ok) {
-          const apiData = await res.json();
+        const apiData = await res.json().catch(() => null);
+        if (res.ok && apiData && Array.isArray(apiData.trends)) {
           renderTrendsData(apiData);
           return;
         }
-      } catch {
-        // fallback niżej
+        trendList.innerHTML = `<div class="err-text">Błąd API (${res.status}): ${apiData?.error || 'brak danych'}</div>`;
+        return;
+      } catch (err) {
+        // fallback do statycznego JSON przy błędzie sieci
       }
 
-      document.getElementById('trendList').innerHTML = '<div class="err-text">Błąd ładowania trendów</div>';
+      try {
+        const staticRes = await fetch(`${staticFile}?t=${Date.now()}`, { cache: 'no-store' });
+        if (staticRes.ok) {
+          renderTrendsData(await staticRes.json());
+          return;
+        }
+      } catch {}
+
+      trendList.innerHTML = '<div class="err-text">Błąd ładowania trendów</div>';
     }
 
     function renderTrendsData(data) {
@@ -423,7 +438,9 @@
       const updated = data?.updatedAt ? new Date(data.updatedAt).toLocaleString('pl-PL') : '—';
       const nextRef = data?.nextRefreshAt ? new Date(data.nextRefreshAt).toLocaleString('pl-PL') : 'jutro 06:00';
 
-      tList.innerHTML = `<div class="muted">Cykl 06:00 · Ostatnio: ${updated} · Następne: ${nextRef} <button class="small" id="forceTrendsBtn" style="margin-left:6px;">Odśwież teraz</button></div>`;
+      const srcInfo = data?.source ? ` · Źródło: ${data.source}` : '';
+      const errInfo = data?.error ? `<div class="err-text" style="margin-top:4px;">${data.error}</div>` : '';
+      tList.innerHTML = `<div class="muted">Cykl 06:00 · Ostatnio: ${updated} · Następne: ${nextRef}${srcInfo} <button class="small" id="forceTrendsBtn" style="margin-left:6px;">Odśwież teraz</button></div>${errInfo}`;
       document.getElementById('forceTrendsBtn').onclick = () => fetchTrends(true);
 
       (data?.trends || []).slice(0, 5).forEach((tr) => {
