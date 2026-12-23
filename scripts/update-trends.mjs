@@ -15,6 +15,8 @@ const YT_RSS_FEEDS = [
   { name: 'Gimper', url: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCFBH3Bdhgh3_cCToEQsUp6Q' }
 ];
 
+const MAX_DRAMA_AGE_DAYS = 14;
+
 function slugHashtag(value) {
   return String(value || '')
     .normalize('NFD')
@@ -54,27 +56,41 @@ async function fetchText(url, timeoutMs = 8000) {
   }
 }
 
-function extractEntriesFromXml(xml, channelName, limit = 5) {
+function decodeXml(str) {
+  return String(str || '')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .trim();
+}
+
+function extractEntriesFromXml(xml, channelName, limit = 10) {
   const entries = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/gi)];
   return entries.slice(0, limit).map((m) => {
     const block = m[1];
     const titleMatch = block.match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/i);
     const linkMatch = block.match(/<link[^>]*href="([^"]+)"/i);
-    const title = (titleMatch?.[1] || '')
-      .replace(/&amp;/g, '&')
-      .replace(/&quot;/g, '"')
-      .replace(/&#39;/g, "'")
-      .trim();
-    const url = (linkMatch?.[1] || '').trim();
-    return { channel: channelName, title, url };
-  }).filter((e) => e.title);
+    const pubMatch = block.match(/<published>([^<]+)<\/published>/i) || block.match(/<updated>([^<]+)<\/updated>/i);
+    const publishedAt = pubMatch?.[1]?.trim() || '';
+    const timestamp = publishedAt ? Date.parse(publishedAt) : 0;
+
+    return {
+      channel: channelName,
+      title: decodeXml(titleMatch?.[1] || ''),
+      url: (linkMatch?.[1] || '').trim(),
+      publishedAt,
+      timestamp: Number.isFinite(timestamp) ? timestamp : 0
+    };
+  }).filter((e) => e.title && e.url);
 }
 
 function extractTitlesFromXml(xml, limit = 15) {
   const matches = [...xml.matchAll(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/gi)];
   return matches
     .slice(1)
-    .map((m) => m[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim())
+    .map((m) => decodeXml(m[1]))
     .filter(Boolean)
     .slice(0, limit);
 }
@@ -88,12 +104,23 @@ async function gatherRawSources(region) {
   const trendsXml = await fetchText(trendsUrl);
   const googleTrends = extractTitlesFromXml(trendsXml, 15);
 
-  const ytEntries = [];
+  let ytEntries = [];
   if (!isWorld) {
+    const all = [];
     for (const feed of YT_RSS_FEEDS) {
       const xml = await fetchText(feed.url);
-      ytEntries.push(...extractEntriesFromXml(xml, feed.name, 5));
+      all.push(...extractEntriesFromXml(xml, feed.name, 8));
     }
+
+    // Sortuj od najnowszego po dacie publikacji
+    all.sort((a, b) => b.timestamp - a.timestamp);
+
+    // Filtruj tylko filmy z ostatnich MAX_DRAMA_AGE_DAYS dni
+    const cutoff = Date.now() - MAX_DRAMA_AGE_DAYS * 86400000;
+    const recent = all.filter((e) => e.timestamp >= cutoff);
+
+    ytEntries = (recent.length > 0 ? recent : all).slice(0, 6);
+    console.log(`[PL] Znaleziono ${all.length} filmów YT, świeżych (${MAX_DRAMA_AGE_DAYS}d): ${recent.length}`);
   }
 
   return { googleTrends, ytEntries };
@@ -137,17 +164,18 @@ async function callGemini(prompt) {
 async function buildRegion(region, outFile) {
   const { googleTrends, ytEntries } = await gatherRawSources(region);
   const scope = region === 'WORLD' ? 'światowego TikToka' : 'polskiego TikToka i polskiego commentary (ZeboPL, Konopskyy, Gimper)';
+  const today = new Date().toISOString().slice(0, 10);
 
   const prompt = [
-    `Masz poniżej aktualne dane dla ${scope}.`,
+    `Dzisiaj jest ${today}. Masz poniżej aktualne dane dla ${scope}.`,
     `Google Trends: ${JSON.stringify(googleTrends)}`,
-    ytEntries.length ? `Najnowsze filmy YT (afery/dramy): ${JSON.stringify(ytEntries)}` : '',
-    'NIE dopasowuj treści do żadnej marki ani restauracji. Zwróć WYŁĄCZNIE poprawny JSON:',
+    ytEntries.length ? `NAJNOWSZE filmy YT (posortowane od najnowszego — użyj WYŁĄCZNIE ich do dram/afer): ${JSON.stringify(ytEntries.map(({ channel, title, url, publishedAt }) => ({ channel, title, url, publishedAt })))}` : '',
+    'NIE dopasowuj treści do żadnej marki ani restauracji. NIE wymyślaj starych afer. Zwróć WYŁĄCZNIE poprawny JSON:',
     '{"trends":[{"title":"","hashtag":"","note":""}],"sounds":[{"title":"","tag":"","tiktokMusicUrl":"","youtubeQuery":"","spotifyQuery":""}],"dramas":[{"title":"","sourceChannel":"","sourceUrl":"","note":""}]}',
     'Wymagania:',
-    '- trends: dokładnie 5 aktualnych trendów lub tańców z TikToka (co jest grane teraz); "hashtag" bez # i spacji.',
+    '- trends: dokładnie 5 aktualnych trendów lub tańców z TikToka; "hashtag" bez # i spacji.',
     '- sounds: dokładnie 5 dźwięków/piosenek, które teraz kręcą się na TikToku; jeśli znasz dokładny link /music/... z TikToka, wpisz w "tiktokMusicUrl", inaczej pusty string.',
-    '- dramas: dokładnie 3 najgłośniejsze afery/dramy z podanych filmów YT (zachowaj prawdziwe sourceChannel i sourceUrl; w "note" krótki opis o co chodzi).'
+    '- dramas: dokładnie 3 najgłośniejsze afery/dramy z podanych najnowszych filmów YT (zachowaj ich prawdziwe sourceChannel i sourceUrl; w "note" krótki opis o co chodzi).'
   ].filter(Boolean).join('\n');
 
   const result = await callGemini(prompt);
