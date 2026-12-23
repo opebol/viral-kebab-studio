@@ -240,7 +240,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'vk_studio_v13';
+    const STORAGE_KEY = 'vk_studio_v14';
     const DEFAULT_SERIES = ['POV w kolejce', 'Test smaku / Sosy', 'Waga & Cena', 'Kuchnia ASMR', 'Komentarz → Wideo', 'Nowość / Drop'];
     const defaultState = {
       giftSeen: false, holiday: true, devMode: false, seriesDays: 6, seriesDaysMap: {},
@@ -383,26 +383,43 @@
       const reg = state.trendRegion === 'WORLD' ? 'WORLD' : 'PL';
       const staticFile = reg === 'WORLD' ? '/trends-world.json' : '/trends-pl.json';
       document.getElementById('trendList').innerHTML = '<div class="muted">Ładuję...</div>';
+
+      let staticData = null;
       try {
         const staticRes = await fetch(`${staticFile}?t=${Date.now()}`, { cache: 'no-store' });
-        if (staticRes.ok) {
-          const data = await staticRes.json();
-          renderTrendsData(data);
+        if (staticRes.ok) staticData = await staticRes.json();
+      } catch {
+        // brak statycznego pliku — lecimy dalej do API
+      }
+
+      if (!force && staticData) {
+        renderTrendsData(staticData);
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/trends?region=${reg}&force=1&t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const apiData = await res.json();
+          const apiTs = Date.parse(apiData?.updatedAt || '') || 0;
+          const staticTs = Date.parse(staticData?.updatedAt || '') || 0;
+
+          if (staticData && staticTs > apiTs) {
+            renderTrendsData(staticData);
+            return;
+          }
+          renderTrendsData(apiData);
           return;
         }
-        const res = await fetch(`/api/trends?region=${reg}${force ? '&force=1' : ''}`);
-        const data = await res.json();
-        renderTrendsData(data);
       } catch {
-        document.getElementById('trendList').innerHTML = '<div class="err-text">Błąd ładowania trendów</div>';
+        // fallback niżej
       }
-    }
-        const res = await fetch(`/api/trends?region=${reg}${force ? '&force=1' : ''}`);
-        const data = await res.json();
-        renderTrendsData(data);
-      } catch {
-        document.getElementById('trendList').innerHTML = '<div class="err-text">Błąd ładowania trendów</div>';
+
+      if (staticData) {
+        renderTrendsData(staticData);
+        return;
       }
+      document.getElementById('trendList').innerHTML = '<div class="err-text">Błąd ładowania trendów</div>';
     }
 
     function renderTrendsData(data) {
