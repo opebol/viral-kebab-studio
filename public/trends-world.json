@@ -1,110 +1,110 @@
 {
   "region": "WORLD",
-  "source": "github-actions-rss (gemini-3.6-flash)",
-  "updatedAt": "2026-12-22T21:19:37.220Z",
-  "nextRefreshAt": "2026-12-23T05:00:00.000Z",
+  "source": "github-actions-rss (gemini-4-hydrogen)",
+  "updatedAt": "2026-12-23T05:38:09.583Z",
+  "nextRefreshAt": "2026-12-24T05:00:00.000Z",
   "trends": [
     {
-      "title": "Kosmiczny apetyt o 3 w nocy",
-      "note": "Gdy start Rakiet SpaceX przypomina Ci o Twoim kosmicznym głodzie na kebaba w środku nocy.",
-      "query": "spacex starship flight 16 launch"
+      "title": "robert eggers",
+      "note": "Mroczny, gotycki klimat rodem z Nosferatu: POV wchodzisz do Viral Kebab o 3 w nocy, a wampir nie może wziąć sosu czosnkowego.",
+      "query": "robert eggers nosferatu meme tiktok"
     },
     {
-      "title": "Oreo Kebab – Nowy sos?",
-      "note": "Memowa zapowiedź słodko-słonego kebaba z posypką Oreo z przymrużeniem oka.",
-      "query": "oreo"
+      "title": "david letterman",
+      "note": "Styl kultowego talk-show po północy: Top 5 tekstów, które słyszy kucharz w kolejce o 2:00 nad ranem.",
+      "query": "david letterman top 10 tiktok"
     },
     {
-      "title": "Tornado Watch vs Warning: Sos Ostrzy",
-      "note": "Różnica między 'zastanawiam się nad ostrym' a 'dostałem prawdziwą harissę na mięso'.",
-      "query": "tornado watch vs warning"
+      "title": "warriors",
+      "note": "Nocni wojownicy w kolejce po najostrzejszy sos w lokalu – test wytrzymałości z przymrużeniem oka.",
+      "query": "golden state warriors meme tiktok"
     },
     {
-      "title": "Precyzyjne podanie jak Jared Goff",
-      "note": "Przerzucanie sosu i zawijanie tortilla z precyzją rozgrywającego NFL.",
-      "query": "jared goff"
+      "title": "usc basketball",
+      "note": "Rzut w ostatniej sekundzie (buzzer beater): wbiegasz do Viral Kebab minutę przed zamknięciem kuchni.",
+      "query": "basketball buzzer beater meme tiktok"
     },
     {
-      "title": "Wielkie starcie: Syracuse vs Binghamton",
-      "note": "Odwieczny pojedynek gigantów: Sos Czosnkowy kontra Sos Mieszany.",
-      "query": "binghamton vs syracuse"
+      "title": "sj sharks",
+      "note": "Gdy o północy jesteś głodny jak rekin i wyczuwasz zapach mięsa z grilla z drugiego końca ulicy.",
+      "query": "hungry shark meme tiktok"
     }
   ],
   "sounds": [
     {
       "id": "WORLD-s-0",
-      "title": "Interstellar Main Theme",
-      "tag": "#nocnygłod #spacex",
+      "title": "Travis Scott - FE!N",
+      "tag": "hype",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=Interstellar%20TikTok%20sound",
-        "tiktokWeb": "https://www.tiktok.com/search?q=Interstellar%20TikTok%20sound",
-        "youtube": "https://www.youtube.com/results?search_query=Interstellar%20TikTok%20sound",
-        "spotify": "https://open.spotify.com/search/Interstellar%20TikTok%20sound"
+        "tiktokApp": "https://www.tiktok.com/search?q=fein%20travis%20scott%20tiktok%20sound",
+        "tiktokWeb": "https://www.tiktok.com/search?q=fein%20travis%20scott%20tiktok%20sound",
+        "youtube": "https://www.youtube.com/results?search_query=fein%20travis%20scott%20tiktok%20sound",
+        "spotify": "https://open.spotify.com/search/fein%20travis%20scott%20tiktok%20sound"
       }
     },
     {
       "id": "WORLD-s-1",
-      "title": "Funny Laugh Meme Sound",
-      "tag": "#oreokebab #memy",
+      "title": "M83 - Midnight City",
+      "tag": "nocnyklimat",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=viral%20laugh%20sound%20effect",
-        "tiktokWeb": "https://www.tiktok.com/search?q=viral%20laugh%20sound%20effect",
-        "youtube": "https://www.youtube.com/results?search_query=viral%20laugh%20sound%20effect",
-        "spotify": "https://open.spotify.com/search/viral%20laugh%20sound%20effect"
+        "tiktokApp": "https://www.tiktok.com/search?q=midnight%20city%20m83%20tiktok%20sound",
+        "tiktokWeb": "https://www.tiktok.com/search?q=midnight%20city%20m83%20tiktok%20sound",
+        "youtube": "https://www.youtube.com/results?search_query=midnight%20city%20m83%20tiktok%20sound",
+        "spotify": "https://open.spotify.com/search/midnight%20city%20m83%20tiktok%20sound"
       }
     },
     {
       "id": "WORLD-s-2",
-      "title": "Emergency Siren Sound",
-      "tag": "#ostrysos #tornado",
+      "title": "Hans Zimmer - Cornfield Chase",
+      "tag": "cinematic",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=siren%20sound%20effect%20TikTok",
-        "tiktokWeb": "https://www.tiktok.com/search?q=siren%20sound%20effect%20TikTok",
-        "youtube": "https://www.youtube.com/results?search_query=siren%20sound%20effect%20TikTok",
-        "spotify": "https://open.spotify.com/search/siren%20sound%20effect%20TikTok"
+        "tiktokApp": "https://www.tiktok.com/search?q=cornfield%20chase%20hans%20zimmer%20tiktok",
+        "tiktokWeb": "https://www.tiktok.com/search?q=cornfield%20chase%20hans%20zimmer%20tiktok",
+        "youtube": "https://www.youtube.com/results?search_query=cornfield%20chase%20hans%20zimmer%20tiktok",
+        "spotify": "https://open.spotify.com/search/cornfield%20chase%20hans%20zimmer%20tiktok"
       }
     },
     {
       "id": "WORLD-s-3",
-      "title": "NFL Stadium Organ / Sports Theme",
-      "tag": "#jaredgoff #kebabianin",
+      "title": "Kevin MacLeod - Monkeys Spinning Monkeys",
+      "tag": "komedia",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=stadium%20organ%20sports%20theme",
-        "tiktokWeb": "https://www.tiktok.com/search?q=stadium%20organ%20sports%20theme",
-        "youtube": "https://www.youtube.com/results?search_query=stadium%20organ%20sports%20theme",
-        "spotify": "https://open.spotify.com/search/stadium%20organ%20sports%20theme"
+        "tiktokApp": "https://www.tiktok.com/search?q=monkeys%20spinning%20monkeys%20tiktok",
+        "tiktokWeb": "https://www.tiktok.com/search?q=monkeys%20spinning%20monkeys%20tiktok",
+        "youtube": "https://www.youtube.com/results?search_query=monkeys%20spinning%20monkeys%20tiktok",
+        "spotify": "https://open.spotify.com/search/monkeys%20spinning%20monkeys%20tiktok"
       }
     },
     {
       "id": "WORLD-s-4",
-      "title": "Epic Dramatic Fight Music",
-      "tag": "#bitwasosow #kebab",
+      "title": "Tommy Richman - MILLION DOLLAR BABY",
+      "tag": "viral",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=dramatic%20fight%20soundtrack%20TikTok",
-        "tiktokWeb": "https://www.tiktok.com/search?q=dramatic%20fight%20soundtrack%20TikTok",
-        "youtube": "https://www.youtube.com/results?search_query=dramatic%20fight%20soundtrack%20TikTok",
-        "spotify": "https://open.spotify.com/search/dramatic%20fight%20soundtrack%20TikTok"
+        "tiktokApp": "https://www.tiktok.com/search?q=million%20dollar%20baby%20tommy%20richman%20tiktok",
+        "tiktokWeb": "https://www.tiktok.com/search?q=million%20dollar%20baby%20tommy%20richman%20tiktok",
+        "youtube": "https://www.youtube.com/results?search_query=million%20dollar%20baby%20tommy%20richman%20tiktok",
+        "spotify": "https://open.spotify.com/search/million%20dollar%20baby%20tommy%20richman%20tiktok"
       }
     }
   ],
   "dramas": [
     {
       "id": "WORLD-d-0",
-      "title": "Operacja: Eliminacja Głodu (Killing Castro)",
-      "note": "Tajna nocna misja pokonania największego wroga – głodu o 4 rano.",
-      "safeTopic": "Zabawna inszenizacja nocnego powrotu z imprezy w poszukiwaniu ratunku w kebabie."
+      "title": "Wampiry kontra sos czosnkowy",
+      "note": "Zabawny spór inspirowany gotyckim kinem Roberta Eggersa: czy o północy wypada brać podwójny czosnkowy przed powrotem do domu.",
+      "safeTopic": "Debata o wyborze sosu na nocne wyjście"
     },
     {
       "id": "WORLD-d-1",
-      "title": "Afera z wpychaniem się w kolejkę (Corey Lewandowski)",
-      "note": "Ktoś próbuje minąć 20 osób stojących po kebaba o 2:00 rano.",
-      "safeTopic": "Humorystyczny poradnik savoir-vivre stojącego w kolejce po nocne jedzenie."
+      "title": "Buzzer beater minutę przed zamknięciem",
+      "note": "Odwieczny dylemat nocnych lokali w stylu końcówki meczu koszykówki: radość głodnego klienta kontra mina załogi czyszczącej grill.",
+      "safeTopic": "Lekki humor o nocnych godzinach otwarcia"
     },
     {
       "id": "WORLD-d-2",
-      "title": "Komentarz sportowy do plamy z sosu (Joe Buck)",
-      "note": "Dramatyczna relacja na żywo z momentu, gdy sos czosnkowy kapie na białą koszulkę.",
-      "safeTopic": "Podejście z dystansem do niedoli jedzenia kebaba w eleganckim ubraniu."
+      "title": "Wojownicy ostrego kontra fani łagodnego",
+      "note": "Sportowa rywalizacja przeniesiona na talerz: czy prawdziwy wojownik nocy zawsze zamawia ostry sos bez popity.",
+      "safeTopic": "Głosowanie w komentarzach na ulubiony sos"
     }
   ]
 }
