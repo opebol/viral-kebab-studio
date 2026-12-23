@@ -1,110 +1,118 @@
 {
   "region": "PL",
-  "source": "github-actions-rss (gemini-3.6-flash)",
-  "updatedAt": "2026-12-23T05:37:58.730Z",
+  "source": "github-actions-rss (gemini-4-hydrogen)",
+  "updatedAt": "2026-12-23T12:27:13.957Z",
   "nextRefreshAt": "2026-12-24T05:00:00.000Z",
   "trends": [
     {
-      "title": "Pierwszy śnieg a Ty stoisz w kolejce po ostry sos",
-      "note": "Pokazanie ludzi stojących na mrozie o 3 w nocy, bo ostry sos rozgrzewa lepiej niż kaloryfer.",
-      "query": "śnieg"
+      "title": "Świąteczno-zimowy recap roku (Photo Dump)",
+      "hashtag": "2026recap",
+      "note": "Krótkie montaże z najciekawszych zdjęć i klipów z mijających miesięcy do nostalgicznych lub dynamicznych dźwięków.",
+      "query": "#2026recap",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/2026recap"
     },
     {
-      "title": "Rolnik szuka... sosu idealnego",
-      "note": "Parodia programu: wybieranie między czosnkowym, ostrym a mieszanym jak wyboiste randki w telewizji.",
-      "query": "rolnik szuka żony"
+      "title": "GTA / Rockstar Games POV w prawdziwym życiu",
+      "hashtag": "rockstargames",
+      "note": "Klipowanie codziennych sytuacji jak sceny z gier Rockstar Games w nawiązaniu do fali wyszukiwań i dyskusji o nowych zwiastunach.",
+      "query": "#rockstargames",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/rockstargames"
     },
     {
-      "title": "Ceny benzyny idą w górę, ale sos ostry wciąż gratis",
-      "note": "Memowe przeliczanie kosztów transportu do lokalu na litry sosu ostrego na grubym cięciu.",
-      "query": "benzyna"
+      "title": "Świąteczne i zimowe przejścia (Transition Challenge)",
+      "hashtag": "wintertransition",
+      "note": "Dynamiczne cięcia w rytm muzyki z wykorzystaniem zimowych stylizacji, prezentów lub dekoracji.",
+      "query": "#wintertransition",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/wintertransition"
     },
     {
-      "title": "Zarywasz nockę na NBA (Warriors vs Mavericks)? Gastro czeka",
-      "note": "POV: Jest 4:00 rano, oglądasz mecz i uświadamiasz sobie, że bez dużego kebaba ten seans nie ma sensu.",
-      "query": "warriors – mavericks"
+      "title": "Szybkie tańce grupowe (Sync Dance Challenge)",
+      "hashtag": "dancechallenge",
+      "note": "Krótkie układy choreograficzne w parach lub ze znajomymi oparte na prostych, powtarzalnych ruchach rąk i krokach.",
+      "query": "#dancechallenge",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/dancechallenge"
     },
     {
-      "title": "Prawdziwe 'Barwy Szczęścia' to sos ostry i czosnkowy",
-      "note": "Krótki TikTok pokazujący mieszanie czerwonego i białego sosu jako jedyne barwy, które liczą się w piątek.",
-      "query": "barwy szczęścia"
+      "title": "Komentowanie bieżących afer w formacie Green Screen",
+      "hashtag": "polskitiktok",
+      "note": "Twórcy nakładają zrzuty ekranu z najnowszych filmów commentary i komentują dramy w 30-60 sekund.",
+      "query": "#polskitiktok",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/polskitiktok"
     }
   ],
   "sounds": [
     {
       "id": "PL-s-0",
-      "title": "Pedro (Remix) - Raffaella Carrà",
-      "tag": "#kebabdance",
+      "title": "Last Christmas (Sped Up)",
+      "tag": "christmas",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=pedro%20tiktok%20sound",
-        "tiktokWeb": "https://www.tiktok.com/search?q=pedro%20tiktok%20sound",
-        "youtube": "https://www.youtube.com/results?search_query=pedro%20tiktok%20sound",
-        "spotify": "https://open.spotify.com/search/pedro%20tiktok%20sound"
+        "tiktokMusic": "https://www.tiktok.com/music/last-christmas-sped-up",
+        "youtube": "https://www.youtube.com/results?search_query=Wham%20Last%20Christmas%20sped%20up%20tiktok",
+        "spotify": "https://open.spotify.com/search/Last%20Christmas%20Wham"
       }
     },
     {
       "id": "PL-s-1",
-      "title": "Gimme! Gimme! Gimme! (TikTok Edit)",
-      "tag": "#nocnekolejki",
+      "title": "APT. - ROSÉ & Bruno Mars",
+      "tag": "pop",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=gimme%20gimme%20abba%20trend",
-        "tiktokWeb": "https://www.tiktok.com/search?q=gimme%20gimme%20abba%20trend",
-        "youtube": "https://www.youtube.com/results?search_query=gimme%20gimme%20abba%20trend",
-        "spotify": "https://open.spotify.com/search/gimme%20gimme%20abba%20trend"
+        "tiktokMusic": "https://www.tiktok.com/music/apt-rose-bruno-mars",
+        "youtube": "https://www.youtube.com/results?search_query=ROSE%20Bruno%20Mars%20APT%20tiktok",
+        "spotify": "https://open.spotify.com/search/APT%20ROSE%20Bruno%20Mars"
       }
     },
     {
       "id": "PL-s-2",
-      "title": "Phonk Drift / Montage Beat",
-      "tag": "#ostrysos",
+      "title": "Messy - Lola Young",
+      "tag": "viral",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=phonk%20viral%20trend%20audio",
-        "tiktokWeb": "https://www.tiktok.com/search?q=phonk%20viral%20trend%20audio",
-        "youtube": "https://www.youtube.com/results?search_query=phonk%20viral%20trend%20audio",
-        "spotify": "https://open.spotify.com/search/phonk%20viral%20trend%20audio"
+        "tiktokMusic": "https://www.tiktok.com/music/messy-lola-young",
+        "youtube": "https://www.youtube.com/results?search_query=Lola%20Young%20Messy%20tiktok",
+        "spotify": "https://open.spotify.com/search/Lola%20Young%20Messy"
       }
     },
     {
       "id": "PL-s-3",
-      "title": "Funny Dramatic Suspense Sound",
-      "tag": "#dramakebab",
+      "title": "All I Want for Christmas Is You (Remix)",
+      "tag": "holiday",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=dramatic%20meme%20audio",
-        "tiktokWeb": "https://www.tiktok.com/search?q=dramatic%20meme%20audio",
-        "youtube": "https://www.youtube.com/results?search_query=dramatic%20meme%20audio",
-        "spotify": "https://open.spotify.com/search/dramatic%20meme%20audio"
+        "tiktokMusic": "https://www.tiktok.com/music/all-i-want-for-christmas-is-you-remix",
+        "youtube": "https://www.youtube.com/results?search_query=All%20I%20Want%20for%20Christmas%20Is%20You%20tiktok%20remix",
+        "spotify": "https://open.spotify.com/search/All%20I%20Want%20for%20Christmas%20Is%20You"
       }
     },
     {
       "id": "PL-s-4",
-      "title": "Careless Whisper (Saxophone Meme)",
-      "tag": "#sosczosnkowy",
+      "title": "DtMF - Bad Bunny",
+      "tag": "nostalgia",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=careless%20whisper%20meme%20audio",
-        "tiktokWeb": "https://www.tiktok.com/search?q=careless%20whisper%20meme%20audio",
-        "youtube": "https://www.youtube.com/results?search_query=careless%20whisper%20meme%20audio",
-        "spotify": "https://open.spotify.com/search/careless%20whisper%20meme%20audio"
+        "tiktokMusic": "https://www.tiktok.com/music/dtmf-bad-bunny",
+        "youtube": "https://www.youtube.com/results?search_query=Bad%20Bunny%20DtMF%20tiktok",
+        "spotify": "https://open.spotify.com/search/Bad%20Bunny%20DtMF"
       }
     }
   ],
   "dramas": [
     {
       "id": "PL-d-0",
-      "title": "Wielka Afera: Tortilla czy Bułka?",
-      "note": "Dramatyczny głos w stylu Konopskiego o podziale wśród klientów o 3:00 rano.",
-      "safeTopic": "Ankieta dla widzów i śmieszne argumenty zwolenników ciasta oraz bułki."
+      "title": "Książulo leakuje prywatne wiadomości",
+      "sourceChannel": "ZeboPL",
+      "sourceUrl": "https://www.youtube.com/watch?v=6vThwKeLP-g",
+      "note": "Omówienie kontrowersji wokół ujawnienia przez Książula prywatnych wiadomości oraz reakcji społeczności."
     },
     {
       "id": "PL-d-1",
-      "title": "Dramat z sosem: 'Prosiłem o łagodny, dostałem piekło!'",
-      "note": "Parodia dramatu internetowego o pomylonych sosach i przetrwaniu ostrego sosu.",
-      "safeTopic": "Test ostrości na żywo z pracownikami na wesoło i z dystansem."
+      "title": "Spór wokół WOŚP z udziałem Stanowskiego, Owsiaka, Chajzera i Książula",
+      "sourceChannel": "Konopskyy",
+      "sourceUrl": "https://www.youtube.com/watch?v=6INAaBiSguU",
+      "note": "Podsumowanie głośnej dyskusji i podziałów w polskim internecie wokół WOŚP oraz wypowiedzi znanych twórców i postaci publicznych."
     },
     {
       "id": "PL-d-2",
-      "title": "Afera o miejsce w kolejce o 2:30 w nocy",
-      "note": "Komentarz w stylu Gimpera na temat taktyk czekania na swoje zamówienie.",
-      "safeTopic": "Humorystyczny poradnik 'Savoir-vivre w nocnej kolejce po kebab'."
+      "title": "Andziaks konfrontuje aktywistów",
+      "sourceChannel": "ZeboPL",
+      "sourceUrl": "https://www.youtube.com/watch?v=arJxqv5Ebng",
+      "note": "Komentarz do spięcia i publicznej konfrontacji między Andziaks a aktywistami, która wywołała dyskusję w sieci."
     }
   ]
 }

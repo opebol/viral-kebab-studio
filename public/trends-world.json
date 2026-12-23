@@ -1,110 +1,96 @@
 {
   "region": "WORLD",
-  "source": "github-actions-rss (gemini-4-hydrogen)",
-  "updatedAt": "2026-12-23T05:38:09.583Z",
+  "source": "github-actions-rss (gemini-3.6-flash)",
+  "updatedAt": "2026-12-23T12:29:51.451Z",
   "nextRefreshAt": "2026-12-24T05:00:00.000Z",
   "trends": [
     {
-      "title": "robert eggers",
-      "note": "Mroczny, gotycki klimat rodem z Nosferatu: POV wchodzisz do Viral Kebab o 3 w nocy, a wampir nie może wziąć sosu czosnkowego.",
-      "query": "robert eggers nosferatu meme tiktok"
+      "title": "The Rookie & Eric Winter Edits",
+      "hashtag": "therookie",
+      "note": "Użytkownicy tworzą dynamiczne edycje wideo i zestawienia ze scenami z udziałem Erica Wintera z serialu Rekrut.",
+      "query": "#therookie",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/therookie"
     },
     {
-      "title": "david letterman",
-      "note": "Styl kultowego talk-show po północy: Top 5 tekstów, które słyszy kucharz w kolejce o 2:00 nad ranem.",
-      "query": "david letterman top 10 tiktok"
+      "title": "Fencing Techniques & Fails",
+      "hashtag": "fencing",
+      "note": "Zyskujące popularność krótkie nagrania pokazujące spektakularne starcia szermiercze, ćwiczenia oraz śmieszne wpadki z treningów.",
+      "query": "#fencing",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/fencing"
     },
     {
-      "title": "warriors",
-      "note": "Nocni wojownicy w kolejce po najostrzejszy sos w lokalu – test wytrzymałości z przymrużeniem oka.",
-      "query": "golden state warriors meme tiktok"
+      "title": "Global Weather Check",
+      "hashtag": "weather",
+      "note": "Filmy przedstawiające skrajne zjawiska pogodowe i nagłe zmiany klimatyczne w różnych częściach świata.",
+      "query": "#weather",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/weather"
     },
     {
-      "title": "usc basketball",
-      "note": "Rzut w ostatniej sekundzie (buzzer beater): wbiegasz do Viral Kebab minutę przed zamknięciem kuchni.",
-      "query": "basketball buzzer beater meme tiktok"
+      "title": "Jamie Raskin Speech Moments",
+      "hashtag": "jamieraskin",
+      "note": "Wirusowe wycinki z przemówień i ciętych ripost polityka Jamiego Raskina z przesłuchań kongresowych.",
+      "query": "#jamieraskin",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/jamieraskin"
     },
     {
-      "title": "sj sharks",
-      "note": "Gdy o północy jesteś głodny jak rekin i wyczuwasz zapach mięsa z grilla z drugiego końca ulicy.",
-      "query": "hungry shark meme tiktok"
+      "title": "Kentucky State Police Updates",
+      "hashtag": "kentuckystatepolice",
+      "note": "Materiały informacyjne i relacje z głośnych akcji poszukiwawczych oraz działań policji stanowej w Kentucky.",
+      "query": "#kentuckystatepolice",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/kentuckystatepolice"
     }
   ],
   "sounds": [
     {
       "id": "WORLD-s-0",
-      "title": "Travis Scott - FE!N",
-      "tag": "hype",
+      "title": "Nasty - Tinashe",
+      "tag": "tinashenasty",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=fein%20travis%20scott%20tiktok%20sound",
-        "tiktokWeb": "https://www.tiktok.com/search?q=fein%20travis%20scott%20tiktok%20sound",
-        "youtube": "https://www.youtube.com/results?search_query=fein%20travis%20scott%20tiktok%20sound",
-        "spotify": "https://open.spotify.com/search/fein%20travis%20scott%20tiktok%20sound"
+        "tiktokMusic": "https://www.tiktok.com/music/nasty-tinashe",
+        "youtube": "https://www.youtube.com/results?search_query=Tinashe%20Nasty%20audio",
+        "spotify": "https://open.spotify.com/search/Tinashe%20Nasty"
       }
     },
     {
       "id": "WORLD-s-1",
-      "title": "M83 - Midnight City",
-      "tag": "nocnyklimat",
+      "title": "Espresso - Sabrina Carpenter",
+      "tag": "sabrinacarpenterespresso",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=midnight%20city%20m83%20tiktok%20sound",
-        "tiktokWeb": "https://www.tiktok.com/search?q=midnight%20city%20m83%20tiktok%20sound",
-        "youtube": "https://www.youtube.com/results?search_query=midnight%20city%20m83%20tiktok%20sound",
-        "spotify": "https://open.spotify.com/search/midnight%20city%20m83%20tiktok%20sound"
+        "tiktokMusic": "https://www.tiktok.com/music/espresso-sabrina-carpenter",
+        "youtube": "https://www.youtube.com/results?search_query=Sabrina%20Carpenter%20Espresso",
+        "spotify": "https://open.spotify.com/search/Sabrina%20Carpenter%20Espresso"
       }
     },
     {
       "id": "WORLD-s-2",
-      "title": "Hans Zimmer - Cornfield Chase",
-      "tag": "cinematic",
+      "title": "BIRDS OF A FEATHER - Billie Eilish",
+      "tag": "birdsofafeather",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=cornfield%20chase%20hans%20zimmer%20tiktok",
-        "tiktokWeb": "https://www.tiktok.com/search?q=cornfield%20chase%20hans%20zimmer%20tiktok",
-        "youtube": "https://www.youtube.com/results?search_query=cornfield%20chase%20hans%20zimmer%20tiktok",
-        "spotify": "https://open.spotify.com/search/cornfield%20chase%20hans%20zimmer%20tiktok"
+        "tiktokMusic": "https://www.tiktok.com/music/birds-of-a-feather-billie-eilish",
+        "youtube": "https://www.youtube.com/results?search_query=Billie%20Eilish%20BIRDS%20OF%20A%20FEATHER",
+        "spotify": "https://open.spotify.com/search/Billie%20Eilish%20BIRDS%20OF%20A%20FEATHER"
       }
     },
     {
       "id": "WORLD-s-3",
-      "title": "Kevin MacLeod - Monkeys Spinning Monkeys",
-      "tag": "komedia",
+      "title": "Million Dollar Baby - Tommy Richman",
+      "tag": "milliondollarbaby",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=monkeys%20spinning%20monkeys%20tiktok",
-        "tiktokWeb": "https://www.tiktok.com/search?q=monkeys%20spinning%20monkeys%20tiktok",
-        "youtube": "https://www.youtube.com/results?search_query=monkeys%20spinning%20monkeys%20tiktok",
-        "spotify": "https://open.spotify.com/search/monkeys%20spinning%20monkeys%20tiktok"
+        "tiktokMusic": "https://www.tiktok.com/music/million-dollar-baby-tommy-richman",
+        "youtube": "https://www.youtube.com/results?search_query=Tommy%20Richman%20Million%20Dollar%20Baby",
+        "spotify": "https://open.spotify.com/search/Tommy%20Richman%20Million%20Dollar%20Baby"
       }
     },
     {
       "id": "WORLD-s-4",
-      "title": "Tommy Richman - MILLION DOLLAR BABY",
-      "tag": "viral",
+      "title": "Gata Only - FloyyMenor & Cris Mj",
+      "tag": "gataonly",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=million%20dollar%20baby%20tommy%20richman%20tiktok",
-        "tiktokWeb": "https://www.tiktok.com/search?q=million%20dollar%20baby%20tommy%20richman%20tiktok",
-        "youtube": "https://www.youtube.com/results?search_query=million%20dollar%20baby%20tommy%20richman%20tiktok",
-        "spotify": "https://open.spotify.com/search/million%20dollar%20baby%20tommy%20richman%20tiktok"
+        "tiktokMusic": "https://www.tiktok.com/music/gata-only-floyymenor-cris-mj",
+        "youtube": "https://www.youtube.com/results?search_query=FloyyMenor%20Cris%20Mj%20Gata%20Only",
+        "spotify": "https://open.spotify.com/search/FloyyMenor%20Gata%20Only"
       }
     }
   ],
-  "dramas": [
-    {
-      "id": "WORLD-d-0",
-      "title": "Wampiry kontra sos czosnkowy",
-      "note": "Zabawny spór inspirowany gotyckim kinem Roberta Eggersa: czy o północy wypada brać podwójny czosnkowy przed powrotem do domu.",
-      "safeTopic": "Debata o wyborze sosu na nocne wyjście"
-    },
-    {
-      "id": "WORLD-d-1",
-      "title": "Buzzer beater minutę przed zamknięciem",
-      "note": "Odwieczny dylemat nocnych lokali w stylu końcówki meczu koszykówki: radość głodnego klienta kontra mina załogi czyszczącej grill.",
-      "safeTopic": "Lekki humor o nocnych godzinach otwarcia"
-    },
-    {
-      "id": "WORLD-d-2",
-      "title": "Wojownicy ostrego kontra fani łagodnego",
-      "note": "Sportowa rywalizacja przeniesiona na talerz: czy prawdziwy wojownik nocy zawsze zamawia ostry sos bez popity.",
-      "safeTopic": "Głosowanie w komentarzach na ulubiony sos"
-    }
-  ]
+  "dramas": []
 }
