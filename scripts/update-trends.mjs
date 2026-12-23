@@ -200,16 +200,18 @@ async function buildRegion(region, outFile) {
         }
       };
     }),
-    dramas: (p.dramas || []).slice(0, 3).map((d, i) => {
-      const fallbackEntry = ytEntries[i] || {};
-      return {
-        id: `${region}-d-${i}`,
-        title: String(d.title || fallbackEntry.title || '').trim(),
-        sourceChannel: String(d.sourceChannel || fallbackEntry.channel || '').trim(),
-        sourceUrl: String(d.sourceUrl || fallbackEntry.url || '').trim(),
-        note: String(d.note || '').trim()
-      };
-    })
+    dramas: ytEntries.length
+      ? (p.dramas || []).slice(0, 3).map((d, i) => {
+          const fallbackEntry = ytEntries[i] || {};
+          return {
+            id: `${region}-d-${i}`,
+            title: String(d.title || fallbackEntry.title || '').trim(),
+            sourceChannel: String(d.sourceChannel || fallbackEntry.channel || '').trim(),
+            sourceUrl: String(d.sourceUrl || fallbackEntry.url || '').trim(),
+            note: String(d.note || '').trim()
+          };
+        })
+      : []
   };
 
   await fs.writeFile(outFile, JSON.stringify(payload, null, 2), 'utf8');
