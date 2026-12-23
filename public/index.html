@@ -240,7 +240,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'vk_studio_v11';
+    const STORAGE_KEY = 'vk_studio_v12';
     const DEFAULT_SERIES = ['POV w kolejce', 'Test smaku / Sosy', 'Waga & Cena', 'Kuchnia ASMR', 'Komentarz → Wideo', 'Nowość / Drop'];
     const defaultState = {
       giftSeen: false, holiday: true, devMode: false, seriesDays: 6, seriesDaysMap: {},
@@ -373,43 +373,32 @@
       });
     }
 
-    function openTikTokApp(queryOrTitle, webUrl) {
-      const q = encodeURIComponent(queryOrTitle || 'tiktok');
-      const ua = navigator.userAgent || '';
-      const isAndroid = /Android/i.test(ua);
-      const isIOS = /iPhone|iPad|iPod/i.test(ua);
-
-      if (isAndroid) {
-        window.location.href = `intent://search?q=${q}#Intent;scheme=snssdk1233;package=com.zhiliaoapp.musically;end`;
-        return;
-      }
-      if (isIOS) {
-        window.location.href = `tiktok://search?q=${q}`;
-        return;
-      }
-      window.open(webUrl || `https://www.tiktok.com/search?q=${q}`, '_blank', 'noopener');
+    function slugHashtag(value) {
+      return String(value || '')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zA-Z0-9]+/g, '').toLowerCase() || 'viralkebab';
     }
 
     async function fetchTrends(force = false) {
       const reg = state.trendRegion === 'WORLD' ? 'WORLD' : 'PL';
-      const file = reg === 'WORLD' ? '/trends-world.json' : '/trends-pl.json';
+      const staticFile = reg === 'WORLD' ? '/trends-world.json' : '/trends-pl.json';
       document.getElementById('trendList').innerHTML = '<div class="muted">Ładuję...</div>';
       try {
         if (!force) {
-          const staticRes = await fetch(`${file}?t=${Date.now()}`);
+          const staticRes = await fetch(`${staticFile}?t=${Date.now()}`);
           if (staticRes.ok) {
             const data = await staticRes.json();
             renderTrendsData(data);
             return;
           }
         }
-    const res = await fetch(`/api/trends?region=${reg}${force ? '&force=1' : ''}`);
-    const data = await res.json();
-    renderTrendsData(data);
-  } catch {
-    document.getElementById('trendList').innerHTML = '<div class="err-text">Błąd ładowania trendów</div>';
-  }
-}
+        const res = await fetch(`/api/trends?region=${reg}${force ? '&force=1' : ''}`);
+        const data = await res.json();
+        renderTrendsData(data);
+      } catch {
+        document.getElementById('trendList').innerHTML = '<div class="err-text">Błąd ładowania trendów</div>';
+      }
+    }
 
     function renderTrendsData(data) {
       const tList = document.getElementById('trendList');
@@ -428,11 +417,11 @@
 
       (data?.trends || []).slice(0, 5).forEach((tr) => {
         const card = document.createElement('div'); card.className = 'trend-card';
-        const q = tr.query || tr.title || '';
-        card.innerHTML = `<strong>${tr.title}</strong><div class="muted">${tr.note || ''}</div><div class="row"><button class="small primary tt-trend-btn">Aplikacja TikTok</button><button class="small use-trend-btn">Użyj jako impuls</button></div>`;
-        card.querySelector('.tt-trend-btn').onclick = () => openTikTokApp(q, `https://www.tiktok.com/search?q=${encodeURIComponent(q)}`);
+        const rawTag = slugHashtag(tr.hashtag || tr.query || tr.title);
+        const tagUrl = tr.tiktokTagUrl || `https://www.tiktok.com/tag/${rawTag}`;
+        card.innerHTML = `<strong>${tr.title}</strong><div class="muted">${tr.note || ''}</div><div class="row"><a class="btn-link small primary" href="${tagUrl}">#${rawTag} na TikTok</a><button class="small use-trend-btn">Użyj jako impuls</button></div>`;
         card.querySelector('.use-trend-btn').onclick = () => {
-          document.getElementById('promptInput').value = q;
+          document.getElementById('promptInput').value = `#${rawTag} — ${tr.title}`;
           switchTab('ideas'); document.getElementById('genBtn').click();
         };
         tList.appendChild(card);
@@ -441,16 +430,17 @@
       sList.innerHTML = '';
       (data?.sounds || []).slice(0, 5).forEach((snd) => {
         const links = snd.links || {};
+        const slug = String(snd.title || 'sound').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+        const musicUrl = links.tiktokMusic || `https://www.tiktok.com/music/${slug || 'trending-sound'}`;
         const card = document.createElement('div'); card.className = 'sound-card';
-        card.innerHTML = `<div class="sound-top"><div><strong>${snd.title}</strong><div class="muted">${snd.tag || ''}</div></div><div class="row"><button class="small primary tt-app-btn">Aplikacja TikTok</button>${links.youtube ? `<a class="btn-link small" target="_blank" rel="noopener" href="${links.youtube}">YT</a>` : ''}${links.spotify ? `<a class="btn-link small" target="_blank" rel="noopener" href="${links.spotify}">Spotify</a>` : ''}</div></div>`;
-        card.querySelector('.tt-app-btn').onclick = () => openTikTokApp(snd.title, links.tiktokWeb || 'https://www.tiktok.com/');
+        card.innerHTML = `<div class="sound-top"><div><strong>${snd.title}</strong><div class="muted">${snd.tag || ''}</div></div><div class="row"><a class="btn-link small primary" href="${musicUrl}">Dźwięk na TikTok</a>${links.youtube ? `<a class="btn-link small" target="_blank" rel="noopener" href="${links.youtube}">YT</a>` : ''}${links.spotify ? `<a class="btn-link small" target="_blank" rel="noopener" href="${links.spotify}">Spotify</a>` : ''}</div></div>`;
         sList.appendChild(card);
       });
 
       dList.innerHTML = '';
       (data?.dramas || []).slice(0, 3).forEach((dr) => {
         const card = document.createElement('div'); card.className = 'drama-card';
-        card.innerHTML = `<strong>${dr.title}</strong><div class="muted">${dr.note || ''}</div><button class="small primary drama-btn">Wymyśl TikToka (bezpiecznie)</button>`;
+        card.innerHTML = `<strong>${dr.title}</strong><div class="muted">${dr.sourceChannel ? `${dr.sourceChannel} · ` : ''}${dr.note || ''}</div><div class="row">${dr.sourceUrl ? `<a class="btn-link small" target="_blank" rel="noopener" href="${dr.sourceUrl}">Odcinek YT</a>` : ''}<button class="small primary drama-btn">Wymyśl TikToka (bezpiecznie)</button></div>`;
         card.querySelector('.drama-btn').onclick = () => {
           const safePrompt = `Kąt pod Viral Kebab w stylu komentarza YT (bez hejtu, pomówień i ryzyka cancela): ${dr.safeTopic || dr.title}`;
           document.getElementById('promptInput').value = safePrompt;
