@@ -214,7 +214,7 @@ export default async function handler(req, res) {
 
   const cached = store[region];
   if (!force && cached.payload && cached.dayKey === dayKey) {
-    res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+    res.setHeader('Cache-Control', force ? 'no-store' : 'public, s-maxage=3600, stale-while-revalidate=86400');
     return res.status(200).json(cached.payload);
   }
 
@@ -265,7 +265,7 @@ export default async function handler(req, res) {
           tag: String(s.tag || region).trim(),
           links: makeSoundLinks(s.query || s.title || 'tiktok')
         })),
-        dramas: (dramas.length ? dramas : base.dramas).map((d, i) => ({
+        dramas: dramas.map((d, i) => ({
           id: `${region}-d-${i}`,
           title: String(d.title || '').trim(),
           note: String(d.note || '').trim(),
@@ -278,6 +278,6 @@ export default async function handler(req, res) {
     }
   }
 
-  res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+  res.setHeader('Cache-Control', force ? 'no-store' : 'public, s-maxage=3600, stale-while-revalidate=86400');
   return res.status(200).json(payload);
 }
