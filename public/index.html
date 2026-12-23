@@ -384,14 +384,19 @@
       const staticFile = reg === 'WORLD' ? '/trends-world.json' : '/trends-pl.json';
       document.getElementById('trendList').innerHTML = '<div class="muted">Ładuję...</div>';
       try {
-        if (!force) {
-          const staticRes = await fetch(`${staticFile}?t=${Date.now()}`);
-          if (staticRes.ok) {
-            const data = await staticRes.json();
-            renderTrendsData(data);
-            return;
-          }
+        const staticRes = await fetch(`${staticFile}?t=${Date.now()}`, { cache: 'no-store' });
+        if (staticRes.ok) {
+          const data = await staticRes.json();
+          renderTrendsData(data);
+          return;
         }
+        const res = await fetch(`/api/trends?region=${reg}${force ? '&force=1' : ''}`);
+        const data = await res.json();
+        renderTrendsData(data);
+      } catch {
+        document.getElementById('trendList').innerHTML = '<div class="err-text">Błąd ładowania trendów</div>';
+      }
+    }
         const res = await fetch(`/api/trends?region=${reg}${force ? '&force=1' : ''}`);
         const data = await res.json();
         renderTrendsData(data);
