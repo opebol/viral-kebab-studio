@@ -2,7 +2,7 @@
   "crons": [
     {
       "path": "/api/trends?region=PL&force=1",
-      "schedule": "0 6 * * *"
+      "schedule": "0 5 * * *"
     }
   ]
 }
