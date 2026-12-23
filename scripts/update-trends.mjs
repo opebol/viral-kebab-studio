@@ -9,12 +9,33 @@ const MODELS = [
   'gemini-3.1-flash-lite'
 ];
 
-// Możesz tu wkleić ID dowolnych kanałów YouTube (np. Konopskyy, Gimper, kanały newsowe).
-// Jak znaleźć ID kanału? Wejdź na kanał YT -> "Więcej" -> "Udostępnij kanał" -> "Kopiuj identyfikator kanału".
 const YT_RSS_FEEDS = [
-  'https://www.youtube.com/feeds/videos.xml?channel_id=UCqL4R5t-z9c6zM_9-6t7A', // podmień na właściwe channel_id jeśli potrzebujesz
-  'https://www.youtube.com/feeds/videos.xml?channel_id=UC9vA4z-7t5k8p2Q_1-4m8B'
+  { name: 'ZeboPL', url: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCsmh4UF_PaQRqQcLPXk39Zg' },
+  { name: 'Konopskyy', url: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCR7uLtPuXsDpN8N6ocFQyeg' },
+  { name: 'Gimper', url: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCFBH3Bdhgh3_cCToEQsUp6Q' }
 ];
+
+function slugHashtag(value) {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-zA-Z0-9]+/g, '')
+    .toLowerCase() || 'viralkebab';
+}
+
+function normalizeSoundUrl(url, title) {
+  const raw = String(url || '').trim();
+  if (/^https?:\/\/(www\.|m\.)?tiktok\.com\/music\/.+/i.test(raw)) {
+    return raw;
+  }
+  const slug = String(title || 'sound')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return `https://www.tiktok.com/music/${slug || 'trending-sound'}`;
+}
 
 async function fetchText(url, timeoutMs = 8000) {
   const ctrl = new AbortController();
@@ -33,10 +54,26 @@ async function fetchText(url, timeoutMs = 8000) {
   }
 }
 
-function extractTitlesFromXml(xml, limit = 10) {
+function extractEntriesFromXml(xml, channelName, limit = 5) {
+  const entries = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/gi)];
+  return entries.slice(0, limit).map((m) => {
+    const block = m[1];
+    const titleMatch = block.match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/i);
+    const linkMatch = block.match(/<link[^>]*href="([^"]+)"/i);
+    const title = (titleMatch?.[1] || '')
+      .replace(/&amp;/g, '&')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .trim();
+    const url = (linkMatch?.[1] || '').trim();
+    return { channel: channelName, title, url };
+  }).filter((e) => e.title);
+}
+
+function extractTitlesFromXml(xml, limit = 15) {
   const matches = [...xml.matchAll(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/gi)];
   return matches
-    .slice(1) // pomija tytuł samego kanału / feedu
+    .slice(1)
     .map((m) => m[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim())
     .filter(Boolean)
     .slice(0, limit);
@@ -51,15 +88,15 @@ async function gatherRawSources(region) {
   const trendsXml = await fetchText(trendsUrl);
   const googleTrends = extractTitlesFromXml(trendsXml, 15);
 
-  const ytHeadlines = [];
+  const ytEntries = [];
   if (!isWorld) {
-    for (const url of YT_RSS_FEEDS) {
-      const xml = await fetchText(url);
-      ytHeadlines.push(...extractTitlesFromXml(xml, 6));
+    for (const feed of YT_RSS_FEEDS) {
+      const xml = await fetchText(feed.url);
+      ytEntries.push(...extractEntriesFromXml(xml, feed.name, 5));
     }
   }
 
-  return { googleTrends, ytHeadlines };
+  return { googleTrends, ytEntries };
 }
 
 function getNext6AMWarsawIso(now = new Date()) {
@@ -68,16 +105,6 @@ function getNext6AMWarsawIso(now = new Date()) {
   const d = now.getUTCDate();
   const probe = new Date(Date.UTC(y, m, d, 5, 0, 0));
   return (probe <= now ? new Date(Date.UTC(y, m, d + 1, 5, 0, 0)) : probe).toISOString();
-}
-
-function makeLinks(q) {
-  const enc = encodeURIComponent(q);
-  return {
-    tiktokApp: `https://www.tiktok.com/search?q=${enc}`,
-    tiktokWeb: `https://www.tiktok.com/search?q=${enc}`,
-    youtube: `https://www.youtube.com/results?search_query=${enc}`,
-    spotify: `https://open.spotify.com/search/${enc}`
-  };
 }
 
 async function callGemini(prompt) {
@@ -108,19 +135,19 @@ async function callGemini(prompt) {
 }
 
 async function buildRegion(region, outFile) {
-  const { googleTrends, ytHeadlines } = await gatherRawSources(region);
-  const scope = region === 'WORLD' ? 'światowego internetu' : 'polskiego internetu (w stylu Konopskyy / Gimper)';
+  const { googleTrends, ytEntries } = await gatherRawSources(region);
+  const scope = region === 'WORLD' ? 'światowego TikToka' : 'polskiego TikToka (ZeboPL, Konopskyy, Gimper)';
 
   const prompt = [
-    `Masz poniżej PRAWDZIWE, dzisiejsze nagłówki z RSS dla ${scope}.`,
+    `Masz poniżej PRAWDZIWE, aktualne dane dla ${scope}.`,
     `Google Trends: ${JSON.stringify(googleTrends)}`,
-    ytHeadlines.length ? `YouTube commentary: ${JSON.stringify(ytHeadlines)}` : '',
-    'Wybierz tylko to, co da się przerobić na TikToka dla lokalu Viral Kebab (nocne jedzenie, kolejki, sosy, dystans, memy — bez hejtu i pomówień).',
+    ytEntries.length ? `Ostatnie filmy YT (użyj ich do dram/afer): ${JSON.stringify(ytEntries)}` : '',
     'Zwróć WYŁĄCZNIE poprawny JSON:',
-    '{"trends":[{"title":"","note":"","query":""}],"sounds":[{"title":"","tag":"","query":""}],"dramas":[{"title":"","note":"","safeTopic":""}]}',
-    '- trends: dokładnie 5',
-    '- sounds: dokładnie 5 (realne, pasujące viralowe dźwięki / piosenki)',
-    '- dramas: dokładnie 3'
+    '{"trends":[{"title":"","hashtag":"","note":""}],"sounds":[{"title":"","tag":"","tiktokMusicUrl":"","youtubeQuery":"","spotifyQuery":""}],"dramas":[{"title":"","sourceChannel":"","sourceUrl":"","note":"","safeTopic":""}]}',
+    'Wymagania:',
+    '- trends: dokładnie 5 trendów pasujących do Viral Kebab; "hashtag" bez # i spacji (np. "nocnykebab").',
+    '- sounds: dokładnie 5 dźwięków/piosenek; jeśli znasz dokładny link /music/... z TikToka, wpisz w "tiktokMusicUrl", w przeciwnym razie zostaw pusty string.',
+    '- dramas: dokładnie 3 afery oparte na podanych filmach YT (dla PL zachowaj ich prawdziwe sourceChannel i sourceUrl); w "safeTopic" krótki, bezpieczny żart/kąt pod Viral Kebab.'
   ].filter(Boolean).join('\n');
 
   const result = await callGemini(prompt);
@@ -135,23 +162,42 @@ async function buildRegion(region, outFile) {
     source: `github-actions-rss (${result.model})`,
     updatedAt: new Date().toISOString(),
     nextRefreshAt: getNext6AMWarsawIso(),
-    trends: p.trends.slice(0, 5).map((t) => ({
-      title: String(t.title || '').trim(),
-      note: String(t.note || '').trim(),
-      query: String(t.query || t.title || '').trim()
-    })),
-    sounds: (p.sounds || []).slice(0, 5).map((s, i) => ({
-      id: `${region}-s-${i}`,
-      title: String(s.title || '').trim(),
-      tag: String(s.tag || region).trim(),
-      links: makeLinks(s.query || s.title || 'tiktok')
-    })),
-    dramas: (p.dramas || []).slice(0, 3).map((d, i) => ({
-      id: `${region}-d-${i}`,
-      title: String(d.title || '').trim(),
-      note: String(d.note || '').trim(),
-      safeTopic: String(d.safeTopic || d.title || '').trim()
-    }))
+    trends: p.trends.slice(0, 5).map((t) => {
+      const tag = slugHashtag(t.hashtag || t.title);
+      return {
+        title: String(t.title || '').trim(),
+        hashtag: tag,
+        note: String(t.note || '').trim(),
+        query: `#${tag}`,
+        tiktokTagUrl: `https://www.tiktok.com/tag/${tag}`
+      };
+    }),
+    sounds: (p.sounds || []).slice(0, 5).map((s, i) => {
+      const title = String(s.title || '').trim();
+      const ytQ = encodeURIComponent(s.youtubeQuery || title || 'tiktok sound');
+      const spQ = encodeURIComponent(s.spotifyQuery || title || 'tiktok');
+      return {
+        id: `${region}-s-${i}`,
+        title,
+        tag: String(s.tag || region).trim(),
+        links: {
+          tiktokMusic: normalizeSoundUrl(s.tiktokMusicUrl, title),
+          youtube: `https://www.youtube.com/results?search_query=${ytQ}`,
+          spotify: `https://open.spotify.com/search/${spQ}`
+        }
+      };
+    }),
+    dramas: (p.dramas || []).slice(0, 3).map((d, i) => {
+      const fallbackEntry = ytEntries[i] || {};
+      return {
+        id: `${region}-d-${i}`,
+        title: String(d.title || fallbackEntry.title || '').trim(),
+        sourceChannel: String(d.sourceChannel || fallbackEntry.channel || '').trim(),
+        sourceUrl: String(d.sourceUrl || fallbackEntry.url || '').trim(),
+        note: String(d.note || '').trim(),
+        safeTopic: String(d.safeTopic || d.title || '').trim()
+      };
+    })
   };
 
   await fs.writeFile(outFile, JSON.stringify(payload, null, 2), 'utf8');
