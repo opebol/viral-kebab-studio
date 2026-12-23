@@ -1,96 +1,123 @@
 {
   "region": "WORLD",
-  "source": "github-actions-rss (gemini-3.6-flash)",
-  "updatedAt": "2026-12-23T12:29:51.451Z",
+  "source": "github-actions-rss (gemini-3.1-flash-lite)",
+  "updatedAt": "2026-12-23T12:40:38.098Z",
   "nextRefreshAt": "2026-12-24T05:00:00.000Z",
   "trends": [
     {
-      "title": "The Rookie & Eric Winter Edits",
-      "hashtag": "therookie",
-      "note": "Użytkownicy tworzą dynamiczne edycje wideo i zestawienia ze scenami z udziałem Erica Wintera z serialu Rekrut.",
-      "query": "#therookie",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/therookie"
+      "title": "Chappell Roan Tiny Desk Concert reaction",
+      "hashtag": "chappellroan",
+      "note": "Viral acclaim for her live vocal performance",
+      "query": "#chappellroan",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/chappellroan"
     },
     {
-      "title": "Fencing Techniques & Fails",
-      "hashtag": "fencing",
-      "note": "Zyskujące popularność krótkie nagrania pokazujące spektakularne starcia szermiercze, ćwiczenia oraz śmieszne wpadki z treningów.",
-      "query": "#fencing",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/fencing"
+      "title": "Sabrina Carpenter Espresso aesthetic",
+      "hashtag": "sabrinacarpenter",
+      "note": "Continuing trend of 90s-inspired glamour",
+      "query": "#sabrinacarpenter",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/sabrinacarpenter"
     },
     {
-      "title": "Global Weather Check",
-      "hashtag": "weather",
-      "note": "Filmy przedstawiające skrajne zjawiska pogodowe i nagłe zmiany klimatyczne w różnych częściach świata.",
-      "query": "#weather",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/weather"
+      "title": "Wicked movie promotional leaks",
+      "hashtag": "wickedmovie",
+      "note": "Massive hype building for the upcoming film release",
+      "query": "#wickedmovie",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/wickedmovie"
     },
     {
-      "title": "Jamie Raskin Speech Moments",
-      "hashtag": "jamieraskin",
-      "note": "Wirusowe wycinki z przemówień i ciętych ripost polityka Jamiego Raskina z przesłuchań kongresowych.",
-      "query": "#jamieraskin",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/jamieraskin"
+      "title": "Coquette fashion transition",
+      "hashtag": "coquette",
+      "note": "The resurgence of ribbon-core and hyper-feminine styles",
+      "query": "#coquette",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/coquette"
     },
     {
-      "title": "Kentucky State Police Updates",
-      "hashtag": "kentuckystatepolice",
-      "note": "Materiały informacyjne i relacje z głośnych akcji poszukiwawczych oraz działań policji stanowej w Kentucky.",
-      "query": "#kentuckystatepolice",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/kentuckystatepolice"
+      "title": "Fall fashion lookbook",
+      "hashtag": "falloutfits",
+      "note": "Transitioning wardrobes to autumn layering",
+      "query": "#falloutfits",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/falloutfits"
     }
   ],
   "sounds": [
     {
       "id": "WORLD-s-0",
-      "title": "Nasty - Tinashe",
-      "tag": "tinashenasty",
+      "title": "Birds of a Feather",
+      "tag": "billieeilish",
       "links": {
-        "tiktokMusic": "https://www.tiktok.com/music/nasty-tinashe",
-        "youtube": "https://www.youtube.com/results?search_query=Tinashe%20Nasty%20audio",
-        "spotify": "https://open.spotify.com/search/Tinashe%20Nasty"
+        "tiktokApp": "https://www.tiktok.com/search?q=Birds%20of%20a%20Feather%20tiktok%20sound",
+        "tiktokWeb": "https://www.tiktok.com/search?q=Birds%20of%20a%20Feather%20tiktok%20sound",
+        "youtube": "https://www.youtube.com/results?search_query=Billie%20Eilish%20Birds%20of%20a%20Feather",
+        "spotify": "https://open.spotify.com/search/Billie%20Eilish%20Birds%20of%20a%20Feather"
       }
     },
     {
       "id": "WORLD-s-1",
-      "title": "Espresso - Sabrina Carpenter",
-      "tag": "sabrinacarpenterespresso",
+      "title": "Diet Pepsi",
+      "tag": "addiebay",
       "links": {
-        "tiktokMusic": "https://www.tiktok.com/music/espresso-sabrina-carpenter",
-        "youtube": "https://www.youtube.com/results?search_query=Sabrina%20Carpenter%20Espresso",
-        "spotify": "https://open.spotify.com/search/Sabrina%20Carpenter%20Espresso"
+        "tiktokApp": "https://www.tiktok.com/search?q=Diet%20Pepsi%20tiktok%20sound",
+        "tiktokWeb": "https://www.tiktok.com/search?q=Diet%20Pepsi%20tiktok%20sound",
+        "youtube": "https://www.youtube.com/results?search_query=Addison%20Rae%20Diet%20Pepsi",
+        "spotify": "https://open.spotify.com/search/Addison%20Rae%20Diet%20Pepsi"
       }
     },
     {
       "id": "WORLD-s-2",
-      "title": "BIRDS OF A FEATHER - Billie Eilish",
-      "tag": "birdsofafeather",
+      "title": "Good Luck, Babe!",
+      "tag": "chappellroan",
       "links": {
-        "tiktokMusic": "https://www.tiktok.com/music/birds-of-a-feather-billie-eilish",
-        "youtube": "https://www.youtube.com/results?search_query=Billie%20Eilish%20BIRDS%20OF%20A%20FEATHER",
-        "spotify": "https://open.spotify.com/search/Billie%20Eilish%20BIRDS%20OF%20A%20FEATHER"
+        "tiktokApp": "https://www.tiktok.com/search?q=Good%20Luck%2C%20Babe!%20tiktok%20sound",
+        "tiktokWeb": "https://www.tiktok.com/search?q=Good%20Luck%2C%20Babe!%20tiktok%20sound",
+        "youtube": "https://www.youtube.com/results?search_query=Chappell%20Roan%20Good%20Luck%20Babe",
+        "spotify": "https://open.spotify.com/search/Chappell%20Roan%20Good%20Luck%20Babe"
       }
     },
     {
       "id": "WORLD-s-3",
-      "title": "Million Dollar Baby - Tommy Richman",
-      "tag": "milliondollarbaby",
+      "title": "Apple",
+      "tag": "charlixcx",
       "links": {
-        "tiktokMusic": "https://www.tiktok.com/music/million-dollar-baby-tommy-richman",
-        "youtube": "https://www.youtube.com/results?search_query=Tommy%20Richman%20Million%20Dollar%20Baby",
-        "spotify": "https://open.spotify.com/search/Tommy%20Richman%20Million%20Dollar%20Baby"
+        "tiktokApp": "https://www.tiktok.com/search?q=Apple%20tiktok%20sound",
+        "tiktokWeb": "https://www.tiktok.com/search?q=Apple%20tiktok%20sound",
+        "youtube": "https://www.youtube.com/results?search_query=Charli%20XCX%20Apple",
+        "spotify": "https://open.spotify.com/search/Charli%20XCX%20Apple"
       }
     },
     {
       "id": "WORLD-s-4",
-      "title": "Gata Only - FloyyMenor & Cris Mj",
-      "tag": "gataonly",
+      "title": "Espresso",
+      "tag": "sabrinacarpenter",
       "links": {
-        "tiktokMusic": "https://www.tiktok.com/music/gata-only-floyymenor-cris-mj",
-        "youtube": "https://www.youtube.com/results?search_query=FloyyMenor%20Cris%20Mj%20Gata%20Only",
-        "spotify": "https://open.spotify.com/search/FloyyMenor%20Gata%20Only"
+        "tiktokApp": "https://www.tiktok.com/search?q=Espresso%20tiktok%20sound",
+        "tiktokWeb": "https://www.tiktok.com/search?q=Espresso%20tiktok%20sound",
+        "youtube": "https://www.youtube.com/results?search_query=Sabrina%20Carpenter%20Espresso",
+        "spotify": "https://open.spotify.com/search/Sabrina%20Carpenter%20Espresso"
       }
     }
   ],
-  "dramas": []
+  "dramas": [
+    {
+      "id": "WORLD-d-0",
+      "title": "The Diddy legal situation impact on industry",
+      "sourceChannel": "PopCultureUpdates",
+      "sourceUrl": "https://www.tiktok.com/tag/diddy",
+      "note": "Speculation about celebrity associations and industry silence"
+    },
+    {
+      "id": "WORLD-d-1",
+      "title": "Oasis reunion tour ticket controversy",
+      "sourceChannel": "MusicNewsGlobal",
+      "sourceUrl": "https://www.tiktok.com/tag/oasisreunion",
+      "note": "Massive fan frustration over dynamic pricing and site crashes"
+    },
+    {
+      "id": "WORLD-d-2",
+      "title": "Haikyuu final movie release debates",
+      "sourceChannel": "AnimeCentral",
+      "sourceUrl": "https://www.tiktok.com/tag/haikyuu",
+      "note": "Community split on the adaptation quality of the final arc"
+    }
+  ]
 }

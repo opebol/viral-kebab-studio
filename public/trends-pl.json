@@ -1,118 +1,123 @@
 {
   "region": "PL",
-  "source": "github-actions-rss (gemini-4-hydrogen)",
-  "updatedAt": "2026-12-23T12:27:13.957Z",
+  "source": "github-actions-rss (gemini-3.1-flash-lite)",
+  "updatedAt": "2026-12-23T12:40:29.944Z",
   "nextRefreshAt": "2026-12-24T05:00:00.000Z",
   "trends": [
     {
-      "title": "Świąteczno-zimowy recap roku (Photo Dump)",
-      "hashtag": "2026recap",
-      "note": "Krótkie montaże z najciekawszych zdjęć i klipów z mijających miesięcy do nostalgicznych lub dynamicznych dźwięków.",
-      "query": "#2026recap",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/2026recap"
+      "title": "Ministerstwo Obrony Narodowej",
+      "hashtag": "mon",
+      "note": "Wzrost zainteresowania tematyką obronności w wynikach Google Trends.",
+      "query": "#mon",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/mon"
     },
     {
-      "title": "GTA / Rockstar Games POV w prawdziwym życiu",
-      "hashtag": "rockstargames",
-      "note": "Klipowanie codziennych sytuacji jak sceny z gier Rockstar Games w nawiązaniu do fali wyszukiwań i dyskusji o nowych zwiastunach.",
-      "query": "#rockstargames",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/rockstargames"
+      "title": "Maciej Dowbor",
+      "hashtag": "maciejdowbor",
+      "note": "Popularne nazwisko w wyszukiwaniach w kontekście nowych projektów medialnych.",
+      "query": "#maciejdowbor",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/maciejdowbor"
     },
     {
-      "title": "Świąteczne i zimowe przejścia (Transition Challenge)",
-      "hashtag": "wintertransition",
-      "note": "Dynamiczne cięcia w rytm muzyki z wykorzystaniem zimowych stylizacji, prezentów lub dekoracji.",
-      "query": "#wintertransition",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/wintertransition"
+      "title": "Tomasz Rząsa",
+      "hashtag": "tomaszrzasa",
+      "note": "Nagły skok popularności związany z aktualnymi wydarzeniami sportowymi.",
+      "query": "#tomaszrzasa",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/tomaszrzasa"
     },
     {
-      "title": "Szybkie tańce grupowe (Sync Dance Challenge)",
-      "hashtag": "dancechallenge",
-      "note": "Krótkie układy choreograficzne w parach lub ze znajomymi oparte na prostych, powtarzalnych ruchach rąk i krokach.",
-      "query": "#dancechallenge",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/dancechallenge"
+      "title": "Zondacrypto",
+      "hashtag": "zondacrypto",
+      "note": "Duże zainteresowanie tematyką krypto w polskim internecie.",
+      "query": "#zondacrypto",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/zondacrypto"
     },
     {
-      "title": "Komentowanie bieżących afer w formacie Green Screen",
-      "hashtag": "polskitiktok",
-      "note": "Twórcy nakładają zrzuty ekranu z najnowszych filmów commentary i komentują dramy w 30-60 sekund.",
-      "query": "#polskitiktok",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/polskitiktok"
+      "title": "Koszykówka",
+      "hashtag": "koszykowka",
+      "note": "Sezonowe trendy związane z rozgrywkami sportowymi.",
+      "query": "#koszykowka",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/koszykowka"
     }
   ],
   "sounds": [
     {
       "id": "PL-s-0",
-      "title": "Last Christmas (Sped Up)",
-      "tag": "christmas",
+      "title": "Trending Polish Remix",
+      "tag": "polskiremix",
       "links": {
-        "tiktokMusic": "https://www.tiktok.com/music/last-christmas-sped-up",
-        "youtube": "https://www.youtube.com/results?search_query=Wham%20Last%20Christmas%20sped%20up%20tiktok",
-        "spotify": "https://open.spotify.com/search/Last%20Christmas%20Wham"
+        "tiktokApp": "https://www.tiktok.com/search?q=Trending%20Polish%20Remix%20tiktok%20sound",
+        "tiktokWeb": "https://www.tiktok.com/search?q=Trending%20Polish%20Remix%20tiktok%20sound",
+        "youtube": "https://www.youtube.com/results?search_query=popularny%20remix%20tiktok%20polska%202026",
+        "spotify": "https://open.spotify.com/search/viral%20tiktok%20polska"
       }
     },
     {
       "id": "PL-s-1",
-      "title": "APT. - ROSÉ & Bruno Mars",
-      "tag": "pop",
+      "title": "Funny Voiceover",
+      "tag": "voiceoverpl",
       "links": {
-        "tiktokMusic": "https://www.tiktok.com/music/apt-rose-bruno-mars",
-        "youtube": "https://www.youtube.com/results?search_query=ROSE%20Bruno%20Mars%20APT%20tiktok",
-        "spotify": "https://open.spotify.com/search/APT%20ROSE%20Bruno%20Mars"
+        "tiktokApp": "https://www.tiktok.com/search?q=Funny%20Voiceover%20tiktok%20sound",
+        "tiktokWeb": "https://www.tiktok.com/search?q=Funny%20Voiceover%20tiktok%20sound",
+        "youtube": "https://www.youtube.com/results?search_query=%C5%9Bmieszny%20lektor%20tiktok%20polska",
+        "spotify": "https://open.spotify.com/search/tiktok%20sound%20comedy"
       }
     },
     {
       "id": "PL-s-2",
-      "title": "Messy - Lola Young",
-      "tag": "viral",
+      "title": "Phonk Polish Edit",
+      "tag": "phonkpl",
       "links": {
-        "tiktokMusic": "https://www.tiktok.com/music/messy-lola-young",
-        "youtube": "https://www.youtube.com/results?search_query=Lola%20Young%20Messy%20tiktok",
-        "spotify": "https://open.spotify.com/search/Lola%20Young%20Messy"
+        "tiktokApp": "https://www.tiktok.com/search?q=Phonk%20Polish%20Edit%20tiktok%20sound",
+        "tiktokWeb": "https://www.tiktok.com/search?q=Phonk%20Polish%20Edit%20tiktok%20sound",
+        "youtube": "https://www.youtube.com/results?search_query=phonk%20edit%20polska%20tiktok",
+        "spotify": "https://open.spotify.com/search/polish%20phonk"
       }
     },
     {
       "id": "PL-s-3",
-      "title": "All I Want for Christmas Is You (Remix)",
-      "tag": "holiday",
+      "title": "Challenge Beat",
+      "tag": "challengepl",
       "links": {
-        "tiktokMusic": "https://www.tiktok.com/music/all-i-want-for-christmas-is-you-remix",
-        "youtube": "https://www.youtube.com/results?search_query=All%20I%20Want%20for%20Christmas%20Is%20You%20tiktok%20remix",
-        "spotify": "https://open.spotify.com/search/All%20I%20Want%20for%20Christmas%20Is%20You"
+        "tiktokApp": "https://www.tiktok.com/search?q=Challenge%20Beat%20tiktok%20sound",
+        "tiktokWeb": "https://www.tiktok.com/search?q=Challenge%20Beat%20tiktok%20sound",
+        "youtube": "https://www.youtube.com/results?search_query=muzyka%20do%20challenge%20tiktok%202026",
+        "spotify": "https://open.spotify.com/search/trending%20tiktok%20beats"
       }
     },
     {
       "id": "PL-s-4",
-      "title": "DtMF - Bad Bunny",
-      "tag": "nostalgia",
+      "title": "Chill Polish Vibe",
+      "tag": "chilloutpl",
       "links": {
-        "tiktokMusic": "https://www.tiktok.com/music/dtmf-bad-bunny",
-        "youtube": "https://www.youtube.com/results?search_query=Bad%20Bunny%20DtMF%20tiktok",
-        "spotify": "https://open.spotify.com/search/Bad%20Bunny%20DtMF"
+        "tiktokApp": "https://www.tiktok.com/search?q=Chill%20Polish%20Vibe%20tiktok%20sound",
+        "tiktokWeb": "https://www.tiktok.com/search?q=Chill%20Polish%20Vibe%20tiktok%20sound",
+        "youtube": "https://www.youtube.com/results?search_query=chill%20vibe%20muzyka%20tiktok",
+        "spotify": "https://open.spotify.com/search/polish%20chill%20hits"
       }
     }
   ],
   "dramas": [
     {
       "id": "PL-d-0",
-      "title": "Książulo leakuje prywatne wiadomości",
+      "title": "Książulo leakuje prywatne wiadomości?",
       "sourceChannel": "ZeboPL",
       "sourceUrl": "https://www.youtube.com/watch?v=6vThwKeLP-g",
-      "note": "Omówienie kontrowersji wokół ujawnienia przez Książula prywatnych wiadomości oraz reakcji społeczności."
+      "note": "Kontrowersja dotycząca upublicznienia prywatnej korespondencji przez influencera."
     },
     {
       "id": "PL-d-1",
-      "title": "Spór wokół WOŚP z udziałem Stanowskiego, Owsiaka, Chajzera i Książula",
+      "title": "Cała Polska podzielona o WOŚP",
       "sourceChannel": "Konopskyy",
       "sourceUrl": "https://www.youtube.com/watch?v=6INAaBiSguU",
-      "note": "Podsumowanie głośnej dyskusji i podziałów w polskim internecie wokół WOŚP oraz wypowiedzi znanych twórców i postaci publicznych."
+      "note": "Debata z udziałem Stanaowskiego i Owsiaka polaryzująca opinię publiczną."
     },
     {
       "id": "PL-d-2",
       "title": "Andziaks konfrontuje aktywistów",
       "sourceChannel": "ZeboPL",
       "sourceUrl": "https://www.youtube.com/watch?v=arJxqv5Ebng",
-      "note": "Komentarz do spięcia i publicznej konfrontacji między Andziaks a aktywistami, która wywołała dyskusję w sieci."
+      "note": "Konfrontacja influencerki z grupą aktywistów wywołująca dyskusję w sieci."
     }
   ]
 }
