@@ -20,7 +20,7 @@ function slugHashtag(value) {
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-zA-Z0-9]+/g, '')
-    .toLowerCase() || 'viralkebab';
+    .toLowerCase() || 'tiktoktrend';
 }
 
 function normalizeSoundUrl(url, title) {
@@ -43,7 +43,7 @@ async function fetchText(url, timeoutMs = 8000) {
   try {
     const res = await fetch(url, {
       signal: ctrl.signal,
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; ViralKebabBot/1.0)' }
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TrendBot/1.0)' }
     });
     if (!res.ok) return '';
     return await res.text();
@@ -136,18 +136,18 @@ async function callGemini(prompt) {
 
 async function buildRegion(region, outFile) {
   const { googleTrends, ytEntries } = await gatherRawSources(region);
-  const scope = region === 'WORLD' ? 'światowego TikToka' : 'polskiego TikToka (ZeboPL, Konopskyy, Gimper)';
+  const scope = region === 'WORLD' ? 'światowego TikToka' : 'polskiego TikToka i polskiego commentary (ZeboPL, Konopskyy, Gimper)';
 
   const prompt = [
-    `Masz poniżej PRAWDZIWE, aktualne dane dla ${scope}.`,
+    `Masz poniżej aktualne dane dla ${scope}.`,
     `Google Trends: ${JSON.stringify(googleTrends)}`,
-    ytEntries.length ? `Ostatnie filmy YT (użyj ich do dram/afer): ${JSON.stringify(ytEntries)}` : '',
-    'Zwróć WYŁĄCZNIE poprawny JSON:',
-    '{"trends":[{"title":"","hashtag":"","note":""}],"sounds":[{"title":"","tag":"","tiktokMusicUrl":"","youtubeQuery":"","spotifyQuery":""}],"dramas":[{"title":"","sourceChannel":"","sourceUrl":"","note":"","safeTopic":""}]}',
+    ytEntries.length ? `Najnowsze filmy YT (afery/dramy): ${JSON.stringify(ytEntries)}` : '',
+    'NIE dopasowuj treści do żadnej marki ani restauracji. Zwróć WYŁĄCZNIE poprawny JSON:',
+    '{"trends":[{"title":"","hashtag":"","note":""}],"sounds":[{"title":"","tag":"","tiktokMusicUrl":"","youtubeQuery":"","spotifyQuery":""}],"dramas":[{"title":"","sourceChannel":"","sourceUrl":"","note":""}]}',
     'Wymagania:',
-    '- trends: dokładnie 5 trendów pasujących do Viral Kebab; "hashtag" bez # i spacji (np. "nocnykebab").',
-    '- sounds: dokładnie 5 dźwięków/piosenek; jeśli znasz dokładny link /music/... z TikToka, wpisz w "tiktokMusicUrl", w przeciwnym razie zostaw pusty string.',
-    '- dramas: dokładnie 3 afery oparte na podanych filmach YT (dla PL zachowaj ich prawdziwe sourceChannel i sourceUrl); w "safeTopic" krótki, bezpieczny żart/kąt pod Viral Kebab.'
+    '- trends: dokładnie 5 aktualnych trendów lub tańców z TikToka (co jest grane teraz); "hashtag" bez # i spacji.',
+    '- sounds: dokładnie 5 dźwięków/piosenek, które teraz kręcą się na TikToku; jeśli znasz dokładny link /music/... z TikToka, wpisz w "tiktokMusicUrl", inaczej pusty string.',
+    '- dramas: dokładnie 3 najgłośniejsze afery/dramy z podanych filmów YT (zachowaj prawdziwe sourceChannel i sourceUrl; w "note" krótki opis o co chodzi).'
   ].filter(Boolean).join('\n');
 
   const result = await callGemini(prompt);
@@ -194,8 +194,7 @@ async function buildRegion(region, outFile) {
         title: String(d.title || fallbackEntry.title || '').trim(),
         sourceChannel: String(d.sourceChannel || fallbackEntry.channel || '').trim(),
         sourceUrl: String(d.sourceUrl || fallbackEntry.url || '').trim(),
-        note: String(d.note || '').trim(),
-        safeTopic: String(d.safeTopic || d.title || '').trim()
+        note: String(d.note || '').trim()
       };
     })
   };
