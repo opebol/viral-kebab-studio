@@ -10,17 +10,37 @@ const MODELS = [
   'gemini-4-hydrogen'
 ];
 
+// PL dramy — bez zmian (Twoje kanały YT)
 const YT_RSS_FEEDS = [
   { name: 'ZeboPL', url: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCsmh4UF_PaQRqQcLPXk39Zg' },
   { name: 'Konopskyy', url: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCR7uLtPuXsDpN8N6ocFQyeg' },
   { name: 'Gimper', url: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCFBH3Bdhgh3_cCToEQsUp6Q' }
 ];
 
+// WORLD dramy — młodzieżowe / popkulturowe (bez polityki i wojen)
 const WORLD_DRAMA_RSS_FEEDS = [
   { name: 'r/youtubedrama', url: 'https://www.reddit.com/r/youtubedrama/hot/.rss?limit=15' },
   { name: 'r/tiktokgossip', url: 'https://www.reddit.com/r/tiktokgossip/hot/.rss?limit=15' },
   { name: 'r/popculturechat', url: 'https://www.reddit.com/r/popculturechat/hot/.rss?limit=15' }
 ];
+
+// Źródła muzyczne (oficjalne Apple Music RSS Charts — bez klucza i bez limitów)
+const APPLE_MUSIC_CHARTS = {
+  PL: 'https://rss.applemarketingtools.com/api/v2/pl/music/most-played/10/songs.json',
+  WORLD: 'https://rss.applemarketingtools.com/api/v2/us/music/most-played/10/songs.json'
+};
+
+// Źródła trendów pod TikToka (zamiast ogólnego Google Trends)
+const TIKTOK_TREND_RSS = {
+  PL: [
+    { name: 'Tokchart', url: 'https://tokchart.com/rss/trending-sounds' },
+    { name: 'Reddit TikTok', url: 'https://www.reddit.com/r/TikTokCringe/hot/.rss?limit=10' }
+  ],
+  WORLD: [
+    { name: 'Tokchart', url: 'https://tokchart.com/rss/trending-sounds' },
+    { name: 'Reddit TikTok', url: 'https://www.reddit.com/r/TikTokCringe/hot/.rss?limit=10' }
+  ]
+};
 
 const BLOCKED_TOPICS_RE = /\b(war|wars|ukraine|russia|gaza|israel|trump|biden|election|senate|congress|parliament|tariff|nato|putin|zelensky|ceasefire|protest|riot|wojna|sejm|rząd|wybory|polityk)\b/i;
 
@@ -32,11 +52,11 @@ function slugHashtag(value) {
     .toLowerCase() || 'tiktoktrend';
 }
 
-function makeSoundLinks(title, youtubeQuery, spotifyQuery) {
-  const cleanTitle = String(title || 'tiktok sound').trim();
-  const ttQ = encodeURIComponent(`${cleanTitle} tiktok sound`);
-  const ytQ = encodeURIComponent(youtubeQuery || `${cleanTitle} tiktok sound`);
-  const spQ = encodeURIComponent(spotifyQuery || cleanTitle);
+function makeSoundLinks(title, artist = '') {
+  const full = [title, artist].filter(Boolean).join(' ').trim() || 'tiktok sound';
+  const ttQ = encodeURIComponent(`${full} tiktok sound`);
+  const ytQ = encodeURIComponent(`${full} official audio`);
+  const spQ = encodeURIComponent(full);
   return {
     tiktokApp: `https://www.tiktok.com/search?q=${ttQ}`,
     tiktokWeb: `https://www.tiktok.com/search?q=${ttQ}`,
@@ -53,7 +73,7 @@ async function fetchText(url, timeoutMs = 9000) {
       signal: ctrl.signal,
       headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) ViralKebabBot/1.0',
-        'Accept': 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*'
+        'Accept': 'application/json, application/rss+xml, application/atom+xml, application/xml, text/xml, */*'
       }
     });
     if (!res.ok) return '';
@@ -62,6 +82,16 @@ async function fetchText(url, timeoutMs = 9000) {
     return '';
   } finally {
     clearTimeout(t);
+  }
+}
+
+async function fetchJson(url, timeoutMs = 9000) {
+  const text = await fetchText(url, timeoutMs);
+  if (!text) return null;
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
   }
 }
 
@@ -97,7 +127,7 @@ function extractEntriesFromXml(xml, channelName, limit = 5) {
     .slice(0, limit);
 }
 
-function extractRedditDramas(xml, sourceName, limit = 5) {
+function extractRssItems(xml, sourceName, limit = 6, filterPolitics = false) {
   const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)];
   const out = [];
   for (const m of items) {
@@ -105,7 +135,7 @@ function extractRedditDramas(xml, sourceName, limit = 5) {
     const title = decodeEntities((block.match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/i)?.[1] || '')).trim();
     const link = (block.match(/<link>([\s\S]*?)<\/link>/i)?.[1] || '').trim();
     if (!title || !link) continue;
-    if (BLOCKED_TOPICS_RE.test(title)) continue;
+    if (filterPolitics && BLOCKED_TOPICS_RE.test(title)) continue;
     out.push({
       channel: sourceName,
       title,
@@ -117,23 +147,54 @@ function extractRedditDramas(xml, sourceName, limit = 5) {
   return out;
 }
 
-function extractTitlesFromXml(xml, limit = 15) {
-  const matches = [...xml.matchAll(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/gi)];
-  return matches
-    .slice(1)
-    .map((m) => decodeEntities(m[1]).trim())
-    .filter(Boolean)
-    .slice(0, limit);
+async function fetchAppleMusicSounds(region, limit = 5) {
+  const url = APPLE_MUSIC_CHARTS[region] || APPLE_MUSIC_CHARTS.WORLD;
+  const data = await fetchJson(url);
+  const results = data?.feed?.results;
+  if (!Array.isArray(results) || !results.length) return [];
+
+  return results.slice(0, limit).map((item, i) => {
+    const songName = String(item?.name || '').trim();
+    const artistName = String(item?.artistName || '').trim();
+    const title = artistName ? `${songName} – ${artistName}` : songName;
+    const genre = item?.genres?.[0]?.name || (region === 'PL' ? 'Top PL' : 'Top World');
+    return {
+      id: `${region}-s-${i}`,
+      title,
+      tag: `Apple Music #${i + 1} · ${genre}`,
+      links: makeSoundLinks(songName, artistName)
+    };
+  });
+}
+
+async function fetchTikTokTrends(region, limit = 5) {
+  const feeds = TIKTOK_TREND_RSS[region] || TIKTOK_TREND_RSS.WORLD;
+  const raw = [];
+  for (const feed of feeds) {
+    const xml = await fetchText(feed.url);
+    if (!xml) continue;
+    raw.push(...extractRssItems(xml, feed.name, 5, true));
+  }
+  return raw.slice(0, limit).map((item) => {
+    const shortTitle = item.title.length > 72 ? `${item.title.slice(0, 69)}...` : item.title;
+    const tag = slugHashtag(shortTitle.split(/\s+/).slice(0, 3).join(''));
+    return {
+      title: shortTitle,
+      hashtag: tag,
+      note: `Trend / viral z ${item.channel}`,
+      query: `#${tag}`,
+      tiktokTagUrl: `https://www.tiktok.com/search?q=${encodeURIComponent(shortTitle)}`
+    };
+  });
 }
 
 async function gatherRawSources(region) {
   const isWorld = region === 'WORLD';
-  const trendsUrl = isWorld
-    ? 'https://trends.google.com/trending/rss?geo=US'
-    : 'https://trends.google.com/trending/rss?geo=PL';
 
-  const trendsXml = await fetchText(trendsUrl);
-  const googleTrends = extractTitlesFromXml(trendsXml, 15);
+  const [appleSounds, tiktokTrends] = await Promise.all([
+    fetchAppleMusicSounds(region, 5),
+    fetchTikTokTrends(region, 5)
+  ]);
 
   const ytEntries = [];
   const worldDramas = [];
@@ -147,12 +208,13 @@ async function gatherRawSources(region) {
   } else {
     for (const feed of WORLD_DRAMA_RSS_FEEDS) {
       const xml = await fetchText(feed.url);
-      worldDramas.push(...extractRedditDramas(xml, feed.name, 4));
+      worldDramas.push(...extractRssItems(xml, feed.name, 4, true));
     }
   }
 
   return {
-    googleTrends,
+    appleSounds,
+    tiktokTrends,
     ytEntries: ytEntries.slice(0, 10),
     worldDramas: worldDramas.slice(0, 6)
   };
@@ -204,16 +266,42 @@ async function callGemini(prompt) {
 
 async function buildRegion(region, outFile) {
   const existing = await readExistingJson(outFile);
-  const { googleTrends, ytEntries, worldDramas } = await gatherRawSources(region);
+  const { appleSounds, tiktokTrends, ytEntries, worldDramas } = await gatherRawSources(region);
   const isWorld = region === 'WORLD';
 
+  // Dźwięki ZAWSZE z prawdziwego Apple Music Charts (jeśli zwróci dane)
+  const finalSounds = appleSounds.length
+    ? appleSounds
+    : (existing?.sounds || []).map((snd, i) => ({
+        ...snd,
+        id: snd.id || `${region}-s-${i}`,
+        links: makeSoundLinks(snd.title)
+      }));
+
+  // Dramy bazowe bez AI (żeby działało nawet przy 429)
+  const fallbackDramas = isWorld
+    ? worldDramas.slice(0, 3).map((d, i) => ({
+        id: `WORLD-d-${i}`,
+        title: d.title,
+        sourceChannel: d.channel,
+        sourceUrl: d.url,
+        note: d.note
+      }))
+    : ytEntries.slice(0, 3).map((e, i) => ({
+        id: `PL-d-${i}`,
+        title: e.title,
+        sourceChannel: e.channel,
+        sourceUrl: e.url,
+        note: `Najnowszy film (${e.channel})`
+      }));
+
   const scope = isWorld
-    ? 'światowego TikToka i dram młodzieżowych/popkulturowych (twórcy, muzyka, celebryci, internet — ZERO polityki i wojen)'
+    ? 'światowego TikToka i dram młodzieżowych/popkulturowych (ZERO polityki i wojen)'
     : 'polskiego TikToka i polskiego commentary (ZeboPL, Konopskyy, Gimper)';
 
   const prompt = [
     `Masz poniżej aktualne dane dla ${scope}.`,
-    `Google Trends: ${JSON.stringify(googleTrends)}`,
+    `Trendy / virale z TikToka: ${JSON.stringify(tiktokTrends)}`,
     !isWorld && ytEntries.length
       ? `Najnowsze filmy YT z ostatnich ${MAX_VIDEO_AGE_DAYS} dni (afery/dramy): ${JSON.stringify(ytEntries)}`
       : '',
@@ -221,108 +309,71 @@ async function buildRegion(region, outFile) {
       ? `Światowe dramy młodzieżowe/popkulturowe z RSS (bez polityki i wojen): ${JSON.stringify(worldDramas)}`
       : '',
     'Zwróć WYŁĄCZNIE poprawny JSON:',
-    '{"trends":[{"title":"","hashtag":"","note":""}],"sounds":[{"title":"","tag":"","youtubeQuery":"","spotifyQuery":""}],"dramas":[{"title":"","sourceChannel":"","sourceUrl":"","note":""}]}',
+    '{"trends":[{"title":"","hashtag":"","note":""}],"dramas":[{"title":"","sourceChannel":"","sourceUrl":"","note":""}]}',
     'Wymagania:',
-    '- trends: dokładnie 5 aktualnych trendów z TikToka; "hashtag" bez # i spacji.',
-    '- sounds: dokładnie 5 dźwięków/piosenek z TikToka.',
+    '- trends: dokładnie 5 aktualnych trendów / pomysłów na TikToka na podstawie powyższych virali; "hashtag" bez # i spacji.',
     isWorld
       ? '- dramas: dokładnie 3 dramy/tematy młodzieżowe lub popkulturowe ze świata (ZERO polityki, wyborów, rządów i wojen).'
       : `- dramas: dokładnie 3 najświeższe afery/dramy WYŁĄCZNIE z powyższych filmów YT (ostatnie ${MAX_VIDEO_AGE_DAYS} dni; zachowaj prawdziwe sourceChannel i sourceUrl).`
   ].filter(Boolean).join('\n');
 
   const result = await callGemini(prompt);
+  const p = result?.parsed || {};
 
-  if (!result?.parsed?.trends?.length) {
-    // Brak limitu/kwoty Gemini: nie kasuj istniejących trendów, ale zaktualizuj linki dźwięków i świeże dramy WORLD z RSS
-    if (existing) {
-      const updatedSounds = (existing.sounds || []).map((snd, i) => ({
-        ...snd,
-        id: snd.id || `${region}-s-${i}`,
-        links: makeSoundLinks(snd.title, snd.title, snd.title)
-      }));
+  const finalTrends = (Array.isArray(p.trends) && p.trends.length)
+    ? p.trends.slice(0, 5).map((t) => {
+        const tag = slugHashtag(t.hashtag || t.title);
+        return {
+          title: String(t.title || '').trim(),
+          hashtag: tag,
+          note: String(t.note || '').trim(),
+          query: `#${tag}`,
+          tiktokTagUrl: `https://www.tiktok.com/tag/${tag}`
+        };
+      })
+    : (tiktokTrends.length ? tiktokTrends : (existing?.trends || []));
 
-      let updatedDramas = existing.dramas || [];
-      if (isWorld && worldDramas.length) {
-        updatedDramas = worldDramas.slice(0, 3).map((d, i) => ({
-          id: `WORLD-d-${i}`,
-          title: d.title,
-          sourceChannel: d.channel,
-          sourceUrl: d.url,
-          note: d.note
-        }));
-      }
-
-      const payload = {
-        ...existing,
-        source: existing.source ? `${existing.source} (rss-refresh)` : 'rss-refresh',
-        updatedAt: new Date().toISOString(),
-        nextRefreshAt: getNext6AMWarsawIso(),
-        sounds: updatedSounds,
-        dramas: updatedDramas
-      };
-      await fs.writeFile(outFile, JSON.stringify(payload, null, 2), 'utf8');
-      console.log(`[${region}] Quota/brak AI — zaktualizowano linki i RSS w ${outFile}`);
-      return;
-    }
-    console.log(`[${region}] Pominięto nadpisanie — brak odpowiedzi z AI i brak pliku bazowego.`);
-    return;
-  }
-
-  const p = result.parsed;
-  const payload = {
-    region,
-    source: `github-actions-rss (${result.model})`,
-    updatedAt: new Date().toISOString(),
-    nextRefreshAt: getNext6AMWarsawIso(),
-    trends: p.trends.slice(0, 5).map((t) => {
-      const tag = slugHashtag(t.hashtag || t.title);
-      return {
-        title: String(t.title || '').trim(),
-        hashtag: tag,
-        note: String(t.note || '').trim(),
-        query: `#${tag}`,
-        tiktokTagUrl: `https://www.tiktok.com/tag/${tag}`
-      };
-    }),
-    sounds: (p.sounds || []).slice(0, 5).map((s, i) => {
-      const title = String(s.title || '').trim();
-      return {
-        id: `${region}-s-${i}`,
-        title,
-        tag: String(s.tag || region).trim(),
-        links: makeSoundLinks(title, s.youtubeQuery, s.spotifyQuery)
-      };
-    }),
-    dramas: isWorld
-      ? (p.dramas || [])
-          .filter((d) => !BLOCKED_TOPICS_RE.test(`${d.title} ${d.note}`))
-          .slice(0, 3)
-          .map((d, i) => {
-            const fallback = worldDramas[i] || {};
-            return {
-              id: `WORLD-d-${i}`,
-              title: String(d.title || fallback.title || '').trim(),
-              sourceChannel: String(d.sourceChannel || fallback.channel || 'Reddit Pop/Creator').trim(),
-              sourceUrl: String(d.sourceUrl || fallback.url || '').trim(),
-              note: String(d.note || fallback.note || '').trim()
-            };
-          })
-      : ytEntries.length
-        ? (p.dramas || []).slice(0, 3).map((d, i) => {
-            const fallbackEntry = ytEntries[i] || {};
+  const finalDramas = (Array.isArray(p.dramas) && p.dramas.length)
+    ? (isWorld
+        ? p.dramas
+            .filter((d) => !BLOCKED_TOPICS_RE.test(`${d.title} ${d.note}`))
+            .slice(0, 3)
+            .map((d, i) => {
+              const fb = worldDramas[i] || {};
+              return {
+                id: `WORLD-d-${i}`,
+                title: String(d.title || fb.title || '').trim(),
+                sourceChannel: String(d.sourceChannel || fb.channel || 'Reddit Pop/Creator').trim(),
+                sourceUrl: String(d.sourceUrl || fb.url || '').trim(),
+                note: String(d.note || fb.note || '').trim()
+              };
+            })
+        : p.dramas.slice(0, 3).map((d, i) => {
+            const fb = ytEntries[i] || {};
             return {
               id: `PL-d-${i}`,
-              title: String(d.title || fallbackEntry.title || '').trim(),
-              sourceChannel: String(d.sourceChannel || fallbackEntry.channel || '').trim(),
-              sourceUrl: String(d.sourceUrl || fallbackEntry.url || '').trim(),
+              title: String(d.title || fb.title || '').trim(),
+              sourceChannel: String(d.sourceChannel || fb.channel || '').trim(),
+              sourceUrl: String(d.sourceUrl || fb.url || '').trim(),
               note: String(d.note || '').trim()
             };
-          })
-        : (existing?.dramas || [])
+          }))
+    : (fallbackDramas.length ? fallbackDramas : (existing?.dramas || []));
+
+  const payload = {
+    region,
+    source: result?.model
+      ? `apple-music + rss (${result.model})`
+      : 'apple-music + rss (bez AI)',
+    updatedAt: new Date().toISOString(),
+    nextRefreshAt: getNext6AMWarsawIso(),
+    trends: finalTrends,
+    sounds: finalSounds,
+    dramas: finalDramas
   };
 
   await fs.writeFile(outFile, JSON.stringify(payload, null, 2), 'utf8');
-  console.log(`[${region}] Zapisano ${outFile}`);
+  console.log(`[${region}] Zapisano ${outFile} (source: ${payload.source})`);
 }
 
 await buildRegion('PL', 'public/trends-pl.json');
