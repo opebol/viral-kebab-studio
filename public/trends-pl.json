@@ -1,123 +1,123 @@
 {
   "region": "PL",
-  "source": "github-actions-rss (gemini-3.1-flash-lite)",
-  "updatedAt": "2026-12-23T12:40:29.944Z",
-  "nextRefreshAt": "2026-12-24T05:00:00.000Z",
+  "source": "apple-music + rss (gemini-3.1-flash-lite)",
+  "updatedAt": "2026-12-24T05:38:52.502Z",
+  "nextRefreshAt": "2026-12-25T05:00:00.000Z",
   "trends": [
     {
-      "title": "Ministerstwo Obrony Narodowej",
-      "hashtag": "mon",
-      "note": "Wzrost zainteresowania tematyką obronności w wynikach Google Trends.",
-      "query": "#mon",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/mon"
+      "title": "Analiza freak fightowych pojedynków",
+      "hashtag": "freakfight",
+      "note": "Komentowanie najnowszych zestawień zawodników w federacjach typu Fame MMA",
+      "query": "#freakfight",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/freakfight"
     },
     {
-      "title": "Maciej Dowbor",
-      "hashtag": "maciejdowbor",
-      "note": "Popularne nazwisko w wyszukiwaniach w kontekście nowych projektów medialnych.",
-      "query": "#maciejdowbor",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/maciejdowbor"
+      "title": "Reakcja na cringe'owe live'y",
+      "hashtag": "cringe",
+      "note": "Wspólne oglądanie i ocenianie dziwnych zachowań streamerów na żywo",
+      "query": "#cringe",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/cringe"
     },
     {
-      "title": "Tomasz Rząsa",
-      "hashtag": "tomaszrzasa",
-      "note": "Nagły skok popularności związany z aktualnymi wydarzeniami sportowymi.",
-      "query": "#tomaszrzasa",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/tomaszrzasa"
+      "title": "Teorie spiskowe o polskich influencerach",
+      "hashtag": "drama",
+      "note": "Analiza dowodów w aktualnych konfliktach między twórcami",
+      "query": "#drama",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/drama"
     },
     {
-      "title": "Zondacrypto",
-      "hashtag": "zondacrypto",
-      "note": "Duże zainteresowanie tematyką krypto w polskim internecie.",
-      "query": "#zondacrypto",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/zondacrypto"
+      "title": "Recenzja kontrowersyjnych produktów influencerów",
+      "hashtag": "test",
+      "note": "Sprawdzanie czy produkty promowane przez twórców są warte swojej ceny",
+      "query": "#test",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/test"
     },
     {
-      "title": "Koszykówka",
-      "hashtag": "koszykowka",
-      "note": "Sezonowe trendy związane z rozgrywkami sportowymi.",
-      "query": "#koszykowka",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/koszykowka"
+      "title": "Podsumowanie tygodnia w social mediach",
+      "hashtag": "news",
+      "note": "Szybki przegląd najważniejszych wydarzeń z polskiego YouTube'a",
+      "query": "#news",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/news"
     }
   ],
   "sounds": [
     {
       "id": "PL-s-0",
-      "title": "Trending Polish Remix",
-      "tag": "polskiremix",
+      "title": "All I Want for Christmas Is You – Mariah Carey",
+      "tag": "Apple Music #1 · Music",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=Trending%20Polish%20Remix%20tiktok%20sound",
-        "tiktokWeb": "https://www.tiktok.com/search?q=Trending%20Polish%20Remix%20tiktok%20sound",
-        "youtube": "https://www.youtube.com/results?search_query=popularny%20remix%20tiktok%20polska%202026",
-        "spotify": "https://open.spotify.com/search/viral%20tiktok%20polska"
+        "tiktokApp": "https://www.tiktok.com/search?q=All%20I%20Want%20for%20Christmas%20Is%20You%20Mariah%20Carey%20tiktok%20sound",
+        "tiktokWeb": "https://www.tiktok.com/search?q=All%20I%20Want%20for%20Christmas%20Is%20You%20Mariah%20Carey%20tiktok%20sound",
+        "youtube": "https://www.youtube.com/results?search_query=All%20I%20Want%20for%20Christmas%20Is%20You%20Mariah%20Carey%20official%20audio",
+        "spotify": "https://open.spotify.com/search/All%20I%20Want%20for%20Christmas%20Is%20You%20Mariah%20Carey"
       }
     },
     {
       "id": "PL-s-1",
-      "title": "Funny Voiceover",
-      "tag": "voiceoverpl",
+      "title": "Jingle Bell Rock – Bobby Helms",
+      "tag": "Apple Music #2 · Christmas",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=Funny%20Voiceover%20tiktok%20sound",
-        "tiktokWeb": "https://www.tiktok.com/search?q=Funny%20Voiceover%20tiktok%20sound",
-        "youtube": "https://www.youtube.com/results?search_query=%C5%9Bmieszny%20lektor%20tiktok%20polska",
-        "spotify": "https://open.spotify.com/search/tiktok%20sound%20comedy"
+        "tiktokApp": "https://www.tiktok.com/search?q=Jingle%20Bell%20Rock%20Bobby%20Helms%20tiktok%20sound",
+        "tiktokWeb": "https://www.tiktok.com/search?q=Jingle%20Bell%20Rock%20Bobby%20Helms%20tiktok%20sound",
+        "youtube": "https://www.youtube.com/results?search_query=Jingle%20Bell%20Rock%20Bobby%20Helms%20official%20audio",
+        "spotify": "https://open.spotify.com/search/Jingle%20Bell%20Rock%20Bobby%20Helms"
       }
     },
     {
       "id": "PL-s-2",
-      "title": "Phonk Polish Edit",
-      "tag": "phonkpl",
+      "title": "Last Christmas (Single Version) – Wham!",
+      "tag": "Apple Music #3 · Christmas",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=Phonk%20Polish%20Edit%20tiktok%20sound",
-        "tiktokWeb": "https://www.tiktok.com/search?q=Phonk%20Polish%20Edit%20tiktok%20sound",
-        "youtube": "https://www.youtube.com/results?search_query=phonk%20edit%20polska%20tiktok",
-        "spotify": "https://open.spotify.com/search/polish%20phonk"
+        "tiktokApp": "https://www.tiktok.com/search?q=Last%20Christmas%20(Single%20Version)%20Wham!%20tiktok%20sound",
+        "tiktokWeb": "https://www.tiktok.com/search?q=Last%20Christmas%20(Single%20Version)%20Wham!%20tiktok%20sound",
+        "youtube": "https://www.youtube.com/results?search_query=Last%20Christmas%20(Single%20Version)%20Wham!%20official%20audio",
+        "spotify": "https://open.spotify.com/search/Last%20Christmas%20(Single%20Version)%20Wham!"
       }
     },
     {
       "id": "PL-s-3",
-      "title": "Challenge Beat",
-      "tag": "challengepl",
+      "title": "Let It Snow! Let It Snow! Let It Snow! – Dean Martin",
+      "tag": "Apple Music #4 · Music",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=Challenge%20Beat%20tiktok%20sound",
-        "tiktokWeb": "https://www.tiktok.com/search?q=Challenge%20Beat%20tiktok%20sound",
-        "youtube": "https://www.youtube.com/results?search_query=muzyka%20do%20challenge%20tiktok%202026",
-        "spotify": "https://open.spotify.com/search/trending%20tiktok%20beats"
+        "tiktokApp": "https://www.tiktok.com/search?q=Let%20It%20Snow!%20Let%20It%20Snow!%20Let%20It%20Snow!%20Dean%20Martin%20tiktok%20sound",
+        "tiktokWeb": "https://www.tiktok.com/search?q=Let%20It%20Snow!%20Let%20It%20Snow!%20Let%20It%20Snow!%20Dean%20Martin%20tiktok%20sound",
+        "youtube": "https://www.youtube.com/results?search_query=Let%20It%20Snow!%20Let%20It%20Snow!%20Let%20It%20Snow!%20Dean%20Martin%20official%20audio",
+        "spotify": "https://open.spotify.com/search/Let%20It%20Snow!%20Let%20It%20Snow!%20Let%20It%20Snow!%20Dean%20Martin"
       }
     },
     {
       "id": "PL-s-4",
-      "title": "Chill Polish Vibe",
-      "tag": "chilloutpl",
+      "title": "Underneath the Tree – Kelly Clarkson",
+      "tag": "Apple Music #5 · Christmas",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=Chill%20Polish%20Vibe%20tiktok%20sound",
-        "tiktokWeb": "https://www.tiktok.com/search?q=Chill%20Polish%20Vibe%20tiktok%20sound",
-        "youtube": "https://www.youtube.com/results?search_query=chill%20vibe%20muzyka%20tiktok",
-        "spotify": "https://open.spotify.com/search/polish%20chill%20hits"
+        "tiktokApp": "https://www.tiktok.com/search?q=Underneath%20the%20Tree%20Kelly%20Clarkson%20tiktok%20sound",
+        "tiktokWeb": "https://www.tiktok.com/search?q=Underneath%20the%20Tree%20Kelly%20Clarkson%20tiktok%20sound",
+        "youtube": "https://www.youtube.com/results?search_query=Underneath%20the%20Tree%20Kelly%20Clarkson%20official%20audio",
+        "spotify": "https://open.spotify.com/search/Underneath%20the%20Tree%20Kelly%20Clarkson"
       }
     }
   ],
   "dramas": [
     {
       "id": "PL-d-0",
-      "title": "Książulo leakuje prywatne wiadomości?",
-      "sourceChannel": "ZeboPL",
-      "sourceUrl": "https://www.youtube.com/watch?v=6vThwKeLP-g",
-      "note": "Kontrowersja dotycząca upublicznienia prywatnej korespondencji przez influencera."
+      "title": "Rozliczenie niejasnych interesów w świecie influencer marketingu",
+      "sourceChannel": "Konopskyy",
+      "sourceUrl": "https://www.youtube.com/@Konopskyy",
+      "note": "Materiał dotyczący nieuczciwych praktyk biznesowych w branży"
     },
     {
       "id": "PL-d-1",
-      "title": "Cała Polska podzielona o WOŚP",
-      "sourceChannel": "Konopskyy",
-      "sourceUrl": "https://www.youtube.com/watch?v=6INAaBiSguU",
-      "note": "Debata z udziałem Stanaowskiego i Owsiaka polaryzująca opinię publiczną."
+      "title": "Konflikt o moralność w federacjach freakowych",
+      "sourceChannel": "Gimper",
+      "sourceUrl": "https://www.youtube.com/@Gimper",
+      "note": "Debata na temat wpływu freak fightów na młodych widzów"
     },
     {
       "id": "PL-d-2",
-      "title": "Andziaks konfrontuje aktywistów",
+      "title": "Komentarz do zachowania znanych streamerów",
       "sourceChannel": "ZeboPL",
-      "sourceUrl": "https://www.youtube.com/watch?v=arJxqv5Ebng",
-      "note": "Konfrontacja influencerki z grupą aktywistów wywołująca dyskusję w sieci."
+      "sourceUrl": "https://www.youtube.com/@ZeboPL",
+      "note": "Krytyka zachowania influencera podczas ostatniej transmisji na żywo"
     }
   ]
 }
