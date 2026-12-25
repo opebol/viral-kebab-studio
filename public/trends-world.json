@@ -1,43 +1,43 @@
 {
   "region": "WORLD",
   "source": "apple-music + rss (gemini-3.1-flash-lite)",
-  "updatedAt": "2026-12-24T05:38:54.557Z",
-  "nextRefreshAt": "2026-12-25T05:00:00.000Z",
+  "updatedAt": "2026-12-25T05:41:35.721Z",
+  "nextRefreshAt": "2026-12-26T05:00:00.000Z",
   "trends": [
     {
-      "title": "Wes Anderson style transformation",
+      "title": "Wes Anderson Style aesthetic vlog",
       "hashtag": "wesanderson",
-      "note": "Filming daily mundane activities with symmetrical framing and quirky color palettes.",
+      "note": "Stylizowane na filmy Wesa Andersona ujęcia codziennych czynności z charakterystyczną muzyką.",
       "query": "#wesanderson",
       "tiktokTagUrl": "https://www.tiktok.com/tag/wesanderson"
     },
     {
-      "title": "Girl dinner trend",
-      "hashtag": "girldinner",
-      "note": "Showcasing eclectic, low-effort snacks as a full meal for aesthetic relatability.",
-      "query": "#girldinner",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/girldinner"
+      "title": "Slow-mo outfit transition",
+      "hashtag": "transition",
+      "note": "Płynne przejścia między stylizacjami przy użyciu efektu spowolnienia w rytm muzyki.",
+      "query": "#transition",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/transition"
     },
     {
-      "title": "POV: You are the main character",
-      "hashtag": "maincharacterenergy",
-      "note": "Cinematic shots of walking through the city with an upbeat, empowering audio track.",
-      "query": "#maincharacterenergy",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/maincharacterenergy"
+      "title": "POV: Studying with a aesthetic vibe",
+      "hashtag": "studywithme",
+      "note": "Estetyczne filmy z nauki z tzw. 'lo-fi beats' w tle, motywujące do produktywności.",
+      "query": "#studywithme",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/studywithme"
     },
     {
-      "title": "What I eat in a day aesthetic",
-      "hashtag": "whatieatinaday",
-      "note": "ASMR-style montage of cooking and eating healthy, visually pleasing meals.",
-      "query": "#whatieatinaday",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/whatieatinaday"
+      "title": "Cooking ASMR recipes",
+      "hashtag": "asmrfood",
+      "note": "Skupienie na dźwiękach przygotowywania posiłków bez zbędnej muzyki czy komentarza.",
+      "query": "#asmrfood",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/asmrfood"
     },
     {
-      "title": "Dance challenge with trending upbeat sound",
-      "hashtag": "dancechallenge",
-      "note": "Easy-to-follow choreography using the current top 10 Billboard song of the week.",
-      "query": "#dancechallenge",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/dancechallenge"
+      "title": "GRWM for a fictional event",
+      "hashtag": "grwm",
+      "note": "Przygotowywanie się do wyjścia z wymyśloną fabułą w tle.",
+      "query": "#grwm",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/grwm"
     }
   ],
   "sounds": [
@@ -76,48 +76,48 @@
     },
     {
       "id": "WORLD-s-3",
+      "title": "Rockin' Around the Christmas Tree (Single) – Brenda Lee",
+      "tag": "Apple Music #4 · Holiday",
+      "links": {
+        "tiktokApp": "https://www.tiktok.com/search?q=Rockin'%20Around%20the%20Christmas%20Tree%20(Single)%20Brenda%20Lee%20tiktok%20sound",
+        "tiktokWeb": "https://www.tiktok.com/search?q=Rockin'%20Around%20the%20Christmas%20Tree%20(Single)%20Brenda%20Lee%20tiktok%20sound",
+        "youtube": "https://www.youtube.com/results?search_query=Rockin'%20Around%20the%20Christmas%20Tree%20(Single)%20Brenda%20Lee%20official%20audio",
+        "spotify": "https://open.spotify.com/search/Rockin'%20Around%20the%20Christmas%20Tree%20(Single)%20Brenda%20Lee"
+      }
+    },
+    {
+      "id": "WORLD-s-4",
       "title": "Sleigh Ride – The Ronettes",
-      "tag": "Apple Music #4 · Music",
+      "tag": "Apple Music #5 · Music",
       "links": {
         "tiktokApp": "https://www.tiktok.com/search?q=Sleigh%20Ride%20The%20Ronettes%20tiktok%20sound",
         "tiktokWeb": "https://www.tiktok.com/search?q=Sleigh%20Ride%20The%20Ronettes%20tiktok%20sound",
         "youtube": "https://www.youtube.com/results?search_query=Sleigh%20Ride%20The%20Ronettes%20official%20audio",
         "spotify": "https://open.spotify.com/search/Sleigh%20Ride%20The%20Ronettes"
       }
-    },
-    {
-      "id": "WORLD-s-4",
-      "title": "Rudolph the Red-Nosed Reindeer – Gene Autry",
-      "tag": "Apple Music #5 · Music",
-      "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=Rudolph%20the%20Red-Nosed%20Reindeer%20Gene%20Autry%20tiktok%20sound",
-        "tiktokWeb": "https://www.tiktok.com/search?q=Rudolph%20the%20Red-Nosed%20Reindeer%20Gene%20Autry%20tiktok%20sound",
-        "youtube": "https://www.youtube.com/results?search_query=Rudolph%20the%20Red-Nosed%20Reindeer%20Gene%20Autry%20official%20audio",
-        "spotify": "https://open.spotify.com/search/Rudolph%20the%20Red-Nosed%20Reindeer%20Gene%20Autry"
-      }
     }
   ],
   "dramas": [
     {
       "id": "WORLD-d-0",
-      "title": "The end of the popular influencer couple's relationship",
-      "sourceChannel": "PopCultureDaily",
-      "sourceUrl": "https://www.tiktok.com/tag/influencerbreakup",
-      "note": "Fans are analyzing every post for clues following the sudden unfollowing on Instagram."
+      "title": "Selena Gomez i Hailey Bieber (saga fanowska)",
+      "sourceChannel": "PopCultureUpdates",
+      "sourceUrl": "https://www.tiktok.com/@popcultureupdates",
+      "note": "Niekończące się analizy fanów dotyczące rzekomej rywalizacji między celebrytkami."
     },
     {
       "id": "WORLD-d-1",
-      "title": "Cast tension rumors on a hit Netflix teen drama",
-      "sourceChannel": "TeenVogue",
-      "sourceUrl": "https://www.teenvogue.com/entertainment",
-      "note": "Speculation arises about behind-the-scenes drama during the filming of the final season."
+      "title": "Chaos wokół premiery nowej płyty wielkiej gwiazdy pop",
+      "sourceChannel": "MusicNewsDaily",
+      "sourceUrl": "https://www.tiktok.com/@musicnewsdaily",
+      "note": "Spekulacje fanów dotyczące ukrytych znaczeń w tekstach piosenek i teledyskach."
     },
     {
       "id": "WORLD-d-2",
-      "title": "Unexpected celebrity fashion feud at a major award show",
-      "sourceChannel": "E! News",
-      "sourceUrl": "https://www.eonline.com/news",
-      "note": "Debate over who wore the most controversial outfit while ignoring each other on the red carpet."
+      "title": "Kontrowersje wokół castingów do adaptacji popularnej książki YA",
+      "sourceChannel": "BookTokCentral",
+      "sourceUrl": "https://www.tiktok.com/@booktokcentral",
+      "note": "Dyskusje społeczności na temat tego, czy aktorzy pasują do wizji wykreowanej przez czytelników."
     }
   ]
 }

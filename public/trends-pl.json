@@ -1,43 +1,43 @@
 {
   "region": "PL",
   "source": "apple-music + rss (gemini-3.1-flash-lite)",
-  "updatedAt": "2026-12-24T05:38:52.502Z",
-  "nextRefreshAt": "2026-12-25T05:00:00.000Z",
+  "updatedAt": "2026-12-25T05:41:33.458Z",
+  "nextRefreshAt": "2026-12-26T05:00:00.000Z",
   "trends": [
     {
-      "title": "Analiza freak fightowych pojedynków",
-      "hashtag": "freakfight",
-      "note": "Komentowanie najnowszych zestawień zawodników w federacjach typu Fame MMA",
-      "query": "#freakfight",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/freakfight"
+      "title": "Analiza toksycznych zachowań w relacjach",
+      "hashtag": "relacje",
+      "note": "Reakcja na najnowsze dramy z perspektywy psychologii społecznej.",
+      "query": "#relacje",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/relacje"
     },
     {
-      "title": "Reakcja na cringe'owe live'y",
+      "title": "Szybki komentarz do newsów dnia",
+      "hashtag": "tiktoknews",
+      "note": "Wideo w stylu 'POV: czytasz komentarze pod aferą'.",
+      "query": "#tiktoknews",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/tiktoknews"
+    },
+    {
+      "title": "Dylematy moralne influencerów",
+      "hashtag": "influencerzy",
+      "note": "Dyskusja o etyce w polskim internecie w oparciu o bieżące wydarzenia.",
+      "query": "#influencerzy",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/influencerzy"
+    },
+    {
+      "title": "Subiektywny ranking dram miesiąca",
+      "hashtag": "dramy",
+      "note": "Podsumowanie w formie listy 1-3 dla największych zasięgów.",
+      "query": "#dramy",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/dramy"
+    },
+    {
+      "title": "Reakcja na cringe'owe treści",
       "hashtag": "cringe",
-      "note": "Wspólne oglądanie i ocenianie dziwnych zachowań streamerów na żywo",
+      "note": "Wyśmiewanie kontrowersyjnych wypowiedzi twórców z TikToka.",
       "query": "#cringe",
       "tiktokTagUrl": "https://www.tiktok.com/tag/cringe"
-    },
-    {
-      "title": "Teorie spiskowe o polskich influencerach",
-      "hashtag": "drama",
-      "note": "Analiza dowodów w aktualnych konfliktach między twórcami",
-      "query": "#drama",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/drama"
-    },
-    {
-      "title": "Recenzja kontrowersyjnych produktów influencerów",
-      "hashtag": "test",
-      "note": "Sprawdzanie czy produkty promowane przez twórców są warte swojej ceny",
-      "query": "#test",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/test"
-    },
-    {
-      "title": "Podsumowanie tygodnia w social mediach",
-      "hashtag": "news",
-      "note": "Szybki przegląd najważniejszych wydarzeń z polskiego YouTube'a",
-      "query": "#news",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/news"
     }
   ],
   "sounds": [
@@ -65,13 +65,13 @@
     },
     {
       "id": "PL-s-2",
-      "title": "Last Christmas (Single Version) – Wham!",
-      "tag": "Apple Music #3 · Christmas",
+      "title": "It's the Most Wonderful Time of the Year – Andy Williams",
+      "tag": "Apple Music #3 · Music",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=Last%20Christmas%20(Single%20Version)%20Wham!%20tiktok%20sound",
-        "tiktokWeb": "https://www.tiktok.com/search?q=Last%20Christmas%20(Single%20Version)%20Wham!%20tiktok%20sound",
-        "youtube": "https://www.youtube.com/results?search_query=Last%20Christmas%20(Single%20Version)%20Wham!%20official%20audio",
-        "spotify": "https://open.spotify.com/search/Last%20Christmas%20(Single%20Version)%20Wham!"
+        "tiktokApp": "https://www.tiktok.com/search?q=It's%20the%20Most%20Wonderful%20Time%20of%20the%20Year%20Andy%20Williams%20tiktok%20sound",
+        "tiktokWeb": "https://www.tiktok.com/search?q=It's%20the%20Most%20Wonderful%20Time%20of%20the%20Year%20Andy%20Williams%20tiktok%20sound",
+        "youtube": "https://www.youtube.com/results?search_query=It's%20the%20Most%20Wonderful%20Time%20of%20the%20Year%20Andy%20Williams%20official%20audio",
+        "spotify": "https://open.spotify.com/search/It's%20the%20Most%20Wonderful%20Time%20of%20the%20Year%20Andy%20Williams"
       }
     },
     {
@@ -87,37 +87,37 @@
     },
     {
       "id": "PL-s-4",
-      "title": "Underneath the Tree – Kelly Clarkson",
-      "tag": "Apple Music #5 · Christmas",
+      "title": "Sleigh Ride – The Ronettes",
+      "tag": "Apple Music #5 · Music",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=Underneath%20the%20Tree%20Kelly%20Clarkson%20tiktok%20sound",
-        "tiktokWeb": "https://www.tiktok.com/search?q=Underneath%20the%20Tree%20Kelly%20Clarkson%20tiktok%20sound",
-        "youtube": "https://www.youtube.com/results?search_query=Underneath%20the%20Tree%20Kelly%20Clarkson%20official%20audio",
-        "spotify": "https://open.spotify.com/search/Underneath%20the%20Tree%20Kelly%20Clarkson"
+        "tiktokApp": "https://www.tiktok.com/search?q=Sleigh%20Ride%20The%20Ronettes%20tiktok%20sound",
+        "tiktokWeb": "https://www.tiktok.com/search?q=Sleigh%20Ride%20The%20Ronettes%20tiktok%20sound",
+        "youtube": "https://www.youtube.com/results?search_query=Sleigh%20Ride%20The%20Ronettes%20official%20audio",
+        "spotify": "https://open.spotify.com/search/Sleigh%20Ride%20The%20Ronettes"
       }
     }
   ],
   "dramas": [
     {
       "id": "PL-d-0",
-      "title": "Rozliczenie niejasnych interesów w świecie influencer marketingu",
+      "title": "Afera budowlana i oszustwa w świecie influencerów",
       "sourceChannel": "Konopskyy",
       "sourceUrl": "https://www.youtube.com/@Konopskyy",
-      "note": "Materiał dotyczący nieuczciwych praktyk biznesowych w branży"
+      "note": "Kolejny materiał demaskujący nieuczciwe praktyki finansowe."
     },
     {
       "id": "PL-d-1",
-      "title": "Konflikt o moralność w federacjach freakowych",
+      "title": "Komentarz do zachowania Friza i ekipy",
       "sourceChannel": "Gimper",
       "sourceUrl": "https://www.youtube.com/@Gimper",
-      "note": "Debata na temat wpływu freak fightów na młodych widzów"
+      "note": "Analiza wypowiedzi i działań czołowych twórców polskiego YT."
     },
     {
       "id": "PL-d-2",
-      "title": "Komentarz do zachowania znanych streamerów",
+      "title": "Kontrowersje wokół nowych wyzwań na TikToku",
       "sourceChannel": "ZeboPL",
       "sourceUrl": "https://www.youtube.com/@ZeboPL",
-      "note": "Krytyka zachowania influencera podczas ostatniej transmisji na żywo"
+      "note": "Komentowanie niebezpiecznych trendów z perspektywy bezpieczeństwa widzów."
     }
   ]
 }
