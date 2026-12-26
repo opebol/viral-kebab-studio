@@ -1,8 +1,8 @@
 {
   "region": "WORLD",
-  "source": "apple-music + rss (gemini-3.1-flash-lite)",
-  "updatedAt": "2026-12-25T05:41:35.721Z",
-  "nextRefreshAt": "2026-12-26T05:00:00.000Z",
+  "source": "apple-music + rss (gemini-3.1-flash-lite) (rss-fallback)",
+  "updatedAt": "2026-12-26T05:32:50.963Z",
+  "nextRefreshAt": "2026-12-27T05:00:00.000Z",
   "trends": [
     {
       "title": "Wes Anderson Style aesthetic vlog",
