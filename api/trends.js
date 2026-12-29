@@ -11,7 +11,7 @@ const store = {
   WORLD: { dayKey: '', payload: null }
 };
 
-function getWarsawDayKey(now = new Date()) {
+function getDateContext(now = new Date()) {
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Europe/Warsaw',
     year: 'numeric',
@@ -20,8 +20,13 @@ function getWarsawDayKey(now = new Date()) {
   }).formatToParts(now);
   const y = parts.find((p) => p.type === 'year')?.value || '2026';
   const m = parts.find((p) => p.type === 'month')?.value || '12';
-  const d = parts.find((p) => p.type === 'day')?.value || '22';
-  return `${y}-${m}-${d}`;
+  const d = parts.find((p) => p.type === 'day')?.value || '29';
+  const dayKey = `${y}-${m}-${d}`;
+  const monthName = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Europe/Warsaw',
+    month: 'long'
+  }).format(now);
+  return { dayKey, monthName, year: y };
 }
 
 function getNext6AMWarsawIso(now = new Date()) {
@@ -43,6 +48,14 @@ function getNext6AMWarsawIso(now = new Date()) {
   return candidate.toISOString();
 }
 
+function slugHashtag(value) {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-zA-Z0-9]+/g, '')
+    .toLowerCase() || 'tiktoktrend';
+}
+
 function makeSoundLinks(query) {
   const q = encodeURIComponent(query);
   return {
@@ -53,142 +66,105 @@ function makeSoundLinks(query) {
   };
 }
 
-function fallbackData(region) {
-  const isWorld = region === 'WORLD';
-  return {
-    region,
-    source: 'fallback-real-dec-2026',
-    trends: isWorld
-      ? [
-          {
-            title: 'The "Boy, Man, Kebab" trend',
-            note: '3 klipy jeden pod drugim: jak reaguje chłopiec, mężczyzna i... kebab.',
-            kebabIdea: '3 pionowe ujęcia z lokalu: głodny klient, ekipa na kuchni i gotowy kebab na ladzie.',
-            query: 'boy man kebab tiktok trend'
-          },
-          {
-            title: 'Someone’s gotta hold it down',
-            note: 'Inni są na evencie, a jedna osoba trzyma fort (ostatnia zmiana / nocna kuchnia).',
-            kebabIdea: 'Ujęcie na jedną osobę kręcącą mięso w nocy z podpisem, że reszta już dawno śpi.',
-            query: 'someones gotta hold it down aint in la'
-          },
-          {
-            title: 'I feel like I haven’t done much this year',
-            note: 'Tekst na start, a potem szybki montaż ujęć z całego roku.',
-            kebabIdea: 'Szybki montaż najlepszych rolek, dostaw i wydawek z Viral Kebab.',
-            query: 'i feel like i havent done much this year tiktok'
-          },
-          {
-            title: 'Famous (I’m the One) – kontrast',
-            note: 'Ktoś udaje spokojnego, a potem cięcie na chaos na kuchni.',
-            kebabIdea: 'Spokojne „dzień dobry” i cięcie na szczytowy ruch przy sosach.',
-            query: 'famous im the one tiktok trend'
-          },
-          {
-            title: 'Wabi-sabi (drobne niedoskonałości)',
-            note: 'Luz zamiast idealnego kadru — krzywy lawasz, który i tak schodzi w sekundę.',
-            kebabIdea: 'Pokaż lekko rozwaloną bułkę z dopiskiem, że smak i tak wygrywa.',
-            query: 'wabi sabi tiktok trend'
-          }
-        ]
-      : [
-          {
-            title: 'Trend „Someone’s gotta hold it down”',
-            note: 'Wszyscy poszli na imprezę, a Ty trzymasz fort na zmianie w lokalu.',
-            kebabIdea: 'Kamerzysta stoi za ladą o 1:00 w nocy, gdy wszyscy znajomi wrzucają stories.',
-            query: 'someones gotta hold it down tiktok'
-          },
-          {
-            title: 'Trend „How different our lives are”',
-            note: 'Kontrast codziennych sytuacji bez narzekania.',
-            kebabIdea: 'Ktoś pije matchę w kawiarni, a u nas leci ostry sos na grubym.',
-            query: 'how different our lives are tiktok'
-          },
-          {
-            title: '„Everything Hallelujah” (6–8 cięć)',
-            note: 'Szybkie cięcia pod rytm.',
-            kebabIdea: 'Cięcia na każdy etap składania kebaba aż do pierwszego kęsa.',
-            query: 'everything hallelujah tiktok trend'
-          },
-          {
-            title: 'Trend „Boy, Man, Kebab”',
-            note: '3 panele reakcji na sytuacje z lokalu.',
-            kebabIdea: 'Reakcja na pytanie „jaki sos?” — łagodny, mieszany, najostrzejszy.',
-            query: 'boy man kebab tiktok'
-          },
-          {
-            title: '„We felt the mog all the way across the gym”',
-            note: 'Wirusowe audio pod memy o przewadze rozmiarem lub jakością.',
-            kebabIdea: 'Porównanie małej porcji z konkurencji do pełnego zawinięcia u nas.',
-            query: 'we felt the mog tiktok audio'
-          }
-        ],
-    sounds: isWorld
-      ? [
-          { id: 'w-1', title: 'Ain’t In LA – ADÉLA (edit)', tag: 'Rising / Meme Audio', kebabIdea: 'Podłóż pod nocną zmianę i wydawanie zamówień.', links: makeSoundLinks('Aint In LA ADELA tiktok sound') },
-          { id: 'w-2', title: 'The End Of The World – SIENNA SPIRO', tag: 'Viral Edit', kebabIdea: 'Dramatyczne zwolnienie na moment krojenia mięsa.', links: makeSoundLinks('The End Of The World SIENNA SPIRO tiktok') },
-          { id: 'w-3', title: 'We felt the mog – podcast clip', tag: 'Original Sound', kebabIdea: 'Wejście zamówienia XXL na ladę.', links: makeSoundLinks('we felt the mog tiktok audio') },
-          { id: 'w-4', title: 'My Moon My Man – FINNEAS', tag: 'Cover Viral', kebabIdea: 'Spokojne ujęcie porannego otwarcia lokalu.', links: makeSoundLinks('My Moon My Man FINNEAS tiktok') },
-          { id: 'w-5', title: 'Kung Fu Fighting (sped up)', tag: 'Meme Trend', kebabIdea: 'Przyspieszony montaż pakowania na dowóz.', links: makeSoundLinks('Kung Fu Fighting tiktok trend') }
-        ]
-      : [
-          { id: 'p-1', title: 'Ain’t In LA – ADÉLA', tag: 'Trend Hold It Down', kebabIdea: 'Podłóż pod ostatnią zmianę w lokalu.', links: makeSoundLinks('Aint In LA ADELA tiktok sound') },
-          { id: 'p-2', title: 'The End Of The World – SIENNA SPIRO', tag: 'Viral Audio', kebabIdea: 'Zastosuj przy teście najostrzejszego sosu.', links: makeSoundLinks('The End Of The World SIENNA SPIRO tiktok') },
-          { id: 'p-3', title: 'My Moon My Man – FINNEAS', tag: 'Mood PL', kebabIdea: 'Ujęcia z przygotowań przed otwarciem.', links: makeSoundLinks('My Moon My Man FINNEAS tiktok') },
-          { id: 'p-4', title: 'Kung Fu Fighting', tag: 'Meme Trend', kebabIdea: 'Szybkie cięcia przy krojeniu warzyw i mięsa.', links: makeSoundLinks('Kung Fu Fighting tiktok trend') },
-          { id: 'p-5', title: 'We felt the mog – meme audio', tag: 'Rising Audio', kebabIdea: 'Żartobliwy pokaz wagi porcji.', links: makeSoundLinks('we felt the mog tiktok audio') }
-        ],
-    dramas: isWorld
-      ? [
-          {
-            id: 'dw-1',
-            title: 'Trend audio „we felt the mog” (Clavicular)',
-            note: 'Wirusowy klip z podcastu wywołujący memy w sieci.',
-            kebabIdea: 'Żartobliwy skit: „U nas jedyny mogging robi sos czosnkowy”.',
-            safeTopic: 'Żartobliwy kąt dla Viral Kebab: kiedy nasz kebab wchodzi na ladę i „mogguje” konkurencję samą wagą.'
-          },
-          {
-            id: 'dw-2',
-            title: 'Szał na Avengers: Doomsday i audio SIENNA SPIRO',
-            note: 'Dyskusje fanów i zalew edytów.',
-            kebabIdea: 'Zwiastun „Koniec świata? Nie, skończył się lawasz”.',
-            safeTopic: 'Dramatyczny montaż w stylu zwiastuna.'
-          },
-          {
-            id: 'dw-3',
-            title: 'Fala memów „Boy, Man, Kebab”',
-            note: 'Format 3-panelowych reakcji na sytuacje konfliktowe.',
-            kebabIdea: '3 reakcje na brak frytek w zestawie.',
-            safeTopic: 'Wrzuć własną wersję z lokalu.'
-          }
-        ]
-      : [
-          {
-            id: 'dp-1',
-            title: 'Sprawy hazardowe i commentary YT (Konopskyy / Gimper)',
-            note: 'Temat dyskusji w polskim internecie.',
-            kebabIdea: '„Jedyny hazard u nas to kliknięcie ostrego sosu”.',
-            safeTopic: 'Bezpieczny żart z dystansem.'
-          },
-          {
-            id: 'dp-2',
-            title: 'Dramy ze środowiska freak fightów',
-            note: 'Głośne dyskusje w socialach.',
-            kebabIdea: '„U nas jedyne starcie to cienkie vs grube ciasto”.',
-            safeTopic: 'Neutralny mem bez wchodzenia w prywatne brudy.'
-          },
-          {
-            id: 'dp-3',
-            title: 'Wycieki danych i alerty w PL',
-            note: 'Fala memów o bezpieczeństwie w sieci.',
-            kebabIdea: '„Nie chcemy PESEL-u, tylko czy na wynos”.',
-            safeTopic: 'Lekki hook z dystansem.'
-          }
-        ]
-  };
+function buildSystemPrompt(currentDate) {
+  return `Jesteś bezlitosnym filtrem aktualnych virali z internetu (TikTok FYP, X/Twitter, YouTube, breaking news).
+Dzisiejsza data: ${currentDate}.
+
+ŻELAZNE ZASADY (złamanie = porażka):
+1. ZAKAZ BLOGA MARKETINGOWEGO: Ignoruj i odrzucaj artykuły typu "Top TikTok trends for brands", poradniki ze Shopify, Hootsuite, Later, Sprout Social, Canva, Oberlo, HubSpot itp. Szukasz tego, co LUDZIE faktycznie oglądają, przerabiają i o czym się kłócą na FYP i X — nie tego, co działy PR uważają za "trend".
+2. TWARDE OKNO CZASOWE: Interesują Cię wyłącznie rzeczy z ostatnich 24–72 godzin (maksymalnie 7 dni dla formatów/dźwięków, które dalej mają miliony wyświetleń). Stare afery sprzed miesięcy lub lat są ZAKAZANE.
+3. KONKRET, ZERO LANYCH WÓD: Nie pisz ogólników w stylu "autentyczność jest w modzie" albo "krótkie filmy działają". Każda pozycja musi mieć konkretną nazwę (formatu, mema, filmiku AI, konfliktu, nazwiska lub wydarzenia).
+4. ZWRACAJ TYLKO CZYSTY JSON zgodny ze schematem. Jeśli czegoś nie da się potwierdzić jako świeże, zostaw krótszą listę albo oznacz confidence: "low", zamiast zmyślać.`;
 }
 
-async function callGeminiWithFallback(apiKey, prompt) {
+function buildDramasPrompt(region, { dayKey, monthName, year }) {
+  if (region === 'PL') {
+    return `Znajdź DOKŁADNIE 3 najgłośniejsze afery, dramy, kłótnie lub gorące newsy, którymi ŻYJE teraz polski internet (X/Twitter, YouTube, TikTok, commentary) na stan z ${dayKey}.
+
+Priorytet:
+- Świeże kłótnie i odpowiedzi między dużymi twórcami/postaciami medialnymi z ostatnich 24–72h (np. podcasty, riposty na X, afery wokół kanałów YT, głośne rezygnacje, bojkoty).
+- Tematy masowe, o których każdy gada — zero niszowych dram z 5 tysiącami wyświetleń.
+
+Dla wyszukiwania kieruj się frazami w stylu:
+- "drama dzisiaj ${dayKey}"
+- "afera twitter x polska ${dayKey}"
+- "odpowiedział / kłótnia / oświadczenie ${monthName} ${year}"
+
+Zwróć WYŁĄCZNIE poprawny JSON:
+{
+  "dramas": [
+    {
+      "title": "konkretnie: Kto vs Kto / Jaki temat",
+      "what_happened": "2 krótkie zdania bez lania wody: co się stało i co się wydarzyło w ostatnim ruchu",
+      "who_is_involved": ["nazwisko/marka"],
+      "marketing_take": "co marka (np. lokal kebabowy) może teraz wrzucić albo czy zrobić SKIP, żeby nie dostać rykoszetem",
+      "age_label": "np. wczoraj / ostatnie 48h",
+      "source_url": "opcjonalnie link jeśli dostępny"
+    }
+  ]
+}`;
+  }
+
+  return `Find EXACTLY 3 biggest breaking controversies, viral dramas, or major world events currently exploding on global X/Twitter, TikTok, and YouTube as of ${dayKey}.
+
+Rules:
+- Prioritize huge real-world breaking news or massive creator/pop-culture blowups from the last 24–72 hours that are dominating FYP and X right now.
+- NO stale celebrity gossip from weeks ago, NO generic "marketing industry updates", NO niche Reddit drama.
+- Search with real-time framing like: "breaking news viral X ${dayKey}", "biggest controversy TikTok today ${dayKey}", "trending drama ${monthName} ${year}".
+
+Output JSON in POLISH language (titles and descriptions translated naturally to Polish, proper names kept original):
+{
+  "dramas": [
+    {
+      "title": "",
+      "what_happened": "2 crisp sentences with real facts",
+      "who_is_involved": ["name"],
+      "marketing_take": "SKIP — zbyt ryzykowne / commentary angle / meme potential + 1 concrete idea",
+      "age_label": "np. ostatnie 24h",
+      "source_url": ""
+    }
+  ]
+}`;
+}
+
+function buildTrendsAndSoundsPrompt(region, { dayKey, monthName, year }) {
+  const regLabel = region === 'PL' ? 'PL' : 'GLOBAL';
+  return `Region: ${regLabel}. Data: ${dayKey}.
+Znajdź:
+- 5 aktualnych trendów / viralowych formatów wideo na TikToku (obowiązkowo uwzględnij największe hity AI video, szablony CapCut, memy i powtarzalne formaty story/przeróbek krążące na FYP teraz).
+- 5 aktualnych dźwięków / utworów / remiksów / audio, które realnie krążą teraz w tych filmikach.
+
+ZAKAZ: Nie podawaj ogólnych "trendów" typu "GRWM", "storytime", "autentyczność", "UGC" ani starych trendów z poradników SEO dla e-commerce. Jeśli trend jest globalny i lata też na polskim FYP, podaj jego oryginalną nazwę + krótko jak wygląda.
+
+Szukaj m.in. pod kątem:
+- viral AI video trend TikTok ${monthName} ${year}
+- CapCut template trending now ${monthName} ${year}
+- trending TikTok sounds chart ${dayKey}
+- "FYP" / "in this town" / "everyone knows" style viral templates
+
+Zwróć WYŁĄCZNIE poprawny JSON (wszystkie opisy po polsku):
+{
+  "top_trends": [
+    {
+      "title": "",
+      "format_type": "ai_video | meme | capcut_template | challenge | edit",
+      "how_it_works": "1 zdanie: co widać na filmiku",
+      "marketing_idea": "konkretny przykład jak to przerobić pod Viral Kebab",
+      "freshness_note": ""
+    }
+  ],
+  "top_sounds": [
+    {
+      "title": "",
+      "audio_type": "song | remix | voiceover | meme_sound",
+      "used_for": "do jakiego typu filmiku to podkładają",
+      "confidence": "high | estimated"
+    }
+  ]
+}`;
+}
+
+async function callGeminiWithFallback(apiKey, systemPrompt, userPrompt) {
   const errors = [];
   for (const model of MODELS) {
     try {
@@ -198,8 +174,9 @@ async function callGeminiWithFallback(apiKey, prompt) {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
             tools: [{ google_search: {} }],
-            contents: [{ parts: [{ text: prompt }] }],
+            contents: [{ parts: [{ text: userPrompt }] }],
             generationConfig: { responseMimeType: 'application/json' }
           })
         }
@@ -226,74 +203,95 @@ async function callGeminiWithFallback(apiKey, prompt) {
 export default async function handler(req, res) {
   const region = String(req.query?.region || 'PL').toUpperCase() === 'WORLD' ? 'WORLD' : 'PL';
   const force = req.query?.force === '1';
-  const dayKey = getWarsawDayKey();
+  const dateCtx = getDateContext();
 
   const cached = store[region];
-  if (!force && cached.payload && cached.dayKey === dayKey) {
-    res.setHeader('Cache-Control', force ? 'no-store' : 'public, s-maxage=3600, stale-while-revalidate=86400');
+  if (!force && cached.payload && cached.dayKey === dateCtx.dayKey) {
+    res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
     return res.status(200).json(cached.payload);
   }
 
-  const base = fallbackData(region);
   const apiKey = process.env.GEMINI_API_KEY;
-  let payload = {
-    ...base,
-    updatedAt: new Date().toISOString(),
-    nextRefreshAt: getNext6AMWarsawIso()
-  };
-
-  if (apiKey) {
-    const scope = region === 'WORLD'
-      ? 'globalnym TikToku i światowym internecie (młodzież, popkultura — bez polityki i wojen)'
-      : 'polskim TikToku i polskim internecie (w tym afery w stylu Konopskyy / Gimper / freak fighty)';
-
-    const prompt = [
-      `Wyszukaj PRAWDZIWE, aktualne trendy, dźwięki i afery na ${scope} na dzień ${dayKey}.`,
-      'Ignoruj sezonowe klasyki świąteczne/radiowe, chyba że powstał z nich nowy mem. Szukaj rising/memicznych audio i formatów z FYP.',
-      'Zwróć WYŁĄCZNIE poprawny JSON:',
-      '{"trends":[{"title":"","note":"","kebabIdea":"","query":""}],"sounds":[{"title":"","tag":"","kebabIdea":"","query":""}],"dramas":[{"title":"","note":"","kebabIdea":"","safeTopic":""}]}',
-      'Wymagania: trends 5, sounds 5, dramas 3; kebabIdea to 1 konkretne zdanie jak to nagrać w Viral Kebab.'
-    ].join('\n');
-
-    const result = await callGeminiWithFallback(apiKey, prompt);
-    const parsed = result.parsed;
-    const trends = Array.isArray(parsed?.trends) ? parsed.trends.slice(0, 5) : [];
-    const sounds = Array.isArray(parsed?.sounds) ? parsed.sounds.slice(0, 5) : [];
-    const dramas = Array.isArray(parsed?.dramas) ? parsed.dramas.slice(0, 3) : [];
-
-    if (trends.length && sounds.length) {
-      payload = {
-        region,
-        source: `gemini-search (${result.model})`,
-        updatedAt: new Date().toISOString(),
-        nextRefreshAt: getNext6AMWarsawIso(),
-        trends: trends.map((t) => ({
-          title: String(t.title || '').trim(),
-          note: String(t.note || '').trim(),
-          kebabIdea: String(t.kebabIdea || '').trim(),
-          query: String(t.query || t.title || '').trim()
-        })),
-        sounds: sounds.map((s, i) => ({
-          id: `${region}-s-${i}`,
-          title: String(s.title || '').trim(),
-          tag: String(s.tag || region).trim(),
-          kebabIdea: String(s.kebabIdea || '').trim(),
-          links: makeSoundLinks(s.query || s.title || 'tiktok')
-        })),
-        dramas: dramas.map((d, i) => ({
-          id: `${region}-d-${i}`,
-          title: String(d.title || '').trim(),
-          note: String(d.note || '').trim(),
-          kebabIdea: String(d.kebabIdea || d.safeTopic || '').trim(),
-          safeTopic: String(d.safeTopic || `Bezpieczny TikTok z dystansem do tematu: ${d.title}`).trim()
-        }))
-      };
-      store[region] = { dayKey, payload };
-    } else {
-      payload.error = (result.errors || []).join(' | ');
-    }
+  if (!apiKey) {
+    return res.status(500).json({ error: 'Brak zmiennej środowiskowej GEMINI_API_KEY' });
   }
 
+  const sysPrompt = buildSystemPrompt(dateCtx.dayKey);
+  const [trendsRes, dramasRes] = await Promise.allSettled([
+    callGeminiWithFallback(apiKey, sysPrompt, buildTrendsAndSoundsPrompt(region, dateCtx)),
+    callGeminiWithFallback(apiKey, sysPrompt, buildDramasPrompt(region, dateCtx))
+  ]);
+
+  const trendsData = trendsRes.status === 'fulfilled' ? trendsRes.value : { model: null, parsed: null, errors: ['błąd trends'] };
+  const dramasData = dramasRes.status === 'fulfilled' ? dramasRes.value : { model: null, parsed: null, errors: ['błąd dramas'] };
+
+  const rawTrends = Array.isArray(trendsData?.parsed?.top_trends) ? trendsData.parsed.top_trends.slice(0, 5) : [];
+  const rawSounds = Array.isArray(trendsData?.parsed?.top_sounds) ? trendsData.parsed.top_sounds.slice(0, 5) : [];
+  const rawDramas = Array.isArray(dramasData?.parsed?.dramas) ? dramasData.parsed.dramas.slice(0, 3) : [];
+
+  const allErrors = [...(trendsData?.errors || []), ...(dramasData?.errors || [])];
+
+  if (!rawTrends.length && !rawDramas.length) {
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(502).json({
+      region,
+      error: allErrors.join(' | ') || 'Nie udało się pobrać świeżych trendów z Gemini'
+    });
+  }
+
+  const modelsUsed = [...new Set([trendsData?.model, dramasData?.model].filter(Boolean))].join(', ');
+  const payload = {
+    region,
+    source: `gemini-4-split (${modelsUsed || 'unknown'})`,
+    updatedAt: new Date().toISOString(),
+    nextRefreshAt: getNext6AMWarsawIso(),
+    trends: rawTrends.map((t) => {
+      const title = String(t.title || '').trim();
+      const tag = slugHashtag(title);
+      const badge = t.format_type ? `[${t.format_type}] ` : '';
+      const fresh = t.freshness_note ? ` (${t.freshness_note})` : '';
+      return {
+        title,
+        hashtag: tag,
+        note: `${badge}${String(t.how_it_works || '').trim()}${fresh}`.trim(),
+        kebabIdea: String(t.marketing_idea || '').trim(),
+        query: `#${tag}`,
+        tiktokTagUrl: `https://www.tiktok.com/tag/${tag}`
+      };
+    }),
+    sounds: rawSounds.map((s, i) => {
+      const title = String(s.title || '').trim();
+      const meta = [s.audio_type, s.used_for, s.confidence === 'low' ? 'low conf' : ''].filter(Boolean).join(' · ');
+      return {
+        id: `${region}-s-${i}`,
+        title,
+        tag: meta || 'Rising Audio',
+        searchQuery: title,
+        kebabIdea: s.used_for ? `Podłóż pod: ${s.used_for}` : '',
+        links: makeSoundLinks(`${title} tiktok sound`)
+      };
+    }),
+    dramas: rawDramas.map((d, i) => {
+      const involved = Array.isArray(d.who_is_involved) && d.who_is_involved.length
+        ? d.who_is_involved.join(', ')
+        : '';
+      const age = d.age_label ? ` (${d.age_label})` : '';
+      return {
+        id: `${region}-d-${i}`,
+        title: String(d.title || '').trim(),
+        sourceChannel: `${involved || (region === 'PL' ? 'PL Internet' : 'Global')}${age}`.trim(),
+        sourceUrl: String(d.source_url || '').trim(),
+        note: String(d.what_happened || '').trim(),
+        kebabIdea: String(d.marketing_take || '').trim()
+      };
+    })
+  };
+
+  if (allErrors.length) {
+    payload.error = allErrors.join(' | ');
+  }
+
+  store[region] = { dayKey: dateCtx.dayKey, payload };
   res.setHeader('Cache-Control', force ? 'no-store' : 'public, s-maxage=3600, stale-while-revalidate=86400');
   return res.status(200).json(payload);
 }
