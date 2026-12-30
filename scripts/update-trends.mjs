@@ -3,6 +3,8 @@ import fs from 'node:fs/promises';
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const LANGSEARCH_API_KEY = process.env.LANGSEARCH_API_KEY;
 const MAX_VIDEO_AGE_DAYS = 14;
+const TARGET_COUNT = 5;
+
 const MODELS = [
   'gemini-3.1-flash-lite',
   'gemini-3.5-flash-lite',
@@ -26,9 +28,9 @@ const WORLD_NEWS_RSS_FEEDS = [
 ];
 
 const SYSTEM_PROMPT = `Jesteś strategiem TikTok/Reels dla lokalu Viral Kebab w Polsce.
-Dla PL wybierasz 3 najświeższe afery/dramy z polskiego YT.
-Dla WORLD wybierasz 3 głośne, rozpoznawalne na całym świecie afery/kryzysy/spory (NIE niszowych zagranicznych influencerów, o których nikt w PL nie słyszał).
-Zasady kebabIdea dla WORLD:
+Dla PL wybierasz ${TARGET_COUNT} najświeższych afer/dram z polskiego YT.
+Dla WORLD wybierasz ${TARGET_COUNT} głośnych, rozpoznawalnych na całym świecie afer/kryzysów/sporów (NIE niszowych zagranicznych influencerów, o których nikt w PL nie słyszał).
+Zasady kebabIdea:
 - Krótki, bezczelny lub absurdalny kontrast z Viral Kebab (jedzenie, kolejka, sosy, dowóz), ZERO cringe'owych "collabów" i ZERO szydzenia z ofiar.
 Zwróć WYŁĄCZNIE poprawny JSON bez markdowna.`;
 
@@ -61,7 +63,7 @@ function decodeEntities(str) {
     .replace(/&gt;/g, '>');
 }
 
-function extractEntriesFromXml(xml, channelName, limit = 5) {
+function extractEntriesFromXml(xml, channelName, limit = 6) {
   const cutoffMs = Date.now() - MAX_VIDEO_AGE_DAYS * 24 * 60 * 60 * 1000;
   const entries = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/gi)];
   return entries
@@ -92,7 +94,7 @@ function extractRssItems(xml, sourceName, limit = 6) {
   return out;
 }
 
-async function langSearch(query, { count = 5, freshness = 'oneWeek' } = {}) {
+async function langSearch(query, { count = 6, freshness = 'oneWeek' } = {}) {
   if (!LANGSEARCH_API_KEY) return [];
   try {
     const res = await fetch('https://api.langsearch.com/v1/web-search', {
@@ -106,11 +108,13 @@ async function langSearch(query, { count = 5, freshness = 'oneWeek' } = {}) {
     if (!res.ok) return [];
     const json = await res.json();
     const items = json?.data?.webPages?.value || json?.webPages?.value || [];
-    return items.map((item) => ({
-      title: String(item.name || '').trim(),
-      url: String(item.url || '').trim(),
-      snippet: String(item.summary || item.snippet || '').trim()
-    })).filter((it) => it.title);
+    return items
+      .map((item) => ({
+        title: String(item.name || '').trim(),
+        url: String(item.url || '').trim(),
+        snippet: String(item.summary || item.snippet || '').trim()
+      }))
+      .filter((it) => it.title);
   } catch {
     return [];
   }
@@ -183,26 +187,26 @@ async function buildRegion(region, outFile) {
   if (!isWorld) {
     for (const feed of YT_RSS_FEEDS) {
       const xml = await fetchText(feed.url);
-      ytEntries.push(...extractEntriesFromXml(xml, feed.name, 5));
+      ytEntries.push(...extractEntriesFromXml(xml, feed.name, 6));
     }
     ytEntries.sort((a, b) => b.publishedMs - a.publishedMs);
   } else {
     for (const feed of WORLD_NEWS_RSS_FEEDS) {
       const xml = await fetchText(feed.url);
-      worldNews.push(...extractRssItems(xml, feed.name, 5));
+      worldNews.push(...extractRssItems(xml, feed.name, 6));
     }
   }
 
   const extraWeb = isWorld && LANGSEARCH_API_KEY
-    ? await langSearch('Trump Cuba strikes UN reaction world news December 2026', { count: 5, freshness: 'oneWeek' })
+    ? await langSearch('major world news crisis conflict controversy this week December 2026', { count: 6, freshness: 'oneWeek' })
     : [];
 
   const rawList = isWorld ? [...worldNews, ...extraWeb] : ytEntries;
   const userPrompt = [
     `Data: ${todayStr}`,
     `Region: ${isWorld ? 'ŚWIAT (duże kryzysy, spory i newsy, które zna każdy)' : 'POLSKA'}`,
-    `Źródła: ${JSON.stringify(rawList.slice(0, 12))}`,
-    'Zwróć WYŁĄCZNIE JSON z 3 pozycjami (zachowaj prawdziwe sourceChannel i sourceUrl):',
+    `Źródła: ${JSON.stringify(rawList.slice(0, 15))}`,
+    `Zwróć WYŁĄCZNIE JSON z ${TARGET_COUNT} pozycjami (zachowaj prawdziwe sourceChannel i sourceUrl):`,
     '{"dramas":[{"title":"","sourceChannel":"","sourceUrl":"","note":"","kebabIdea":""}]}'
   ].join('\n');
 
@@ -210,7 +214,7 @@ async function buildRegion(region, outFile) {
   const p = result?.parsed || {};
 
   const rssDramas = isWorld
-    ? worldNews.slice(0, 3).map((d, i) => ({
+    ? worldNews.slice(0, TARGET_COUNT).map((d, i) => ({
         id: `WORLD-d-${i}`,
         title: d.title,
         sourceChannel: d.channel,
@@ -218,7 +222,7 @@ async function buildRegion(region, outFile) {
         note: d.note,
         kebabIdea: 'Szybki hook z paska newsów: „Cały świat kłóci się o nagłówki, a u nas dalej spór o ostry sos”.'
       }))
-    : ytEntries.slice(0, 3).map((d, i) => ({
+    : ytEntries.slice(0, TARGET_COUNT).map((d, i) => ({
         id: `PL-d-${i}`,
         title: d.title,
         sourceChannel: d.channel,
@@ -239,7 +243,7 @@ async function buildRegion(region, outFile) {
         kebabIdea: String(d?.kebabIdea || '').trim()
       };
     }),
-    3,
+    TARGET_COUNT,
     rssDramas.length ? rssDramas : (existing?.dramas || [])
   );
 
@@ -252,7 +256,7 @@ async function buildRegion(region, outFile) {
   };
 
   await fs.writeFile(outFile, JSON.stringify(payload, null, 2), 'utf8');
-  console.log(`[${region}] Zapisano ${outFile} (${payload.source})`);
+  console.log(`[${region}] Zapisano ${outFile} (${payload.source}) — ${mappedDramas.length} pozycji`);
 }
 
 await buildRegion('PL', 'public/trends-pl.json');
