@@ -1,7 +1,6 @@
 import fs from 'node:fs/promises';
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
-const LANGSEARCH_API_KEY = process.env.LANGSEARCH_API_KEY;
 const MAX_VIDEO_AGE_DAYS = 14;
 const MODELS = [
   'gemini-3.1-flash-lite',
@@ -11,83 +10,26 @@ const MODELS = [
   'gemini-4-hydrogen'
 ];
 
-const SPAM_RE = /\b(garden|gardening|lawn|hedge|pruning|soil|fertilizer|review|unboxing|manual|warranty|real estate|mortgage|sklep|promocja|kod rabatowy)\b/i;
-
-// PL dramy — kanały commentary YT (bez zmian)
+// PL dramy — kanały commentary YT
 const YT_RSS_FEEDS = [
   { name: 'ZeboPL', url: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCsmh4UF_PaQRqQcLPXk39Zg' },
   { name: 'Konopskyy', url: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCR7uLtPuXsDpN8N6ocFQyeg' },
   { name: 'Gimper', url: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCFBH3Bdhgh3_cCToEQsUp6Q' }
 ];
 
-// WORLD dramy — młodzieżowe / popkulturowe (bez zmian)
+// WORLD dramy — młodzieżowe / popkulturowe (bez polityki i wojen)
 const WORLD_DRAMA_RSS_FEEDS = [
   { name: 'r/youtubedrama', url: 'https://www.reddit.com/r/youtubedrama/hot/.rss?limit=15' },
   { name: 'r/tiktokgossip', url: 'https://www.reddit.com/r/tiktokgossip/hot/.rss?limit=15' },
   { name: 'r/popculturechat', url: 'https://www.reddit.com/r/popculturechat/hot/.rss?limit=15' }
 ];
 
-const TIKTOK_TREND_RSS = [
-  { name: 'Tokchart', url: 'https://tokchart.com/rss/trending-sounds' },
-  { name: 'Reddit TikTok', url: 'https://www.reddit.com/r/TikTokCringe/hot/.rss?limit=10' }
-];
-
 const BLOCKED_TOPICS_RE = /\b(war|wars|ukraine|russia|gaza|israel|trump|biden|election|senate|congress|parliament|tariff|nato|putin|zelensky|ceasefire|protest|riot|wojna|sejm|rząd|wybory|polityk)\b/i;
 
 const SYSTEM_PROMPT = `Jesteś strategiem social media (TikTok/Reels) dla marki streetfoodowej Viral Kebab w Polsce.
-Twoim zadaniem jest wyciąganie aktualnych trendów formatowych/FYP, memicznych dźwięków oraz utrzymanie najświeższych dram/afer.
-
-ZASADY:
-1. Pisz po polsku (tytuły trendów, opisy, tagi, kebabIdea). NIE tłumacz nazw własnych piosenek, wykonawców i oryginalnych dźwięków.
-2. Bazuj na dostarczonych danych z Tokchart, Later, KnowYourMeme i RSS. Odrzucaj recenzje ogrodów, poradniki SEO i klasyki świąteczne.
-3. Zwróć DOKŁADNIE 5 trends, 5 sounds i 3 dramas w czystym JSON bez markdowna.`;
-
-function slugHashtag(value) {
-  return String(value || '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-zA-Z0-9]+/g, '')
-    .toLowerCase() || 'tiktoktrend';
-}
-
-function makeSoundLinks(queryOrTitle) {
-  const clean = String(queryOrTitle || 'tiktok sound').trim();
-  const ttQ = encodeURIComponent(clean);
-  const ytQ = encodeURIComponent(`${clean} tiktok sound`);
-  const spQ = encodeURIComponent(clean);
-  return {
-    tiktokApp: `https://www.tiktok.com/search?q=${ttQ}`,
-    tiktokWeb: `https://www.tiktok.com/search?q=${ttQ}`,
-    youtube: `https://www.youtube.com/results?search_query=${ytQ}`,
-    spotify: `https://open.spotify.com/search/${spQ}`
-  };
-}
-
-async function langSearch(query, { count = 6, freshness = 'oneWeek' } = {}) {
-  if (!LANGSEARCH_API_KEY) return [];
-  try {
-    const res = await fetch('https://api.langsearch.com/v1/web-search', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${LANGSEARCH_API_KEY}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ query, freshness, summary: true, count })
-    });
-    if (!res.ok) return [];
-    const json = await res.json();
-    const items = json?.data?.webPages?.value || json?.webPages?.value || [];
-    return items
-      .map((item) => ({
-        title: String(item.name || '').trim(),
-        url: String(item.url || '').trim(),
-        snippet: String(item.summary || item.snippet || '').trim()
-      }))
-      .filter((it) => it.title && !SPAM_RE.test(`${it.title} ${it.snippet}`));
-  } catch {
-    return [];
-  }
-}
+Twoim zadaniem jest opracowanie 3 najświeższych afer i dram na podstawie dostarczonych źródeł RSS.
+Zwróć wszystko PO POLSKU, z polem "kebabIdea" (1 konkretne zdanie jak podpiąć to z dystansem pod Viral Kebab).
+Zwróć WYŁĄCZNIE poprawny JSON bez markdowna.`;
 
 async function fetchText(url, timeoutMs = 9000) {
   const ctrl = new AbortController();
@@ -150,56 +92,6 @@ function extractRssItems(xml, sourceName, limit = 6, filterPolitics = false) {
   return out;
 }
 
-async function gatherRawSources(region) {
-  const isWorld = region === 'WORLD';
-  const tiktokSignals = [];
-  for (const feed of TIKTOK_TREND_RSS) {
-    const xml = await fetchText(feed.url);
-    if (xml) tiktokSignals.push(...extractRssItems(xml, feed.name, 8, true));
-  }
-
-  const ytEntries = [];
-  const worldDramas = [];
-  if (!isWorld) {
-    for (const feed of YT_RSS_FEEDS) {
-      const xml = await fetchText(feed.url);
-      ytEntries.push(...extractEntriesFromXml(xml, feed.name, 5));
-    }
-    ytEntries.sort((a, b) => b.publishedMs - a.publishedMs);
-  } else {
-    for (const feed of WORLD_DRAMA_RSS_FEEDS) {
-      const xml = await fetchText(feed.url);
-      worldDramas.push(...extractRssItems(xml, feed.name, 5, true));
-    }
-  }
-
-  const [trendReports, memeSignals, soundReports] = LANGSEARCH_API_KEY
-    ? await Promise.all([
-        langSearch(
-          isWorld
-            ? 'site:later.com OR site:hootsuite.com tiktok trends this week 2026'
-            : 'trendy tiktok polska "trend" OR "wyzwanie" grudzień 2026',
-          { count: 6, freshness: 'oneWeek' }
-        ),
-        langSearch(
-          'site:knowyourmeme.com tiktok trend OR sound 2026',
-          { count: 5, freshness: 'oneWeek' }
-        ),
-        langSearch(
-          'site:tokchart.com OR site:later.com trending tiktok sounds week',
-          { count: 6, freshness: 'oneWeek' }
-        )
-      ])
-    : [[], [], []];
-
-  return {
-    tiktokSignals: tiktokSignals.slice(0, 10),
-    ytEntries: ytEntries.slice(0, 10),
-    worldDramas: worldDramas.slice(0, 6),
-    langSearchResults: { trendReports, memeSignals, soundReports }
-  };
-}
-
 function getNext6AMWarsawIso(now = new Date()) {
   const y = now.getUTCFullYear();
   const m = now.getUTCMonth();
@@ -258,24 +150,37 @@ function padList(items, target, fallbackItems) {
 
 async function buildRegion(region, outFile) {
   const existing = await readExistingJson(outFile);
-  const { tiktokSignals, ytEntries, worldDramas, langSearchResults } = await gatherRawSources(region);
   const isWorld = region === 'WORLD';
   const todayStr = new Date().toISOString().slice(0, 10);
 
+  const ytEntries = [];
+  const worldDramas = [];
+
+  if (!isWorld) {
+    for (const feed of YT_RSS_FEEDS) {
+      const xml = await fetchText(feed.url);
+      ytEntries.push(...extractEntriesFromXml(xml, feed.name, 5));
+    }
+    ytEntries.sort((a, b) => b.publishedMs - a.publishedMs);
+  } else {
+    for (const feed of WORLD_DRAMA_RSS_FEEDS) {
+      const xml = await fetchText(feed.url);
+      worldDramas.push(...extractRssItems(xml, feed.name, 5, true));
+    }
+  }
+
+  const rawList = isWorld ? worldDramas : ytEntries;
   const userPrompt = [
     `Data: ${todayStr}`,
     `Region: ${isWorld ? 'ŚWIAT (bez polityki i wojen)' : 'POLSKA'}`,
-    `RSS TikTok (Tokchart + Reddit): ${JSON.stringify(tiktokSignals)}`,
-    `LangSearch (Later/KnowYourMeme/Tokchart): ${JSON.stringify(langSearchResults)}`,
-    !isWorld && ytEntries.length ? `YT RSS: ${JSON.stringify(ytEntries)}` : '',
-    isWorld && worldDramas.length ? `Reddit RSS: ${JSON.stringify(worldDramas)}` : '',
-    'Zwróć WYŁĄCZNIE JSON: {"trends":[{"title":"","hashtag":"","note":"","kebabIdea":""}],"sounds":[{"title":"","tag":"","searchQuery":"","kebabIdea":""}],"dramas":[{"title":"","sourceChannel":"","sourceUrl":"","note":"","kebabIdea":""}]}'
-  ].filter(Boolean).join('\n');
+    `Źródła RSS: ${JSON.stringify(rawList.slice(0, 10))}`,
+    'Zwróć WYŁĄCZNIE JSON z 3 dramami (zachowaj prawdziwe sourceChannel i sourceUrl):',
+    '{"dramas":[{"title":"","sourceChannel":"","sourceUrl":"","note":"","kebabIdea":""}]}'
+  ].join('\n');
 
   const result = await callGemini(userPrompt);
   const p = result?.parsed || {};
 
-  const existingDramas = Array.isArray(existing?.dramas) ? existing.dramas : [];
   const rssDramas = isWorld
     ? worldDramas.slice(0, 3).map((d, i) => ({
         id: `WORLD-d-${i}`,
@@ -294,66 +199,27 @@ async function buildRegion(region, outFile) {
         kebabIdea: 'Krótki komentarz z dystansem podpięty pod sosy/kolejkę.'
       }));
 
-  const tokchartFallback = tiktokSignals
-    .filter((s) => s.channel === 'Tokchart' && !SPAM_RE.test(s.title))
-    .map((s, i) => ({
-      id: `${region}-tc-${i}`,
-      title: s.title,
-      tag: 'Tokchart Trending',
-      searchQuery: s.title,
-      kebabIdea: 'Podłóż pod szybki montaż z przygotowania lub wydawania zamówienia.',
-      links: makeSoundLinks(s.title)
-    }));
-
-  const mappedTrends = (p.trends || [])
-    .filter((t) => t?.title && !SPAM_RE.test(`${t.title} ${t.note || ''}`))
-    .map((t) => {
-      const tag = slugHashtag(t.hashtag || t.title);
-      return {
-        title: String(t.title).trim(),
-        hashtag: tag,
-        note: String(t.note || '').trim(),
-        kebabIdea: String(t.kebabIdea || '').trim(),
-        query: `#${tag}`,
-        tiktokTagUrl: `https://www.tiktok.com/tag/${tag}`
-      };
-    });
-
-  const mappedSounds = (p.sounds || [])
-    .filter((s) => s?.title && !SPAM_RE.test(`${s.title} ${s.tag || ''}`))
-    .map((s, i) => {
-      const title = String(s.title).trim();
-      const searchQuery = String(s.searchQuery || title).trim();
-      return {
-        id: `${region}-s-${i}`,
-        title,
-        tag: String(s.tag || 'Viral Audio').trim(),
-        searchQuery,
-        kebabIdea: String(s.kebabIdea || '').trim(),
-        links: makeSoundLinks(searchQuery)
-      };
-    });
-
   const mappedDramas = padList(
-    (p.dramas || []).map((d, i) => ({
-      id: `${region}-d-${i}`,
-      title: String(d?.title || '').trim(),
-      sourceChannel: String(d?.sourceChannel || '').trim(),
-      sourceUrl: String(d?.sourceUrl || '').trim(),
-      note: String(d?.note || '').trim(),
-      kebabIdea: String(d?.kebabIdea || '').trim()
-    })),
+    (p.dramas || []).map((d, i) => {
+      const fb = rawList[i] || {};
+      return {
+        id: `${region}-d-${i}`,
+        title: String(d?.title || fb.title || '').trim(),
+        sourceChannel: String(d?.sourceChannel || fb.channel || '').trim(),
+        sourceUrl: String(d?.sourceUrl || fb.url || '').trim(),
+        note: String(d?.note || '').trim(),
+        kebabIdea: String(d?.kebabIdea || '').trim()
+      };
+    }),
     3,
-    rssDramas.length ? rssDramas : existingDramas
+    rssDramas.length ? rssDramas : (existing?.dramas || [])
   );
 
   const payload = {
     region,
-    source: result?.model ? `tokchart + langsearch + ${result.model}` : 'rss-fallback',
+    source: result?.model ? `rss + ${result.model}` : 'rss-only',
     updatedAt: new Date().toISOString(),
     nextRefreshAt: getNext6AMWarsawIso(),
-    trends: padList(mappedTrends, 5, existing?.trends || []),
-    sounds: padList(mappedSounds, 5, [...tokchartFallback, ...(existing?.sounds || [])]),
     dramas: mappedDramas
   };
 
