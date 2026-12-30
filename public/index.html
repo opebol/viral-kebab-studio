@@ -104,6 +104,7 @@
     .muted { color: var(--muted); font-size: 13px; line-height: 1.4; }
     .err-text { color: var(--err); font-size: 13px; }
     .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(255, 79, 163, 0.18); color: var(--accent-2); font-size: 12px; font-weight: 700; }
+    .idea-sources { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
     .dropzone { border: 1.5px dashed var(--border); border-radius: 16px; padding: 18px 14px; text-align: center; cursor: pointer; background: var(--card-2); margin-bottom: 12px; }
     .canvas-wrap { display: flex; justify-content: center; background: #10060b; border: 1px solid var(--border); border-radius: 16px; padding: 10px; margin: 12px 0; }
     canvas { width: 100%; max-width: 390px; max-height: 440px; object-fit: contain; border-radius: 12px; }
@@ -159,6 +160,7 @@
           <button id="clearRejectedBtn" class="dev-only">Reset</button>
         </div>
         <div class="muted" id="ideaSource" style="margin-top:8px;"></div>
+        <div class="idea-sources" id="ideaSourceLinks"></div>
         <div class="err-text" id="ideaError" style="margin-top:8px;"></div>
       </div>
     </section>
@@ -247,14 +249,15 @@
       giftSeen: false, holiday: true, devMode: false, seriesDays: 6, seriesDaysMap: {},
       seriesList: [...DEFAULT_SERIES], selectedSeries: '', trendRegion: 'PL',
       lastPosted: {}, promptText: '', lastPromptUsed: '',
-      rejectedHooks: [], rerollCount: 0, currentIdea: null, currentSource: 'brak', lastError: ''
+      rejectedHooks: [], rerollCount: 0, currentIdea: null, currentSources: [], currentSource: 'brak', lastError: ''
     };
     function loadState() {
       try {
         const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
         const seriesList = Array.isArray(p.seriesList) && p.seriesList.length ? p.seriesList : [...DEFAULT_SERIES];
         const selectedSeries = p.selectedSeries === '' ? '' : (seriesList.includes(p.selectedSeries) ? p.selectedSeries : '');
-        return { ...defaultState, ...p, seriesList, seriesDaysMap: p.seriesDaysMap || {}, selectedSeries };
+        const currentSources = Array.isArray(p.currentSources) ? p.currentSources : [];
+        return { ...defaultState, ...p, seriesList, seriesDaysMap: p.seriesDaysMap || {}, selectedSeries, currentSources };
       } catch { return { ...defaultState }; }
     }
     let state = loadState();
@@ -332,7 +335,12 @@
     }
 
     function renderIdea() {
-      const idea = state.currentIdea, ul = document.getElementById('ideaShots'); ul.innerHTML = '';
+      const idea = state.currentIdea;
+      const ul = document.getElementById('ideaShots');
+      const linksBox = document.getElementById('ideaSourceLinks');
+      ul.innerHTML = '';
+      linksBox.innerHTML = '';
+
       if (!idea) {
         document.getElementById('ideaFormat').textContent = state.selectedSeries || 'Bez serii';
         document.getElementById('ideaHook').textContent = 'Wpisz temat albo kliknij „Generuj pomysł”.';
@@ -347,7 +355,19 @@
           ul.appendChild(li);
         });
       }
+
       document.getElementById('ideaSource').textContent = state.currentSource ? `Źródło: ${state.currentSource}` : '';
+      (state.currentSources || []).slice(0, 3).forEach((src) => {
+        if (!src?.url) return;
+        const a = document.createElement('a');
+        a.className = 'btn-link small';
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.href = src.url;
+        const shortTitle = String(src.title || 'Źródło').slice(0, 34);
+        a.textContent = src.title && src.title.length > 34 ? `${shortTitle}…` : shortTitle;
+        linksBox.appendChild(a);
+      });
       document.getElementById('ideaError').textContent = state.lastError ? `Błąd AI: ${state.lastError}` : '';
     }
 
@@ -450,29 +470,42 @@
       tList.innerHTML = `<div class="muted">Cykl 06:00 · Ostatnio: ${updated} · Następne: ${nextRef}${srcInfo} <button class="small" id="forceTrendsBtn" style="margin-left:6px;">Odśwież teraz</button></div>${errInfo}`;
       document.getElementById('forceTrendsBtn').onclick = () => fetchTrends(true);
 
-      (data?.trends || []).slice(0, 5).forEach((tr) => {
-        const card = document.createElement('div'); card.className = 'trend-card';
-        const rawTag = slugHashtag(tr.hashtag || tr.query || tr.title);
-        const tagUrl = tr.tiktokTagUrl || `https://www.tiktok.com/tag/${rawTag}`;
-        const ideaHtml = tr.kebabIdea ? `<div class="kebab-idea">🌯 <b>Jak nagrać:</b> ${tr.kebabIdea}</div>` : '';
-        card.innerHTML = `<strong>${tr.title}</strong><div class="muted">${tr.note || ''}</div>${ideaHtml}<div class="row"><a class="btn-link small primary" target="_blank" rel="noopener" href="${tagUrl}">#${rawTag} na TikTok</a><button class="small use-trend-btn">Użyj jako impuls</button></div>`;
-        card.querySelector('.use-trend-btn').onclick = () => {
-          document.getElementById('promptInput').value = `#${rawTag} — ${tr.title}`;
-          switchTab('ideas'); document.getElementById('genBtn').click();
-        };
-        tList.appendChild(card);
-      });
+      const trends = (data?.trends || []).slice(0, 5);
+      if (!trends.length) {
+        const empty = document.createElement('div');
+        empty.className = 'muted';
+        empty.textContent = 'Brak świeżych trendów z wyszukiwarki — spróbuj ponownie za chwilę.';
+        tList.appendChild(empty);
+      } else {
+        trends.forEach((tr) => {
+          const card = document.createElement('div'); card.className = 'trend-card';
+          const rawTag = slugHashtag(tr.hashtag || tr.query || tr.title);
+          const tagUrl = tr.tiktokTagUrl || `https://www.tiktok.com/tag/${rawTag}`;
+          const ideaHtml = tr.kebabIdea ? `<div class="kebab-idea">🌯 <b>Jak nagrać:</b> ${tr.kebabIdea}</div>` : '';
+          card.innerHTML = `<strong>${tr.title}</strong><div class="muted">${tr.note || ''}</div>${ideaHtml}<div class="row"><a class="btn-link small primary" target="_blank" rel="noopener" href="${tagUrl}">#${rawTag} na TikTok</a><button class="small use-trend-btn">Użyj jako impuls</button></div>`;
+          card.querySelector('.use-trend-btn').onclick = () => {
+            document.getElementById('promptInput').value = `#${rawTag} — ${tr.title}`;
+            switchTab('ideas'); document.getElementById('genBtn').click();
+          };
+          tList.appendChild(card);
+        });
+      }
 
       sList.innerHTML = '';
-      (data?.sounds || []).slice(0, 5).forEach((snd) => {
-        const links = snd.links || {};
-        const query = snd.searchQuery || snd.title || 'tiktok sound';
-        const musicUrl = links.tiktokWeb || links.tiktokApp || `https://www.tiktok.com/search?q=${encodeURIComponent(`${query} tiktok sound`)}`;
-        const soundIdeaHtml = snd.kebabIdea ? `<div class="kebab-idea">🌯 <b>Jak nagrać:</b> ${snd.kebabIdea}</div>` : '';
-        const card = document.createElement('div'); card.className = 'sound-card';
-        card.innerHTML = `<div class="sound-top"><div><strong>${snd.title}</strong><div class="muted">${snd.tag || ''}</div></div><div class="row"><a class="btn-link small primary" target="_blank" rel="noopener" href="${musicUrl}">Dźwięk na TikTok</a>${links.youtube ? `<a class="btn-link small" target="_blank" rel="noopener" href="${links.youtube}">YT</a>` : ''}${links.spotify ? `<a class="btn-link small" target="_blank" rel="noopener" href="${links.spotify}">Spotify</a>` : ''}</div></div>${soundIdeaHtml}`;
-        sList.appendChild(card);
-      });
+      const sounds = (data?.sounds || []).slice(0, 5);
+      if (!sounds.length) {
+        sList.innerHTML = '<div class="muted">Brak świeżych dźwięków z wyszukiwarki.</div>';
+      } else {
+        sounds.forEach((snd) => {
+          const links = snd.links || {};
+          const query = snd.searchQuery || snd.title || 'tiktok sound';
+          const musicUrl = links.tiktokWeb || links.tiktokApp || `https://www.tiktok.com/search?q=${encodeURIComponent(`${query} tiktok sound`)}`;
+          const soundIdeaHtml = snd.kebabIdea ? `<div class="kebab-idea">🌯 <b>Jak nagrać:</b> ${snd.kebabIdea}</div>` : '';
+          const card = document.createElement('div'); card.className = 'sound-card';
+          card.innerHTML = `<div class="sound-top"><div><strong>${snd.title}</strong><div class="muted">${snd.tag || ''}</div></div><div class="row"><a class="btn-link small primary" target="_blank" rel="noopener" href="${musicUrl}">Dźwięk na TikTok</a>${links.youtube ? `<a class="btn-link small" target="_blank" rel="noopener" href="${links.youtube}">YT</a>` : ''}${links.spotify ? `<a class="btn-link small" target="_blank" rel="noopener" href="${links.spotify}">Spotify</a>` : ''}</div></div>${soundIdeaHtml}`;
+          sList.appendChild(card);
+        });
+      }
 
       dList.innerHTML = '';
       const dramas = (data?.dramas || []).slice(0, 3);
@@ -521,10 +554,21 @@
           body: JSON.stringify({ promptText: typed, selectedSeries: state.selectedSeries || null, rejectedHooks: state.rejectedHooks, rerollCount: state.rerollCount })
         });
         const data = await res.json().catch(() => ({}));
-        if (res.ok && data?.idea?.hook) { state.currentIdea = data.idea; state.currentSource = data.model || 'AI'; }
-        else state.lastError = data?.error || `HTTP ${res.status}`;
-      } catch (e) { state.lastError = e?.message || 'Błąd'; }
-      finally { btn.disabled = false; btn.textContent = 'Generuj pomysł'; saveState(); renderIdea(); }
+        if (res.ok && data?.idea?.hook) {
+          state.currentIdea = data.idea;
+          state.currentSources = Array.isArray(data.sources) ? data.sources : [];
+          const srcNote = data.searchUsed ? ' + LangSearch' : '';
+          state.currentSource = `${data.model || 'AI'}${srcNote}`;
+        } else {
+          state.currentSources = [];
+          state.lastError = data?.error || `HTTP ${res.status}`;
+        }
+      } catch (e) {
+        state.currentSources = [];
+        state.lastError = e?.message || 'Błąd';
+      } finally {
+        btn.disabled = false; btn.textContent = 'Generuj pomysł'; saveState(); renderIdea();
+      }
     };
     document.getElementById('clearRejectedBtn').onclick = () => { state.rejectedHooks = []; state.rerollCount = 0; saveState(); renderIdea(); };
     document.getElementById('copyIdeaBtn').onclick = async () => {
