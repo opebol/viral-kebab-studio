@@ -10,9 +10,9 @@ const SYSTEM_INSTRUCTION = `Jesteś kreatywnym strategiem TikToka i Reels dla lo
 Twój cel: wymyślać krótkie, viralowe pomysły na wideo (7–25 sekund), które realnie da się nagrać telefonem w lokalu w 5–10 minut.
 
 Zasady:
+- Pisz po polsku (nazwy własne piosenek/audio zostawiaj w oryginale).
 - Konkretny, mocny hook w pierwszych 2 sekundach (bez nudnego wstępu).
-- Jeśli dostałeś wyniki z wyszukiwarki (LangSearch), oprzyj hook, audio lub format na REALNYCH kontekstach z tych wyników (nie zmyślaj nieistniejących trendów).
-- Podepnij temat naturalnie pod życie lokalu (nocne kolejki, sosy, waga porcji, dystans, memy) — BEZ hejtu, pomówień i ryzyka cancela.
+- Jeśli w kontekście z wyszukiwarki lub impulsie jest trend, dźwięk lub afera, podepnij go naturalnie pod życie lokalu (nocne kolejki, sosy, waga porcji, dystans, memy) — bez hejtu i pomówień.
 - Nie powtarzaj odrzuconych hooków z listy.
 - Zwróć WYŁĄCZNIE poprawny JSON (bez markdownu i bez dodatkowego tekstu):
 {
@@ -46,15 +46,13 @@ function getModelList() {
   return [envModel, ...DEFAULT_MODELS.filter((m) => m !== envModel)];
 }
 
-async function searchIdeaContext(promptText, selectedSeries) {
+async function fetchLangSearchContext(promptText, selectedSeries) {
   const apiKey = process.env.LANGSEARCH_API_KEY;
   if (!apiKey) return [];
 
-  const topic = String(promptText || '').trim();
-  const series = String(selectedSeries || '').trim();
-  const query = topic
-    ? `${topic} tiktok trend sound meme ${series}`.trim()
-    : `viral tiktok trends sounds memes ${series || 'food'} 2026`.trim();
+  const q = promptText
+    ? `${promptText} tiktok reels trend 2026`
+    : `tiktok polska trendy ${selectedSeries || 'pov'} 2026`;
 
   try {
     const res = await fetch('https://api.langsearch.com/v1/web-search', {
@@ -64,19 +62,18 @@ async function searchIdeaContext(promptText, selectedSeries) {
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        query,
+        query: q,
         freshness: 'oneWeek',
         summary: true,
-        count: 5
+        count: 4
       })
     });
     if (!res.ok) return [];
-    const data = await res.json().catch(() => ({}));
-    const items = data?.data?.webPages?.value || data?.webPages?.value || [];
-    return items.slice(0, 5).map((it) => ({
+    const json = await res.json();
+    const items = json?.data?.webPages?.value || json?.webPages?.value || [];
+    return items.map((it) => ({
       title: String(it.name || '').trim(),
-      url: String(it.url || '').trim(),
-      snippet: String(it.summary || it.snippet || '').trim().slice(0, 260)
+      snippet: String(it.summary || it.snippet || '').trim()
     }));
   } catch {
     return [];
@@ -115,8 +112,7 @@ async function generateIdeaWithFallback(apiKey, userPrompt) {
           break;
         }
 
-        const raw =
-          data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
+        const raw = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
         const match = raw.match(/\{[\s\S]*\}/);
         if (!match) {
           errors.push(`${model}: brak poprawnego JSON`);
@@ -171,7 +167,7 @@ export default async function handler(req, res) {
   const rejectedHooks = Array.isArray(body.rejectedHooks) ? body.rejectedHooks.slice(-25) : [];
   const rerollCount = Number(body.rerollCount) || 0;
 
-  const searchSources = await searchIdeaContext(promptText, selectedSeries);
+  const searchContext = await fetchLangSearchContext(promptText, selectedSeries);
 
   const userPromptParts = [
     `Seria / format docelowy: "${selectedSeries}".`,
@@ -180,10 +176,8 @@ export default async function handler(req, res) {
       : 'Brak konkretnego impulsu — wymyśl świeży, chwytliwy pomysł pasujący do tej serii.'
   ];
 
-  if (searchSources.length) {
-    userPromptParts.push(
-      `Świeże wyniki z LangSearch (użyj ich jako kotwicy, nie zmyślaj): ${JSON.stringify(searchSources)}`
-    );
+  if (searchContext.length) {
+    userPromptParts.push(`Aktualny kontekst z LangSearch: ${JSON.stringify(searchContext)}`);
   }
 
   if (rerollCount > 0) {
@@ -206,8 +200,7 @@ export default async function handler(req, res) {
 
   return res.status(200).json({
     model: result.model,
-    searchUsed: searchSources.length > 0,
-    sources: searchSources.map((s) => ({ title: s.title, url: s.url })),
+    usedLangSearch: searchContext.length > 0,
     idea: result.idea
   });
 }
