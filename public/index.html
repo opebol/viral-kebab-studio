@@ -394,39 +394,44 @@
       if (btn) { btn.disabled = true; btn.textContent = 'Odświeżam...'; }
       trendList.innerHTML = '<div class="muted">Ładuję...</div>';
 
-      if (!force) {
+      try {
+        if (!force) {
+          try {
+            const staticRes = await fetch(`${staticFile}?t=${Date.now()}`, { cache: 'no-store' });
+            if (staticRes.ok) {
+              const staticData = await staticRes.json();
+              if (Array.isArray(staticData?.trends) && staticData.trends.length) {
+                renderTrendsData(staticData);
+                return;
+              }
+            }
+          } catch {}
+        }
+
+        try {
+          const res = await fetch(`/api/trends?region=${reg}${force ? '&force=1' : ''}&t=${Date.now()}`, { cache: 'no-store' });
+          const apiData = await res.json().catch(() => null);
+          if (res.ok && apiData && Array.isArray(apiData.trends)) {
+            renderTrendsData(apiData);
+            return;
+          }
+          trendList.innerHTML = `<div class="err-text">Błąd API (${res.status}): ${apiData?.error || 'brak danych'}</div>`;
+          return;
+        } catch {}
+
         try {
           const staticRes = await fetch(`${staticFile}?t=${Date.now()}`, { cache: 'no-store' });
           if (staticRes.ok) {
-            const staticData = await staticRes.json();
-            if (Array.isArray(staticData?.trends) && staticData.trends.length) {
-              renderTrendsData(staticData);
-              return;
-            }
+            renderTrendsData(await staticRes.json());
+            return;
           }
         } catch {}
+
+        trendList.innerHTML = '<div class="err-text">Błąd ładowania trendów</div>';
+      } finally {
+        const currentBtn = document.getElementById('forceTrendsBtn');
+        if (currentBtn) { currentBtn.disabled = false; currentBtn.textContent = 'Odśwież teraz'; }
       }
-
-      try {
-        const res = await fetch(`/api/trends?region=${reg}${force ? '&force=1' : ''}&t=${Date.now()}`, { cache: 'no-store' });
-        const apiData = await res.json().catch(() => null);
-        if (res.ok && apiData && Array.isArray(apiData.trends)) {
-          renderTrendsData(apiData);
-          return;
-        }
-        trendList.innerHTML = `<div class="err-text">Błąd API (${res.status}): ${apiData?.error || 'brak danych'}</div>`;
-        return;
-      } catch {}
-
-      try {
-        const staticRes = await fetch(`${staticFile}?t=${Date.now()}`, { cache: 'no-store' });
-        if (staticRes.ok) {
-          renderTrendsData(await staticRes.json());
-          return;
-        }
-      } catch {}
-
-      trendList.innerHTML = '<div class="err-text">Błąd ładowania trendów</div>';
     }
 
     function renderTrendsData(data) {
@@ -472,13 +477,14 @@
       dList.innerHTML = '';
       const dramas = (data?.dramas || []).slice(0, 3);
       if (!dramas.length) {
-        dList.innerHTML = '<div class="muted">Brak świeżych materiałów z kanałów YT z ostatnich 14 dni.</div>';
+        dList.innerHTML = '<div class="muted">Brak świeżych materiałów z ostatnich 14 dni.</div>';
       } else {
         dramas.forEach((dr) => {
           const card = document.createElement('div'); card.className = 'drama-card';
           const dramaIdea = dr.kebabIdea || dr.safeTopic || '';
           const dramaIdeaHtml = dramaIdea ? `<div class="kebab-idea">🌯 <b>Jak nagrać:</b> ${dramaIdea}</div>` : '';
-          card.innerHTML = `<strong>${dr.title}</strong><div class="muted">${dr.sourceChannel ? `${dr.sourceChannel} · ` : ''}${dr.note || ''}</div>${dramaIdeaHtml}<div class="row">${dr.sourceUrl ? `<a class="btn-link small primary" target="_blank" rel="noopener" href="${dr.sourceUrl}">Odcinek YT</a>` : ''}<button class="small drama-btn">Wrzuć do Pomysłów</button></div>`;
+          const linkLabel = /youtube\.com|youtu\.be/i.test(dr.sourceUrl || '') ? 'Odcinek YT' : 'Źródło';
+          card.innerHTML = `<strong>${dr.title}</strong><div class="muted">${dr.sourceChannel ? `${dr.sourceChannel} · ` : ''}${dr.note || ''}</div>${dramaIdeaHtml}<div class="row">${dr.sourceUrl ? `<a class="btn-link small primary" target="_blank" rel="noopener" href="${dr.sourceUrl}">${linkLabel}</a>` : ''}<button class="small drama-btn">Wrzuć do Pomysłów</button></div>`;
           card.querySelector('.drama-btn').onclick = () => {
             document.getElementById('promptInput').value = dr.title;
             switchTab('ideas'); document.getElementById('genBtn').click();
