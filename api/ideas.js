@@ -11,7 +11,8 @@ Twój cel: wymyślać krótkie, viralowe pomysły na wideo (7–25 sekund), któ
 
 Zasady:
 - Konkretny, mocny hook w pierwszych 2 sekundach (bez nudnego wstępu).
-- Jeśli użytkownik podał trend, dźwięk lub temat afery/dramy, podepnij go naturalnie pod życie lokalu (nocne kolejki, sosy, waga porcji, dystans, memy) — BEZ hejtu, pomówień i ryzyka cancela.
+- Jeśli dostałeś wyniki z wyszukiwarki (LangSearch), oprzyj hook, audio lub format na REALNYCH kontekstach z tych wyników (nie zmyślaj nieistniejących trendów).
+- Podepnij temat naturalnie pod życie lokalu (nocne kolejki, sosy, waga porcji, dystans, memy) — BEZ hejtu, pomówień i ryzyka cancela.
 - Nie powtarzaj odrzuconych hooków z listy.
 - Zwróć WYŁĄCZNIE poprawny JSON (bez markdownu i bez dodatkowego tekstu):
 {
@@ -43,6 +44,43 @@ function getModelList() {
     return DEFAULT_MODELS;
   }
   return [envModel, ...DEFAULT_MODELS.filter((m) => m !== envModel)];
+}
+
+async function searchIdeaContext(promptText, selectedSeries) {
+  const apiKey = process.env.LANGSEARCH_API_KEY;
+  if (!apiKey) return [];
+
+  const topic = String(promptText || '').trim();
+  const series = String(selectedSeries || '').trim();
+  const query = topic
+    ? `${topic} tiktok trend sound meme ${series}`.trim()
+    : `viral tiktok trends sounds memes ${series || 'food'} 2026`.trim();
+
+  try {
+    const res = await fetch('https://api.langsearch.com/v1/web-search', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${apiKey}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        query,
+        freshness: 'oneWeek',
+        summary: true,
+        count: 5
+      })
+    });
+    if (!res.ok) return [];
+    const data = await res.json().catch(() => ({}));
+    const items = data?.data?.webPages?.value || data?.webPages?.value || [];
+    return items.slice(0, 5).map((it) => ({
+      title: String(it.name || '').trim(),
+      url: String(it.url || '').trim(),
+      snippet: String(it.summary || it.snippet || '').trim().slice(0, 260)
+    }));
+  } catch {
+    return [];
+  }
 }
 
 async function generateIdeaWithFallback(apiKey, userPrompt) {
@@ -133,12 +171,20 @@ export default async function handler(req, res) {
   const rejectedHooks = Array.isArray(body.rejectedHooks) ? body.rejectedHooks.slice(-25) : [];
   const rerollCount = Number(body.rerollCount) || 0;
 
+  const searchSources = await searchIdeaContext(promptText, selectedSeries);
+
   const userPromptParts = [
     `Seria / format docelowy: "${selectedSeries}".`,
     promptText
       ? `Trend / impuls źródłowy: "${promptText}".`
       : 'Brak konkretnego impulsu — wymyśl świeży, chwytliwy pomysł pasujący do tej serii.'
   ];
+
+  if (searchSources.length) {
+    userPromptParts.push(
+      `Świeże wyniki z LangSearch (użyj ich jako kotwicy, nie zmyślaj): ${JSON.stringify(searchSources)}`
+    );
+  }
 
   if (rerollCount > 0) {
     userPromptParts.push(
@@ -160,6 +206,8 @@ export default async function handler(req, res) {
 
   return res.status(200).json({
     model: result.model,
+    searchUsed: searchSources.length > 0,
+    sources: searchSources.map((s) => ({ title: s.title, url: s.url })),
     idea: result.idea
   });
 }
