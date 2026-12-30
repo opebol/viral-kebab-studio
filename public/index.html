@@ -76,8 +76,6 @@
       background: var(--card-2); color: var(--text); border: 1px solid var(--border);
       padding: 12px 13px; min-height: 46px; border-radius: 14px; width: 100%; font-size: 16px;
     }
-    .series-picker { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
-    @media (min-width: 680px) { .series-picker.has-new { grid-template-columns: 1fr 1fr auto; } }
     .checklist { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
     .checklist li { background: var(--card-2); border: 1px solid var(--border); border-radius: 13px; padding: 11px 12px; display: flex; gap: 10px; font-size: 14px; }
     .checklist input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); }
@@ -140,20 +138,13 @@
         <input id="promptInput" type="text" placeholder="Wpisz temat (opcjonalnie)..." />
         <button class="primary" id="genBtn">Generuj pomysł</button>
       </div>
-      <div class="series-picker" id="seriesPicker">
-        <select id="seriesSelect"></select>
-        <input id="newSeriesFromIdeas" class="dev-only" type="text" placeholder="Nowa seria..." />
-        <button id="addSeriesFromIdeasBtn" class="small dev-only">+ Dodaj serię</button>
-      </div>
-      <div class="muted" style="margin-top:8px;" id="rerollInfo">Seria jest opcjonalna. Nie pasuje? Kliknij „Generuj pomysł” jeszcze raz.</div>
+      <div class="muted" style="margin-top:8px;" id="rerollInfo">Nie pasuje? Kliknij „Generuj pomysł” jeszcze raz.</div>
       <div id="ideaBox" style="margin-top:16px;">
-        <span class="pill" id="ideaFormat">Bez serii</span>
+        <span class="pill" id="ideaFormat">TikTok / Reels</span>
         <h2 id="ideaHook" style="margin:10px 0 6px;font-size:20px;">Wpisz temat albo kliknij „Generuj pomysł”.</h2>
         <div class="muted" id="ideaMeta">Audio: — · CTA: —</div>
         <ul class="checklist" id="ideaShots"></ul>
         <div class="row">
-          <button id="copyIdeaBtn">Kopiuj</button>
-          <button id="markPostedBtn">Wrzucono dziś</button>
           <button id="clearRejectedBtn" class="dev-only">Reset</button>
         </div>
         <div class="muted" id="ideaSource" style="margin-top:8px;"></div>
@@ -236,11 +227,11 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'vk_studio_v16';
+    const STORAGE_KEY = 'vk_studio_v17';
     const DEFAULT_SERIES = ['POV w kolejce', 'Test smaku / Sosy', 'Waga & Cena', 'Kuchnia ASMR', 'Komentarz → Wideo', 'Nowość / Drop'];
     const defaultState = {
       giftSeen: false, holiday: true, devMode: false, seriesDays: 6, seriesDaysMap: {},
-      seriesList: [...DEFAULT_SERIES], selectedSeries: '', trendRegion: 'PL',
+      seriesList: [...DEFAULT_SERIES], trendRegion: 'PL',
       lastPosted: {}, promptText: '', lastPromptUsed: '',
       rejectedHooks: [], rerollCount: 0, currentIdea: null, currentSource: 'brak', lastError: ''
     };
@@ -248,8 +239,7 @@
       try {
         const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
         const seriesList = Array.isArray(p.seriesList) && p.seriesList.length ? p.seriesList : [...DEFAULT_SERIES];
-        const selectedSeries = p.selectedSeries === '' ? '' : (seriesList.includes(p.selectedSeries) ? p.selectedSeries : '');
-        return { ...defaultState, ...p, seriesList, seriesDaysMap: p.seriesDaysMap || {}, selectedSeries };
+        return { ...defaultState, ...p, seriesList, seriesDaysMap: p.seriesDaysMap || {} };
       } catch { return { ...defaultState }; }
     }
     let state = loadState();
@@ -289,31 +279,16 @@
     }
     const colorClassForPct = (pct) => pct <= 29 ? 'status-green' : pct <= 95 ? 'status-yellow' : 'status-red';
 
-    function syncSeriesSelect() {
-      const sel = document.getElementById('seriesSelect');
-      sel.innerHTML = '';
-      const noneOpt = document.createElement('option');
-      noneOpt.value = '';
-      noneOpt.textContent = 'Seria (opcjonalnie)';
-      if (!state.selectedSeries) noneOpt.selected = true;
-      sel.appendChild(noneOpt);
-      state.seriesList.forEach((n) => {
-        const o = document.createElement('option'); o.value = n; o.textContent = n;
-        if (n === state.selectedSeries) o.selected = true; sel.appendChild(o);
-      });
-      document.getElementById('seriesPicker').classList.toggle('has-new', state.devMode);
-    }
     function addSeries(name) {
       const clean = String(name || '').trim(); if (!clean) return;
       if (!state.seriesList.includes(clean)) state.seriesList.push(clean);
-      state.selectedSeries = clean; saveState(); syncSeriesSelect(); renderRadar(); showToast(`Dodano: ${clean}`);
+      saveState(); renderRadar(); showToast(`Dodano: ${clean}`);
     }
     function removeSeries(name) {
       if (state.seriesList.length <= 1) return;
       state.seriesList = state.seriesList.filter((s) => s !== name);
       delete state.lastPosted[name]; delete state.seriesDaysMap[name];
-      if (state.selectedSeries === name) state.selectedSeries = '';
-      saveState(); syncSeriesSelect(); renderRadar();
+      saveState(); renderRadar();
     }
     function downloadCalendarReminder(fmt) {
       const daysAhead = getSeriesDays(fmt);
@@ -329,11 +304,11 @@
     function renderIdea() {
       const idea = state.currentIdea, ul = document.getElementById('ideaShots'); ul.innerHTML = '';
       if (!idea) {
-        document.getElementById('ideaFormat').textContent = state.selectedSeries || 'Bez serii';
+        document.getElementById('ideaFormat').textContent = 'TikTok / Reels';
         document.getElementById('ideaHook').textContent = 'Wpisz temat albo kliknij „Generuj pomysł”.';
         document.getElementById('ideaMeta').textContent = 'Audio: — · CTA: —';
       } else {
-        document.getElementById('ideaFormat').textContent = state.selectedSeries || idea.format || 'Bez serii';
+        document.getElementById('ideaFormat').textContent = 'TikTok / Reels';
         document.getElementById('ideaHook').textContent = idea.hook || '';
         document.getElementById('ideaMeta').textContent = `Audio: ${idea.audio || '—'} · CTA: ${idea.cta || '—'}`;
         (idea.shots || []).forEach((s, i) => {
@@ -368,7 +343,7 @@
           const val = Math.min(60, Math.max(1, Number(div.querySelector('.days-inp').value) || 6));
           state.seriesDaysMap[fmt] = val; saveState(); renderRadar(); showToast(`${fmt}: ${val} dni`);
         };
-        div.querySelector('.posted-btn').onclick = () => { state.lastPosted[fmt] = new Date().toISOString(); state.selectedSeries = fmt; saveState(); syncSeriesSelect(); renderRadar(); };
+        div.querySelector('.posted-btn').onclick = () => { state.lastPosted[fmt] = new Date().toISOString(); saveState(); renderRadar(); showToast(`Zapisano: ${fmt}`); };
         div.querySelector('.remind-btn').onclick = () => downloadCalendarReminder(fmt);
         const del = div.querySelector('.del-btn'); if (del) del.onclick = () => removeSeries(fmt);
         grid.appendChild(div);
@@ -466,8 +441,6 @@
     }
     document.getElementById('regionPL').onclick = () => { state.trendRegion = 'PL'; saveState(); renderTrends(); };
     document.getElementById('regionWORLD').onclick = () => { state.trendRegion = 'WORLD'; saveState(); renderTrends(); };
-    document.getElementById('seriesSelect').onchange = (e) => { state.selectedSeries = e.target.value; saveState(); renderIdea(); };
-    document.getElementById('addSeriesFromIdeasBtn').onclick = () => { const i = document.getElementById('newSeriesFromIdeas'); addSeries(i.value); i.value = ''; };
     document.getElementById('addSeriesRadarBtn').onclick = () => { const i = document.getElementById('newSeriesRadarInput'); addSeries(i.value); i.value = ''; };
     document.getElementById('saveDaysBtn').onclick = () => { state.seriesDays = Math.min(60, Math.max(1, Number(document.getElementById('seriesDaysInput').value) || 6)); saveState(); renderRadar(); showToast('Zapisano'); };
 
@@ -483,7 +456,7 @@
       try {
         const res = await fetch('/api/ideas', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ promptText: typed, selectedSeries: state.selectedSeries || null, rejectedHooks: state.rejectedHooks, rerollCount: state.rerollCount })
+          body: JSON.stringify({ promptText: typed, selectedSeries: null, rejectedHooks: state.rejectedHooks, rerollCount: state.rerollCount })
         });
         const data = await res.json().catch(() => ({}));
         if (res.ok && data?.idea?.hook) { state.currentIdea = data.idea; state.currentSource = data.model || 'AI'; }
@@ -492,19 +465,8 @@
       finally { btn.disabled = false; btn.textContent = 'Generuj pomysł'; saveState(); renderIdea(); }
     };
     document.getElementById('clearRejectedBtn').onclick = () => { state.rejectedHooks = []; state.rerollCount = 0; saveState(); renderIdea(); };
-    document.getElementById('copyIdeaBtn').onclick = async () => {
-      if (!state.currentIdea) return;
-      await navigator.clipboard?.writeText(`${state.currentIdea.hook}\n${(state.currentIdea.shots || []).join('\n')}`).catch(() => {});
-      showToast('Skopiowano');
-    };
-    document.getElementById('markPostedBtn').onclick = () => {
-      const targetSeries = state.selectedSeries || state.currentIdea?.format || state.seriesList[0];
-      if (!targetSeries) return;
-      state.lastPosted[targetSeries] = new Date().toISOString();
-      saveState(); renderRadar(); showToast(`Zapisano: ${targetSeries}`);
-    };
     document.getElementById('toggleHoliday').onclick = (e) => { state.holiday = !state.holiday; document.body.classList.toggle('holiday', state.holiday); e.currentTarget.classList.toggle('active-pill', state.holiday); saveState(); };
-    document.getElementById('toggleDev').onclick = (e) => { state.devMode = !state.devMode; document.body.classList.toggle('dev-mode', state.devMode); e.currentTarget.classList.toggle('active-pill', state.devMode); saveState(); syncSeriesSelect(); renderRadar(); };
+    document.getElementById('toggleDev').onclick = (e) => { state.devMode = !state.devMode; document.body.classList.toggle('dev-mode', state.devMode); e.currentTarget.classList.toggle('active-pill', state.devMode); saveState(); renderRadar(); };
     const modal = document.getElementById('giftModal');
     document.getElementById('openGift').onclick = () => modal.classList.add('open');
     document.getElementById('closeGift').onclick = () => { state.giftSeen = true; saveState(); modal.classList.remove('open'); };
@@ -552,7 +514,7 @@
     document.body.classList.toggle('holiday', state.holiday);
     document.body.classList.toggle('dev-mode', state.devMode);
     if (!state.giftSeen) modal.classList.add('open');
-    syncSeriesSelect(); syncSliderLabels(); renderIdea(); renderRadar(); drawCanvas();
+    syncSliderLabels(); renderIdea(); renderRadar(); drawCanvas();
   </script>
 </body>
 </html>
