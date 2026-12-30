@@ -1,3 +1,5 @@
+const TARGET_COUNT = 5;
+
 const MODELS = [
   'gemini-3.1-flash-lite',
   'gemini-3.5-flash-lite',
@@ -43,7 +45,7 @@ function getNext6AMWarsawIso(now = new Date()) {
   return candidate.toISOString();
 }
 
-async function langSearch(query, { count = 6, freshness = 'oneWeek' } = {}) {
+async function langSearch(query, { count = 8, freshness = 'oneWeek' } = {}) {
   const apiKey = process.env.LANGSEARCH_API_KEY;
   if (!apiKey) return [];
   try {
@@ -79,30 +81,48 @@ function fallbackData(region) {
       ? [
           {
             id: 'dw-1',
-            title: 'Trend audio „we felt the mog” (Clavicular)',
-            sourceChannel: 'TikTok / Podcasty',
-            sourceUrl: 'https://www.tiktok.com/search?q=we%20felt%20the%20mog',
-            note: 'Wirusowy klip z podcastu wywołujący memy w sieci.',
-            kebabIdea: 'Żartobliwy skit: „U nas jedyny mogging robi sos czosnkowy”.',
-            safeTopic: 'Żartobliwy kąt dla Viral Kebab.'
+            title: 'Napięcia USA – Kuba i reakcje na świecie',
+            sourceChannel: 'BBC World',
+            sourceUrl: 'https://www.bbc.com/news/world',
+            note: 'Jeden z najgłośniejszych tematów tygodnia w światowych mediach.',
+            kebabIdea: 'Pasek jak z TV: „Embargo na świecie? U nas tylko brak ostrego sosu po północy”.',
+            safeTopic: 'Krótki news-hook z dystansem.'
           },
           {
             id: 'dw-2',
-            title: 'Szał na Avengers: Doomsday i audio SIENNA SPIRO',
-            sourceChannel: 'Popkultura',
-            sourceUrl: 'https://www.tiktok.com/search?q=Avengers%20Doomsday%20edit',
-            note: 'Dyskusje fanów i zalew edytów.',
-            kebabIdea: 'Zwiastun „Koniec świata? Nie, skończył się lawasz”.',
-            safeTopic: 'Dramatyczny montaż w stylu zwiastuna.'
+            title: 'Spory na szczycie ONZ i nowa fala sankcji',
+            sourceChannel: 'UN News',
+            sourceUrl: 'https://news.un.org/en/',
+            note: 'Gorąca debata międzynarodowa w ostatnich dniach.',
+            kebabIdea: '„W ONZ spór o rezolucję, u nas spór o cienkie czy grube”.',
+            safeTopic: 'Absurdalny kontrast z lokalem.'
           },
           {
             id: 'dw-3',
-            title: 'Fala memów „Boy, Man, Kebab”',
-            sourceChannel: 'FYP / Memy',
-            sourceUrl: 'https://www.tiktok.com/search?q=boy%20man%20kebab',
-            note: 'Format 3-panelowych reakcji na sytuacje konfliktowe.',
-            kebabIdea: '3 reakcje na brak frytek w zestawie.',
-            safeTopic: 'Wrzuć własną wersję z lokalu.'
+            title: 'Wielkie awarie i afery w big techu',
+            sourceChannel: 'Guardian World',
+            sourceUrl: 'https://www.theguardian.com/world',
+            note: 'Globalne dyskusje wokół platform i danych użytkowników.',
+            kebabIdea: '„Serwery padły, ale grill nadal kręci bez przerwy”.',
+            safeTopic: 'Proste porównanie z pracą lokalu.'
+          },
+          {
+            id: 'dw-4',
+            title: 'Kontrowersje wokół cen paliw i transportu',
+            sourceChannel: 'BBC World',
+            sourceUrl: 'https://www.bbc.com/news/world',
+            note: 'Wzrost kosztów logistyki szeroko komentowany w sieci.',
+            kebabIdea: '„Wszystko drożeje, ale porcja sosu dalej nie zna limitów”.',
+            safeTopic: 'Humorystyczny hook o cenach.'
+          },
+          {
+            id: 'dw-5',
+            title: 'Głośne premiery i spory w globalnej popkulturze',
+            sourceChannel: 'Guardian World',
+            sourceUrl: 'https://www.theguardian.com/world',
+            note: 'Fala memów i skrajnych recenzji w całym internecie.',
+            kebabIdea: '„Lepsze niż kolejna głośna premiera: pierwszy kęs o 1:00 w nocy”.',
+            safeTopic: 'Neutralny mem pod zasięgi.'
           }
         ]
       : [
@@ -132,6 +152,24 @@ function fallbackData(region) {
             note: 'Fala memów o bezpieczeństwie w sieci.',
             kebabIdea: '„Nie chcemy PESEL-u, tylko czy na wynos”.',
             safeTopic: 'Lekki hook z dystansem.'
+          },
+          {
+            id: 'dp-4',
+            title: 'Nowe materiały commentary (ZeboPL)',
+            sourceChannel: 'YouTube PL',
+            sourceUrl: 'https://www.youtube.com/@ZeboPL',
+            note: 'Komentarze do bieżących afer w polskim necie.',
+            kebabIdea: '„Kolejna afera na YT? Czas na przerwe z boxem”.',
+            safeTopic: 'Neutralne nawiązanie.'
+          },
+          {
+            id: 'dp-5',
+            title: 'Głośne spory o ceny na mieście w Polsce',
+            sourceChannel: 'TikTok PL',
+            sourceUrl: 'https://www.tiktok.com/search?q=paragony%20grozy',
+            note: 'Dyskusje o paragonach i wielkości porcji.',
+            kebabIdea: '„Zero ukrytych opłat, tylko uczciwa waga na ladzie”.',
+            safeTopic: 'Kontrast cenowy i wagowy.'
           }
         ]
   };
@@ -214,19 +252,19 @@ export default async function handler(req, res) {
     const dramaWeb = hasLangSearch
       ? await langSearch(
           isWorld
-            ? 'site:reddit.com/r/youtubedrama OR site:reddit.com/r/tiktokgossip'
+            ? 'site:theguardian.com/world OR site:bbc.com/news/world major crisis controversy December 2026'
             : 'afery dramy polski youtube commentary 2026',
-          { count: 6, freshness: 'oneWeek' }
+          { count: 8, freshness: 'oneWeek' }
         )
       : [];
 
     const scope = isWorld
-      ? 'globalnym internecie / popkulturze (bez polityki i wojen)'
+      ? 'globalnych, dużych newsach, kryzysach i sporach (NIE niszowych zagranicznych influencerach)'
       : 'polskim internecie i commentary YT (Konopskyy, Gimper, ZeboPL, freak fighty)';
 
     const prompt = [
       `Jesteś strategiem TikTok/Reels dla lokalu Viral Kebab. Dzień: ${dayKey}. Zakres: ${scope}.`,
-      'Wypisz WYŁĄCZNIE 3 najświeższe afery i dramy PO POLSKU wraz z pomysłem kebabIdea (1 zdanie jak podpiąć temat z dystansem pod Viral Kebab).',
+      `Wypisz WYŁĄCZNIE ${TARGET_COUNT} najświeższych afer i dram PO POLSKU wraz z pomysłem kebabIdea (1 zdanie jak podpiąć temat z dystansem pod Viral Kebab, bez szydzenia z ofiar).`,
       'Zwróć WYŁĄCZNIE poprawny JSON:',
       '{"dramas":[{"title":"","sourceChannel":"","sourceUrl":"","note":"","kebabIdea":"","safeTopic":""}]}',
       `Wyniki LangSearch: ${JSON.stringify(dramaWeb)}`
@@ -236,13 +274,13 @@ export default async function handler(req, res) {
     const parsed = result.parsed;
 
     if (parsed && Array.isArray(parsed.dramas)) {
-      const dramas = ensureExactCount(parsed.dramas, 3, base.dramas, (d, i) => {
+      const dramas = ensureExactCount(parsed.dramas, TARGET_COUNT, base.dramas, (d, i) => {
         const title = String(d?.title || '').trim();
         if (!title) return null;
         return {
           id: `${region}-d-${i}`,
           title,
-          sourceChannel: String(d?.sourceChannel || (isWorld ? 'Internet' : 'YouTube PL')).trim(),
+          sourceChannel: String(d?.sourceChannel || (isWorld ? 'World News' : 'YouTube PL')).trim(),
           sourceUrl: String(d?.sourceUrl || '').trim(),
           note: String(d?.note || '').trim(),
           kebabIdea: String(d?.kebabIdea || d?.safeTopic || '').trim(),
