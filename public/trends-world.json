@@ -1,120 +1,141 @@
 {
   "region": "WORLD",
   "source": "langsearch + gemini-3.1-flash-lite",
-  "updatedAt": "2026-12-30T13:57:48.219Z",
+  "updatedAt": "2026-12-30T17:52:43.461Z",
   "nextRefreshAt": "2026-12-31T05:00:00.000Z",
   "trends": [
     {
-      "title": "2026 is the new 2016",
-      "hashtag": "2026isthenew2016",
-      "note": "Nostalgic format comparing current daily life/aesthetics to the simpler vibe of 2016 via split-screen.",
-      "kebabIdea": "Nagraj pracownika kebabowni robiącego 'taniec z 2016' (np. Mannequin Challenge) wewnątrz lokalu z napisem 'jak to robiliśmy 10 lat temu vs dzisiaj'.",
-      "query": "#2026isthenew2016",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/2026isthenew2016"
+      "title": "Sonic Storytelling",
+      "hashtag": "sonicstorytelling",
+      "note": "Wykorzystywanie dźwięku nie jako tła, a jako kluczowego elementu puenty w wideo.",
+      "kebabIdea": "POV: Kiedy kumpel mówi, że kebab bez sosu jest okej – wstaw dźwięk 'Emotional Damage' w momencie wgryzienia się w nasze mięso.",
+      "query": "#sonicstorytelling",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/sonicstorytelling"
     },
     {
-      "title": "Glow-Up in 7 Seconds",
-      "hashtag": "7secondglowup",
-      "note": "Hyper-fast transformation edits that rely on sharp transitions and high-contrast visual shifts.",
-      "kebabIdea": "Pokaż 7-sekundowy proces: od pustego talerza, przez szybkie cięcia składników, aż po finalny, idealnie przygotowany Kebab Viral.",
-      "query": "#7secondglowup",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/7secondglowup"
+      "title": "CraftTok Resurgence",
+      "hashtag": "crafttok",
+      "note": "Wzrost zainteresowania hobby manualnymi i estetyką 'zrób to sam'.",
+      "kebabIdea": "Szybki montaż zza kulis: jak precyzyjnie kroimy świeże warzywa do Twojego kebaba, niczym rzemieślnicza praca.",
+      "query": "#crafttok",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/crafttok"
     },
     {
-      "title": "AI Twin Challenge",
-      "hashtag": "myaitwin",
-      "note": "Interakcja twórców z ich własną wersją AI wygenerowaną przez filtry, często w absurdalnych konwersacjach.",
-      "kebabIdea": "Pracownik Viral Kebab rozmawia z 'cyfrową wersją siebie' (przez filtr), która upiera się, żeby dodać potrójną porcję ostrego sosu do każdego zamówienia.",
-      "query": "#myaitwin",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/myaitwin"
+      "title": "Tactile Hobbies",
+      "hashtag": "tactilehobbies",
+      "note": "Docenianie fizyczności i tekstur w materiałach wideo.",
+      "kebabIdea": "ASMR z przygotowania Viral Kebaba: odgłos kruszenia świeżego ciasta i skwierczenie mięsa na ruszcie.",
+      "query": "#tactilehobbies",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/tactilehobbies"
     },
     {
-      "title": "One Minute Makeover",
-      "hashtag": "oneminutemakeover",
-      "note": "Szybkie, satysfakcjonujące zmiany w otoczeniu lub produktach, pokazujące 'przed i po'.",
-      "kebabIdea": "Time-lapse pokazujący brudny blat roboczy zamieniający się w sterylnie czystą stację do robienia kebaba w jedną minutę.",
-      "query": "#oneminutemakeover",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/oneminutemakeover"
+      "title": "Sports Fandom & Niche Interests",
+      "hashtag": "sportsontiktok",
+      "note": "Wzrost zainteresowania niszowymi sportami i osobistymi historiami fanów.",
+      "kebabIdea": "Viral Kebab wspiera lokalnych sportowców – zapraszamy mistrza lokalnej ligi na darmowy zestaw 'Mistrzowski'.",
+      "query": "#sportsontiktok",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/sportsontiktok"
+    },
+    {
+      "title": "Delusional Comedy",
+      "hashtag": "delusionalcore",
+      "note": "Humor oparty na absurdalnej pewności siebie i 'delusional' podejściu do życia.",
+      "kebabIdea": "Nagranie pracownika, który z powagą twierdzi, że nasz kebab to jedyne paliwo dla sportowców przed olimpiadą.",
+      "query": "#delusionalcore",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/delusionalcore"
     }
   ],
   "sounds": [
     {
       "id": "WORLD-s-0",
-      "title": "Metal Pipe Remix (Oh no, our table... it's broken)",
-      "tag": "Comedy/Fail",
-      "searchQuery": "Metal Pipe Table Broken Remix",
-      "kebabIdea": "Nagraj upuszczenie pustej tacy na podłogę przez pracownika w zwolnionym tempie z tym dźwiękiem w tle.",
+      "title": "Bat Signal",
+      "tag": "Trending Global",
+      "searchQuery": "Bat Signal Noodah05 & FattMack",
+      "kebabIdea": "Montaż w stylu superbohatera, gdzie 'sygnałem' jest logo Viral Kebab przywołujące głodnego klienta.",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=Metal%20Pipe%20Table%20Broken%20Remix",
-        "tiktokWeb": "https://www.tiktok.com/search?q=Metal%20Pipe%20Table%20Broken%20Remix",
-        "youtube": "https://www.youtube.com/results?search_query=Metal%20Pipe%20Table%20Broken%20Remix%20tiktok%20sound",
-        "spotify": "https://open.spotify.com/search/Metal%20Pipe%20Table%20Broken%20Remix"
+        "tiktokApp": "https://www.tiktok.com/search?q=Bat%20Signal%20Noodah05%20%26%20FattMack",
+        "tiktokWeb": "https://www.tiktok.com/search?q=Bat%20Signal%20Noodah05%20%26%20FattMack",
+        "youtube": "https://www.youtube.com/results?search_query=Bat%20Signal%20Noodah05%20%26%20FattMack%20tiktok%20sound",
+        "spotify": "https://open.spotify.com/search/Bat%20Signal%20Noodah05%20%26%20FattMack"
       }
     },
     {
       "id": "WORLD-s-1",
-      "title": "Emotional Damage (2026 Lofi Remix)",
-      "tag": "Ironic/Humor",
-      "searchQuery": "Emotional Damage Lofi 2026",
-      "kebabIdea": "Klient pyta o cenę, a pracownik puszcza remiks, gdy podaje paragon – idealne do skitu o 'inflacji na sosie'.",
+      "title": "Heaven Baby",
+      "tag": "Viral Hit",
+      "searchQuery": "Heaven Baby Zayn & Ayra Starr",
+      "kebabIdea": "Estetyczne przejście (transition) od głodnej miny do pierwszego kęsa kebaba w zwolnionym tempie.",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=Emotional%20Damage%20Lofi%202026",
-        "tiktokWeb": "https://www.tiktok.com/search?q=Emotional%20Damage%20Lofi%202026",
-        "youtube": "https://www.youtube.com/results?search_query=Emotional%20Damage%20Lofi%202026%20tiktok%20sound",
-        "spotify": "https://open.spotify.com/search/Emotional%20Damage%20Lofi%202026"
+        "tiktokApp": "https://www.tiktok.com/search?q=Heaven%20Baby%20Zayn%20%26%20Ayra%20Starr",
+        "tiktokWeb": "https://www.tiktok.com/search?q=Heaven%20Baby%20Zayn%20%26%20Ayra%20Starr",
+        "youtube": "https://www.youtube.com/results?search_query=Heaven%20Baby%20Zayn%20%26%20Ayra%20Starr%20tiktok%20sound",
+        "spotify": "https://open.spotify.com/search/Heaven%20Baby%20Zayn%20%26%20Ayra%20Starr"
       }
     },
     {
       "id": "WORLD-s-2",
-      "title": "iPhone Notification (Meme Remix)",
-      "tag": "Attention-Grabber",
-      "searchQuery": "iPhone Notification Remix Viral",
-      "kebabIdea": "Dźwięk powiadomienia, który wywołuje panikę u pracownika, że zamówienie wpadło na kuchnię.",
+      "title": "Sharp Shooter",
+      "tag": "Rising Hit",
+      "searchQuery": "Sharp Shooter Zayle Manroe",
+      "kebabIdea": "Dynamiczne cięcia (fast cuts) przygotowywania kebaba z sosem w rytm bitu.",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=iPhone%20Notification%20Remix%20Viral",
-        "tiktokWeb": "https://www.tiktok.com/search?q=iPhone%20Notification%20Remix%20Viral",
-        "youtube": "https://www.youtube.com/results?search_query=iPhone%20Notification%20Remix%20Viral%20tiktok%20sound",
-        "spotify": "https://open.spotify.com/search/iPhone%20Notification%20Remix%20Viral"
+        "tiktokApp": "https://www.tiktok.com/search?q=Sharp%20Shooter%20Zayle%20Manroe",
+        "tiktokWeb": "https://www.tiktok.com/search?q=Sharp%20Shooter%20Zayle%20Manroe",
+        "youtube": "https://www.youtube.com/results?search_query=Sharp%20Shooter%20Zayle%20Manroe%20tiktok%20sound",
+        "spotify": "https://open.spotify.com/search/Sharp%20Shooter%20Zayle%20Manroe"
       }
     },
     {
       "id": "WORLD-s-3",
-      "title": "Goofy Run (Cartoon Footsteps)",
-      "tag": "Chaos/Speed",
-      "searchQuery": "Goofy Ahh Cartoon Run",
-      "kebabIdea": "Przyspieszony film, jak pracownik biegnie do dostawcy, żeby wydać świeżo zrobionego kebaba.",
+      "title": "BbY WOW",
+      "tag": "Trending Latin Pop",
+      "searchQuery": "BbY WOW rusowsky Karol G",
+      "kebabIdea": "Wideo z serii 'Vibe check' – influencer je kebaba w stylowej miejscówce przy tym dźwięku.",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=Goofy%20Ahh%20Cartoon%20Run",
-        "tiktokWeb": "https://www.tiktok.com/search?q=Goofy%20Ahh%20Cartoon%20Run",
-        "youtube": "https://www.youtube.com/results?search_query=Goofy%20Ahh%20Cartoon%20Run%20tiktok%20sound",
-        "spotify": "https://open.spotify.com/search/Goofy%20Ahh%20Cartoon%20Run"
+        "tiktokApp": "https://www.tiktok.com/search?q=BbY%20WOW%20rusowsky%20Karol%20G",
+        "tiktokWeb": "https://www.tiktok.com/search?q=BbY%20WOW%20rusowsky%20Karol%20G",
+        "youtube": "https://www.youtube.com/results?search_query=BbY%20WOW%20rusowsky%20Karol%20G%20tiktok%20sound",
+        "spotify": "https://open.spotify.com/search/BbY%20WOW%20rusowsky%20Karol%20G"
+      }
+    },
+    {
+      "id": "WORLD-s-4",
+      "title": "Skeleton Banging Shield",
+      "tag": "Meme Sound",
+      "searchQuery": "Skeleton Banging Shield",
+      "kebabIdea": "Sytuacja: 3:00 nad ranem pod lokalem – chaos wywołany przez tłum zamawiający kebaby.",
+      "links": {
+        "tiktokApp": "https://www.tiktok.com/search?q=Skeleton%20Banging%20Shield",
+        "tiktokWeb": "https://www.tiktok.com/search?q=Skeleton%20Banging%20Shield",
+        "youtube": "https://www.youtube.com/results?search_query=Skeleton%20Banging%20Shield%20tiktok%20sound",
+        "spotify": "https://open.spotify.com/search/Skeleton%20Banging%20Shield"
       }
     }
   ],
   "dramas": [
     {
       "id": "WORLD-d-0",
-      "title": "Kelly Clarkson vs. Art of Play",
-      "sourceChannel": "Social Media Discourse",
-      "sourceUrl": "https://www.usatoday.com/entertainment/celebrity/kelly-clarkson-bird-controversy/",
-      "note": "Dramat wokół oskarżeń o 'asymetryczną wojnę społeczną' z powodu zabawkowego ptaka.",
-      "kebabIdea": "Skit: Klient pyta o najdroższego kebaba w menu, a obsługa traktuje go jakby 'nie mógł sobie na niego pozwolić' w stylu dramy z zabawką."
+      "title": "TikTok 2026 Policy Update",
+      "sourceChannel": "TikTok Newsroom",
+      "sourceUrl": "https://newsroom.tiktok.com/discovery-on-tiktok-what-young-people-explored-in-2026-uk",
+      "note": "Dyskusja o nowych zasadach algorytmu i bezpieczeństwie nieletnich, wymuszająca zmianę stylu komunikacji.",
+      "kebabIdea": "Wideo o przejrzystości: 'U nas w Viral Kebab skład jest jasny jak nasze zasady na TikToku'."
     },
     {
       "id": "WORLD-d-1",
-      "title": "H3 Podcast Cheating Scandal",
-      "sourceChannel": "YouTube/H3 Podcast",
-      "sourceUrl": "https://www.tamara-joseph-statement.com",
-      "note": "Upadek wizerunku 'wife guy' po oskarżeniach o romans i szantaż byłego pracownika.",
-      "kebabIdea": "Parodia 'wyznania' influencera – pracownik przeprasza przed kamerą, że za bardzo kocha swój sos autorski."
+      "title": "The Rise of 'Delusional' Creator Economy",
+      "sourceChannel": "Creator Community",
+      "sourceUrl": "https://instants.meme/blog-post/top-50-tiktok-meme-sounds-taking-over-2026",
+      "note": "Krytyka influencerów 'delusional', którzy promują nierealne standardy życia.",
+      "kebabIdea": "Parodia 'delusional lifestyle': 'Jem tylko kawior', a potem przejście do 'Jem epickiego kebaba za 25zł'."
     },
     {
       "id": "WORLD-d-2",
-      "title": "Mikayla Nogueira 'Hater Haul' Backlash",
-      "sourceChannel": "TikTok/Beauty Community",
-      "sourceUrl": "https://www.tiktok.com/mikayla-backlash-2026",
-      "note": "Krytyka influencerki za 'hater hauls' i brak autentyczności w reklamach.",
-      "kebabIdea": "Nagraj film 'What my haters bought me' (co kupili hejterzy), pokazując jak hejterzy kupują kebab, finansując tym samym rozwój lokalu."
+      "title": "Algorithm Fatigue",
+      "sourceChannel": "SocialBee",
+      "sourceUrl": "https://socialbee.com/blog/tiktok-trending-sounds",
+      "note": "Afera o powtarzalność contentu i zmęczenie użytkowników tymi samymi trendami.",
+      "kebabIdea": "Przełamanie schematu: pokazujemy kebaby, które NIE wyglądają idealnie, ale smakują wybitnie (autentyczność vs filtr)."
     }
   ]
 }

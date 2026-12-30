@@ -1,120 +1,141 @@
 {
   "region": "PL",
   "source": "langsearch + gemini-3.1-flash-lite",
-  "updatedAt": "2026-12-30T13:57:11.817Z",
+  "updatedAt": "2026-12-30T17:52:34.271Z",
   "nextRefreshAt": "2026-12-31T05:00:00.000Z",
   "trends": [
     {
-      "title": "Hiper-minimalistyczne ogrodnictwo (Moss-wall aesthetics)",
-      "hashtag": "techdecor",
-      "note": "Użytkownicy montują na ścianach mchy z pulsującym oświetleniem LED zsynchronizowanym z rytmem serca.",
-      "kebabIdea": "Nagraj pracownika, który 'synchronizuje' oświetlenie kebaba z tempem krojenia mięsa, nazywając to 'kebabowym cardio'.",
-      "query": "#techdecor",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/techdecor"
+      "title": "Get ready with me (GRWM) styl kulinarne",
+      "hashtag": "grwmkebab",
+      "note": "Przygotowanie pracownika do zmiany w Viral Kebab z estetyką 2026",
+      "kebabIdea": "GRWM: Jak przygotowujemy się do wydania 1000 kebabów w sobotę",
+      "query": "#grwmkebab",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/grwmkebab"
     },
     {
-      "title": "POV: Main Character Loading Screen",
-      "hashtag": "loadingsequence",
-      "note": "Trend wykorzystujący estetykę interfejsów gier z lat 90. do pokazywania codziennych czynności jako wyboru postaci.",
-      "kebabIdea": "Pokaż ekran wyboru postaci przed wejściem do Viral Kebab: 'Koneser ostrego', 'Pan z podwójnym mięsem', 'Zabiegane student' – każdy z innym statem.",
-      "query": "#loadingsequence",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/loadingsequence"
+      "title": "Wyzwania kulinarne #foodtok",
+      "hashtag": "foodtokpolska",
+      "note": "Szybkie i efektowne przygotowywanie potraw w pionowym wideo",
+      "kebabIdea": "Speedrun: Robienie kebaba w mniej niż 60 sekund",
+      "query": "#foodtokpolska",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/foodtokpolska"
     },
     {
-      "title": "Cooking Hacks: Lazy & Absurd",
-      "hashtag": "lazymode",
-      "note": "Ekstremalnie uproszczone przepisy lub łączenie skrajnie różnych składników (słodkie/słone) dla zasięgów.",
-      "kebabIdea": "Zrób skit o 'najszybszym kebabie świata' – wrzucasz wszystko w tortillę w 2 sekundy, ignorując estetykę zawijania.",
-      "query": "#lazymode",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/lazymode"
+      "title": "Podsumowanie roku 2026",
+      "hashtag": "viral2026",
+      "note": "Nostalgiczny montaż najlepszych momentów z lokalu",
+      "kebabIdea": "Największe wtopy i sukcesy Viral Kebab w 2026 roku",
+      "query": "#viral2026",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/viral2026"
     },
     {
-      "title": "Dokumentalna parodia (Netflix style)",
-      "hashtag": "mockumentary",
-      "note": "Nadawanie codziennym, błahym sprawom klimatu poważnego serialu kryminalnego z Netflixa.",
-      "kebabIdea": "Nagraj 'śledztwo' w stylu true-crime: 'Kto zjadł ostatni sos ostry przed zamknięciem? Analiza kryminalistyczna śladów na ladzie'.",
-      "query": "#mockumentary",
-      "tiktokTagUrl": "https://www.tiktok.com/tag/mockumentary"
+      "title": "Futurystyczny Dance Remix",
+      "hashtag": "dancechallenge",
+      "note": "Wykorzystanie trendów muzycznych w rytm szybkich cięć wideo",
+      "kebabIdea": "Pracownicy Viral Kebab tańczą do Kwiat Paproci DJ Club Remix",
+      "query": "#dancechallenge",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/dancechallenge"
+    },
+    {
+      "title": "Lifestyle Influencer Esthetics",
+      "hashtag": "vlogkebab",
+      "note": "Pokazywanie kuchni od kulis w bardzo estetyczny sposób",
+      "kebabIdea": "Jeden dzień z życia menadżera Viral Kebab",
+      "query": "#vlogkebab",
+      "tiktokTagUrl": "https://www.tiktok.com/tag/vlogkebab"
     }
   ],
   "sounds": [
     {
       "id": "PL-s-0",
-      "title": "Another one bites the dust (Memiczne użycie cytatu)",
-      "tag": "#drama",
-      "searchQuery": "Another one bites the dust trend 2026",
-      "kebabIdea": "Użyj tego dźwięku, gdy klient zjada gigantycznego kebaba w rekordowym tempie, a 'offiara' to pusta tacka.",
+      "title": "Bombki Strzelił",
+      "tag": "Power Sound",
+      "searchQuery": "Bombki Strzelił Power Sound",
+      "kebabIdea": "Użyj dźwięku do wideo, gdzie mięso z rożna 'strzela' tłuszczem",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=Another%20one%20bites%20the%20dust%20trend%202026",
-        "tiktokWeb": "https://www.tiktok.com/search?q=Another%20one%20bites%20the%20dust%20trend%202026",
-        "youtube": "https://www.youtube.com/results?search_query=Another%20one%20bites%20the%20dust%20trend%202026%20tiktok%20sound",
-        "spotify": "https://open.spotify.com/search/Another%20one%20bites%20the%20dust%20trend%202026"
+        "tiktokApp": "https://www.tiktok.com/search?q=Bombki%20Strzeli%C5%82%20Power%20Sound",
+        "tiktokWeb": "https://www.tiktok.com/search?q=Bombki%20Strzeli%C5%82%20Power%20Sound",
+        "youtube": "https://www.youtube.com/results?search_query=Bombki%20Strzeli%C5%82%20Power%20Sound%20tiktok%20sound",
+        "spotify": "https://open.spotify.com/search/Bombki%20Strzeli%C5%82%20Power%20Sound"
       }
     },
     {
       "id": "PL-s-1",
-      "title": "Notting Hill: 'I'm also just a girl'",
-      "tag": "#relatable",
-      "searchQuery": "I'm also just a girl trend",
-      "kebabIdea": "Pracownik mówi do kamery 'I'm also just a kebabiarz', jedząc frytkę prosto z kubełka w trakcie przerwy.",
+      "title": "Kwiat Paproci – DJ Club Remix 2026",
+      "tag": "Dance",
+      "searchQuery": "Kwiat Paproci DJ Club Remix",
+      "kebabIdea": "Dynamiczne cięcia przygotowania kebaba w rytm beatów",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=I'm%20also%20just%20a%20girl%20trend",
-        "tiktokWeb": "https://www.tiktok.com/search?q=I'm%20also%20just%20a%20girl%20trend",
-        "youtube": "https://www.youtube.com/results?search_query=I'm%20also%20just%20a%20girl%20trend%20tiktok%20sound",
-        "spotify": "https://open.spotify.com/search/I'm%20also%20just%20a%20girl%20trend"
+        "tiktokApp": "https://www.tiktok.com/search?q=Kwiat%20Paproci%20DJ%20Club%20Remix",
+        "tiktokWeb": "https://www.tiktok.com/search?q=Kwiat%20Paproci%20DJ%20Club%20Remix",
+        "youtube": "https://www.youtube.com/results?search_query=Kwiat%20Paproci%20DJ%20Club%20Remix%20tiktok%20sound",
+        "spotify": "https://open.spotify.com/search/Kwiat%20Paproci%20DJ%20Club%20Remix"
       }
     },
     {
       "id": "PL-s-2",
-      "title": "Everglades (AZIEDOESNTEXIST) - High Adrenaline",
-      "tag": "#highintensity",
-      "searchQuery": "Everglades tiktok trend",
-      "kebabIdea": "Dynamiczny montaż (fast-cut) pracownika przygotowującego kebab, zsynchronizowany z uderzeniami bitu.",
+      "title": "Gravity",
+      "tag": "Wiktor Sas",
+      "searchQuery": "Wiktor Sas Gravity",
+      "kebabIdea": "Slow motion: składanie idealnego kebaba z warstwami",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=Everglades%20tiktok%20trend",
-        "tiktokWeb": "https://www.tiktok.com/search?q=Everglades%20tiktok%20trend",
-        "youtube": "https://www.youtube.com/results?search_query=Everglades%20tiktok%20trend%20tiktok%20sound",
-        "spotify": "https://open.spotify.com/search/Everglades%20tiktok%20trend"
+        "tiktokApp": "https://www.tiktok.com/search?q=Wiktor%20Sas%20Gravity",
+        "tiktokWeb": "https://www.tiktok.com/search?q=Wiktor%20Sas%20Gravity",
+        "youtube": "https://www.youtube.com/results?search_query=Wiktor%20Sas%20Gravity%20tiktok%20sound",
+        "spotify": "https://open.spotify.com/search/Wiktor%20Sas%20Gravity"
       }
     },
     {
       "id": "PL-s-3",
-      "title": "Vine Boom (Classic resurgence)",
-      "tag": "#memes",
-      "searchQuery": "Vine boom sound effect",
-      "kebabIdea": "Dodawaj dźwięk 'Vine Boom' przy każdym kroku dodawania sosu do kebaba – im więcej sosu, tym głośniejszy efekt.",
+      "title": "Anxiety (Visualizer)",
+      "tag": "Doechii",
+      "searchQuery": "Doechii Anxiety",
+      "kebabIdea": "POV: Kiedy wchodzi największa kolejka w piątkowy wieczór",
       "links": {
-        "tiktokApp": "https://www.tiktok.com/search?q=Vine%20boom%20sound%20effect",
-        "tiktokWeb": "https://www.tiktok.com/search?q=Vine%20boom%20sound%20effect",
-        "youtube": "https://www.youtube.com/results?search_query=Vine%20boom%20sound%20effect%20tiktok%20sound",
-        "spotify": "https://open.spotify.com/search/Vine%20boom%20sound%20effect"
+        "tiktokApp": "https://www.tiktok.com/search?q=Doechii%20Anxiety",
+        "tiktokWeb": "https://www.tiktok.com/search?q=Doechii%20Anxiety",
+        "youtube": "https://www.youtube.com/results?search_query=Doechii%20Anxiety%20tiktok%20sound",
+        "spotify": "https://open.spotify.com/search/Doechii%20Anxiety"
+      }
+    },
+    {
+      "id": "PL-s-4",
+      "title": "Messy",
+      "tag": "Lola Young",
+      "searchQuery": "Lola Young Messy",
+      "kebabIdea": "Zabawne wideo z dużą ilością sosu kapiącego na talerz",
+      "links": {
+        "tiktokApp": "https://www.tiktok.com/search?q=Lola%20Young%20Messy",
+        "tiktokWeb": "https://www.tiktok.com/search?q=Lola%20Young%20Messy",
+        "youtube": "https://www.youtube.com/results?search_query=Lola%20Young%20Messy%20tiktok%20sound",
+        "spotify": "https://open.spotify.com/search/Lola%20Young%20Messy"
       }
     }
   ],
   "dramas": [
     {
       "id": "PL-d-0",
-      "title": "Afera Makówki: Kłamstwa i przyznanie się",
-      "sourceChannel": "Gimper",
-      "sourceUrl": "https://www.youtube.com/watch?v=CNb5T7t4g30",
-      "note": "Internetowa dyskusja o szczerości influencera i domniemanych kłamstwach, które wywołały falę odpowiedzi.",
-      "kebabIdea": "Zrób skit 'Kto naprawdę zjadł ostatnią porcję baraniny?' – parodia przesłuchania w stylu dramy Makówki."
+      "title": "Afera Makówki i Julii Żugaj",
+      "sourceChannel": "ZeboPL",
+      "sourceUrl": "https://www.youtube.com/watch?v=AnBJAS-nAn0",
+      "note": "Wielka drama influencerska, która dzieli polski internet",
+      "kebabIdea": "Zrób 'Kebabowy Komentarz' do dramy – jedząc kebaba przy omawianiu afery"
     },
     {
       "id": "PL-d-1",
-      "title": "Ebook Oli Nowak: Krytyka treści",
-      "sourceChannel": "ZeboPL",
-      "sourceUrl": "https://www.youtube.com/watch?v=EY_oEuApbRs",
-      "note": "Ostra reakcja widzów na treść publikacji sprzedawanej przez influencerkę.",
-      "kebabIdea": "Pokaż pracownika czytającego 'Ebook o idealnym zawijaniu kebaba' i wybuchającego śmiechem, bo robi to zupełnie inaczej."
+      "title": "Podział Polski wokół WOŚP",
+      "sourceChannel": "Konopskyy",
+      "sourceUrl": "https://www.youtube.com/watch?v=6INAaBiSguU",
+      "note": "Silne emocje społeczne, które angażują każdą stronę",
+      "kebabIdea": "Wsparcie akcji charytatywnej w Viral Kebab – pokaż solidarność"
     },
     {
       "id": "PL-d-2",
-      "title": "Konflikt Chajzer vs Książulo/Influencerzy",
-      "sourceChannel": "Konopskyy",
-      "sourceUrl": "https://www.youtube.com/watch?v=b4LjdQDGvd8",
-      "note": "Napięta sytuacja dotycząca wizerunku znanych osób w kontekście jedzenia i recenzji w Polsce.",
-      "kebabIdea": "Wstaw wideo, gdzie pracownik ocenia 'Książulo-style' (merytorycznie testuje kebaba) kontra 'Chajzer-style' (robi show z jedzenia)."
+      "title": "E-booki influencerów",
+      "sourceChannel": "ZeboPL",
+      "sourceUrl": "https://www.youtube.com/watch?v=EY_oEuApbRs",
+      "note": "Krytyka jakości treści sprzedawanych przez twórców",
+      "kebabIdea": "Prześmiewczy e-book 'Jak zrobić najlepszy kebab' za 1 grosz"
     }
   ]
 }
