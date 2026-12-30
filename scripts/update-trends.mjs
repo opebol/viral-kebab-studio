@@ -11,7 +11,7 @@ const MODELS = [
   'gemini-4-hydrogen'
 ];
 
-const SPAM_RE = /\b(garden|gardening|lawn|hedge|pruning|soil|fertilizer|review|unboxing|manual|warranty|real estate|mortgage)\b/i;
+const SPAM_RE = /\b(garden|gardening|lawn|hedge|pruning|soil|fertilizer|review|unboxing|manual|warranty|real estate|mortgage|sklep|promocja|kod rabatowy)\b/i;
 
 // PL dramy — kanały commentary YT (bez zmian)
 const YT_RSS_FEEDS = [
@@ -39,7 +39,7 @@ Twoim zadaniem jest wyciąganie aktualnych trendów formatowych/FYP, memicznych 
 
 ZASADY:
 1. Pisz po polsku (tytuły trendów, opisy, tagi, kebabIdea). NIE tłumacz nazw własnych piosenek, wykonawców i oryginalnych dźwięków.
-2. Odrzucaj recenzje ogrodów, poradniki, artykuły SEO i klasyki świąteczne.
+2. Bazuj na dostarczonych danych z Tokchart, Later, KnowYourMeme i RSS. Odrzucaj recenzje ogrodów, poradniki SEO i klasyki świąteczne.
 3. Zwróć DOKŁADNIE 5 trends, 5 sounds i 3 dramas w czystym JSON bez markdowna.`;
 
 function slugHashtag(value) {
@@ -63,7 +63,7 @@ function makeSoundLinks(queryOrTitle) {
   };
 }
 
-async function langSearch(query, { count = 8, freshness = 'oneWeek' } = {}) {
+async function langSearch(query, { count = 6, freshness = 'oneWeek' } = {}) {
   if (!LANGSEARCH_API_KEY) return [];
   try {
     const res = await fetch('https://api.langsearch.com/v1/web-search', {
@@ -155,7 +155,7 @@ async function gatherRawSources(region) {
   const tiktokSignals = [];
   for (const feed of TIKTOK_TREND_RSS) {
     const xml = await fetchText(feed.url);
-    if (xml) tiktokSignals.push(...extractRssItems(xml, feed.name, 5, true));
+    if (xml) tiktokSignals.push(...extractRssItems(xml, feed.name, 8, true));
   }
 
   const ytEntries = [];
@@ -173,28 +173,30 @@ async function gatherRawSources(region) {
     }
   }
 
-  const [trendWeb, soundWeb] = LANGSEARCH_API_KEY
+  const [trendReports, memeSignals, soundReports] = LANGSEARCH_API_KEY
     ? await Promise.all([
         langSearch(
           isWorld
-            ? 'site:tiktok.com trending format meme challenge reels 2026'
-            : 'tiktok polska trendy wyzwania formaty reels 2026',
-          { count: 8, freshness: 'oneWeek' }
+            ? 'site:later.com OR site:hootsuite.com tiktok trends this week 2026'
+            : 'trendy tiktok polska "trend" OR "wyzwanie" grudzień 2026',
+          { count: 6, freshness: 'oneWeek' }
         ),
         langSearch(
-          isWorld
-            ? 'tokchart OR tiktok trending sounds viral audio 2026'
-            : 'tiktok polska viral audio dzwieki trend 2026',
-          { count: 8, freshness: 'oneWeek' }
+          'site:knowyourmeme.com tiktok trend OR sound 2026',
+          { count: 5, freshness: 'oneWeek' }
+        ),
+        langSearch(
+          'site:tokchart.com OR site:later.com trending tiktok sounds week',
+          { count: 6, freshness: 'oneWeek' }
         )
       ])
-    : [[], []];
+    : [[], [], []];
 
   return {
-    tiktokSignals: tiktokSignals.slice(0, 8),
+    tiktokSignals: tiktokSignals.slice(0, 10),
     ytEntries: ytEntries.slice(0, 10),
     worldDramas: worldDramas.slice(0, 6),
-    langSearchResults: { trends: trendWeb, sounds: soundWeb }
+    langSearchResults: { trendReports, memeSignals, soundReports }
   };
 }
 
@@ -263,8 +265,8 @@ async function buildRegion(region, outFile) {
   const userPrompt = [
     `Data: ${todayStr}`,
     `Region: ${isWorld ? 'ŚWIAT (bez polityki i wojen)' : 'POLSKA'}`,
-    `LangSearch: ${JSON.stringify(langSearchResults)}`,
-    `RSS TikTok: ${JSON.stringify(tiktokSignals)}`,
+    `RSS TikTok (Tokchart + Reddit): ${JSON.stringify(tiktokSignals)}`,
+    `LangSearch (Later/KnowYourMeme/Tokchart): ${JSON.stringify(langSearchResults)}`,
     !isWorld && ytEntries.length ? `YT RSS: ${JSON.stringify(ytEntries)}` : '',
     isWorld && worldDramas.length ? `Reddit RSS: ${JSON.stringify(worldDramas)}` : '',
     'Zwróć WYŁĄCZNIE JSON: {"trends":[{"title":"","hashtag":"","note":"","kebabIdea":""}],"sounds":[{"title":"","tag":"","searchQuery":"","kebabIdea":""}],"dramas":[{"title":"","sourceChannel":"","sourceUrl":"","note":"","kebabIdea":""}]}'
@@ -291,6 +293,17 @@ async function buildRegion(region, outFile) {
         note: `Nowy materiał ${d.channel}`,
         kebabIdea: 'Krótki komentarz z dystansem podpięty pod sosy/kolejkę.'
       }));
+
+  const tokchartFallback = tiktokSignals
+    .filter((s) => s.channel === 'Tokchart' && !SPAM_RE.test(s.title))
+    .map((s, i) => ({
+      id: `${region}-tc-${i}`,
+      title: s.title,
+      tag: 'Tokchart Trending',
+      searchQuery: s.title,
+      kebabIdea: 'Podłóż pod szybki montaż z przygotowania lub wydawania zamówienia.',
+      links: makeSoundLinks(s.title)
+    }));
 
   const mappedTrends = (p.trends || [])
     .filter((t) => t?.title && !SPAM_RE.test(`${t.title} ${t.note || ''}`))
@@ -336,11 +349,11 @@ async function buildRegion(region, outFile) {
 
   const payload = {
     region,
-    source: result?.model ? `langsearch + ${result.model}` : 'rss-fallback',
+    source: result?.model ? `tokchart + langsearch + ${result.model}` : 'rss-fallback',
     updatedAt: new Date().toISOString(),
     nextRefreshAt: getNext6AMWarsawIso(),
     trends: padList(mappedTrends, 5, existing?.trends || []),
-    sounds: padList(mappedSounds, 5, existing?.sounds || []),
+    sounds: padList(mappedSounds, 5, [...tokchartFallback, ...(existing?.sounds || [])]),
     dramas: mappedDramas
   };
 
