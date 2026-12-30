@@ -21,6 +21,7 @@ jobs:
       - name: Pobierz prawdziwe trendy i zapisz JSON
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LANGSEARCH_API_KEY: ${{ secrets.LANGSEARCH_API_KEY }}
         run: node scripts/update-trends.mjs
 
       - name: Zapisz nowe pliki w repozytorium
