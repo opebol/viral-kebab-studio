@@ -440,7 +440,7 @@
       document.getElementById('forceTrendsBtn').onclick = () => fetchTrends(true);
 
       dList.innerHTML = '';
-      const dramas = (data?.dramas || []).slice(0, 3);
+      const dramas = (data?.dramas || []).slice(0, 5);
       if (!dramas.length) {
         dList.innerHTML = '<div class="muted">Brak świeżych materiałów z ostatnich 14 dni.</div>';
       } else {
