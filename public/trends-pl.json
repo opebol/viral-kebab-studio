@@ -1,32 +1,48 @@
 {
   "region": "PL",
-  "source": "world-news + gemini-3.5-flash-lite",
-  "updatedAt": "2026-12-30T18:22:54.121Z",
+  "source": "world-news + gemini-3.1-flash-lite",
+  "updatedAt": "2026-12-30T22:53:59.929Z",
   "nextRefreshAt": "2026-12-31T05:00:00.000Z",
   "dramas": [
     {
       "id": "PL-d-0",
-      "title": "Afera wokół Makówki i Julii Żugaj",
-      "sourceChannel": "ZeboPL",
-      "sourceUrl": "https://www.youtube.com/watch?v=xEPuAhkrnpo",
-      "note": "Drama rozpycha się w polskim internecie, a Makówka przyznaje się do kłamstw i manipulacji, co wywołało ostrą reakcję Julii Żugaj i lawinę komentarzy.",
-      "kebabIdea": "Nagrywamy rolkę: 'Kto tu kłamie?' i pokazujemy, jak nasz kebab wielkości przedramienia nie kłamie – ma dokładnie tyle mięsa, ile widać, bez wałków jak u Makówki!"
+      "title": "Afera wokół WOŚP: Stanowski, Owsiak i podziały",
+      "sourceChannel": "Konopskyy",
+      "sourceUrl": "https://www.youtube.com/watch?v=6INAaBiSguU",
+      "note": "Polaryzacja polskiego społeczeństwa w debacie o fundację.",
+      "kebabIdea": "Ekran podzielony na pół: 'Dla zwolenników łagodny sos, dla przeciwników ostry. Jedzcie, zanim podzielicie się jeszcze bardziej'."
     },
     {
       "id": "PL-d-1",
-      "title": "Kontrowersyjny ebook Oli Nowak i ocena twórczości",
+      "title": "Ebook Oli Nowak: Oczekiwania kontra rzeczywistość",
       "sourceChannel": "ZeboPL",
       "sourceUrl": "https://www.youtube.com/watch?v=EY_oEuApbRs",
-      "note": "Internet żyje treścią ebooka Oli Nowak, którego zakupy i jakość są szeroko wyśmiewane przez twórców takich jak Zebo czy Konopskyy.",
-      "kebabIdea": "Wypuszczamy darmowy 'e-book z przepisami na sos czosnkowy', który w rzeczywistości ma tylko jedną stronę: 'Przyjdź do Viral Kebab i bierz ostry'."
+      "note": "Krytyka jakości contentu sprzedawanego przez influencerkę.",
+      "kebabIdea": "Nagranie, gdzie czytamy ebooka, a zamiast strony przewracamy placek tortilli. 'Nasz kebab ma więcej mięsa w środku niż ta książka treści'."
     },
     {
       "id": "PL-d-2",
-      "title": "Podziały i kontrowersje wokół WOŚP z udziałem Stanowskiego, Owsiaka i Chajzera",
-      "sourceChannel": "Konopskyy",
-      "sourceUrl": "https://www.youtube.com/watch?v=6INAaBiSguU",
-      "note": "Gorąca dyskusja polaryzująca całą Polskę, w którą zamieszane są największe postacie polskiego YouTube'a i mediów tradycyjnych.",
-      "kebabIdea": "Robimy rolkę: 'Polska podzielona w sprawie WOŚP, ale w jednej kwestii wszyscy są zgodni' – ujęcie na gigantyczną kolejkę po naszą bułę."
+      "title": "Makówka przyznaje się do kłamstwa",
+      "sourceChannel": "Gimper",
+      "sourceUrl": "https://www.youtube.com/watch?v=CNb5T7t4g30",
+      "note": "Fala hejtu i wyjaśnień po serii kłamstw twórcy.",
+      "kebabIdea": "POV: Klient pyta czy kebab jest świeży. Kamera zoomuje na mięso z dopiskiem: 'Obiecujemy, że to jedyna rzecz w tym lokalu, która nie ściemnia'."
+    },
+    {
+      "id": "PL-d-3",
+      "title": "Bianka ma dość Chajzera",
+      "sourceChannel": "ZeboPL",
+      "sourceUrl": "https://www.youtube.com/watch?v=0iWAzmmyHts",
+      "note": "Kolejny konflikt personalny z udziałem celebryty.",
+      "kebabIdea": "Pracownik nakłada sos na kebaba w rytm dramy: 'Nawet nasz sos ostrzejszy niż relacje z Chajzerem. Wpadnij na chill, tu nikt nie ma dość'."
+    },
+    {
+      "id": "PL-d-4",
+      "title": "Kasia Babis i kontrowersyjne wypowiedzi o mężczyznach",
+      "sourceChannel": "Gimper",
+      "sourceUrl": "https://www.youtube.com/watch?v=OFaIsaKT-bo",
+      "note": "Ostra dyskusja o feminizmie i poglądach twórczyni.",
+      "kebabIdea": "Nagranie z kolejki: 'Nie pytamy o poglądy, pytamy ostry czy łagodny? Kebab łączy, nawet jeśli Twitter dzieli'."
     }
   ]
 }

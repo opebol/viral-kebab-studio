@@ -1,32 +1,48 @@
 {
   "region": "WORLD",
   "source": "world-news + gemini-3.1-flash-lite",
-  "updatedAt": "2026-12-30T18:23:00.743Z",
+  "updatedAt": "2026-12-30T22:54:05.749Z",
   "nextRefreshAt": "2026-12-31T05:00:00.000Z",
   "dramas": [
     {
       "id": "WORLD-d-0",
       "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
       "sourceChannel": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/c68jj04n48meo?at_medium=RSS&at_campaign=rss",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/c68jj04n48meo",
       "note": "Kryzys wizerunkowy luksusowej marki",
-      "kebabIdea": "Video: Pracownik Viral Kebab patrzy w kamerę, trzymając wielki nóż do mięsa i mówi: 'My nikogo nie doimy, my po prostu kroimy... ale za to, ile wlezie. Sos mieszany gratis, bo jesteśmy ludzcy'."
+      "kebabIdea": "U nas w Viral Kebab nie 'doimy' klientów. Płacisz za mięso, a nie za logo na serwetce. Za cenę jednego paska Gucci u nas nakarmisz całą dzielnicę."
     },
     {
       "id": "WORLD-d-1",
-      "title": "Economic hardship bites as Nigeria’s president ‘T-Pain’ seeks re-election",
-      "sourceChannel": "Guardian World",
-      "sourceUrl": "https://www.guardian.com/world/2026/dec/26/nigera-election-economic-hardship-bola-tinubu",
-      "note": "Kryzys ekonomiczny i inflacja",
-      "kebabIdea": "POV: Wchodzisz do Viral Kebab, a tam tablica: 'Inflacja nas nie rusza, cena rollo wciąż w zasięgu portfela. T-Pain może mieć problemy, my mamy tylko problem z tym, żeby się wszystko w folii zmieściło'."
+      "title": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
+      "sourceChannel": "BBC World",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo",
+      "note": "Ogromna kara za bezpieczeństwo dzieci",
+      "kebabIdea": "Snapchat płaci 500 milionów kary, a u nas jedyny 'wyciek danych' to sos czosnkowy na twoim nowym hoodie. Bezpieczeństwo? U nas tylko ostry sos może być niebezpieczny."
     },
     {
       "id": "WORLD-d-2",
+      "title": "Second 48-hour ceasefire between Ukraine and Russia takes effect",
+      "sourceChannel": "BBC World",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo",
+      "note": "Rozejm w trwającym konflikcie",
+      "kebabIdea": "Nawet na froncie ogłaszają rozejm, a w naszej kolejce w piątek wieczorem walka o ostatniego kebsa nie ustaje nigdy. Czas na dyplomację: bierz dwa zestawy i dziel się jak człowiek."
+    },
+    {
+      "id": "WORLD-d-3",
       "title": "At least 21 die in Cameroon stadium crush before show by French rapper Tiakola",
       "sourceChannel": "Guardian World",
-      "sourceUrl": "https://www.guardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon",
-      "note": "Chaos podczas masowego wydarzenia",
-      "kebabIdea": "Video: Timelapse kolejki do Viral Kebab w piątkowy wieczór. Napis: 'Chaos? Nie. Po prostu u nas jest tak dobrze, że nawet bez rapera przed drzwiami robi się taka atmosfera'."
+      "sourceUrl": "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon",
+      "note": "Tragedia podczas masowego wydarzenia",
+      "kebabIdea": "Widząc tłumy u nas pod lokalem, zawsze prosimy: chillujcie, kebsa starczy dla każdego. Nikt nie musi wygrywać wyścigu po mięso, nasza kuchnia pracuje na pełnych obrotach 24/7."
+    },
+    {
+      "id": "WORLD-d-4",
+      "title": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
+      "sourceChannel": "BBC World",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko",
+      "note": "Napięcia na linii Kuba-USA",
+      "kebabIdea": "Prezydent Kuby nie klęka przed imperium, a my nie klękamy przed modą na wege-opcje. U nas mięso to król, a 'imperium' to nasze podwójne baranie na cienkim."
     }
   ]
 }
