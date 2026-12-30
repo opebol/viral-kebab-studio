@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+const LANGSEARCH_API_KEY = process.env.LANGSEARCH_API_KEY;
 const MAX_VIDEO_AGE_DAYS = 14;
 const MODELS = [
   'gemini-3.1-flash-lite',
@@ -17,18 +18,18 @@ const YT_RSS_FEEDS = [
   { name: 'Gimper', url: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCFBH3Bdhgh3_cCToEQsUp6Q' }
 ];
 
-// WORLD dramy — młodzieżowe / popkulturowe (bez polityki i wojen)
-const WORLD_DRAMA_RSS_FEEDS = [
-  { name: 'r/youtubedrama', url: 'https://www.reddit.com/r/youtubedrama/hot/.rss?limit=15' },
-  { name: 'r/tiktokgossip', url: 'https://www.reddit.com/r/tiktokgossip/hot/.rss?limit=15' },
-  { name: 'r/popculturechat', url: 'https://www.reddit.com/r/popculturechat/hot/.rss?limit=15' }
+// WORLD — duże światowe newsy, afery i spory (zamiast niszowych influencerów)
+const WORLD_NEWS_RSS_FEEDS = [
+  { name: 'BBC World', url: 'https://feeds.bbci.co.uk/news/world/rss.xml' },
+  { name: 'Guardian World', url: 'https://www.theguardian.com/world/rss' },
+  { name: 'UN News', url: 'https://news.un.org/feed/subscribe/en/news/all/rss.xml' }
 ];
 
-const BLOCKED_TOPICS_RE = /\b(war|wars|ukraine|russia|gaza|israel|trump|biden|election|senate|congress|parliament|tariff|nato|putin|zelensky|ceasefire|protest|riot|wojna|sejm|rząd|wybory|polityk)\b/i;
-
-const SYSTEM_PROMPT = `Jesteś strategiem social media (TikTok/Reels) dla marki streetfoodowej Viral Kebab w Polsce.
-Twoim zadaniem jest opracowanie 3 najświeższych afer i dram na podstawie dostarczonych źródeł RSS.
-Zwróć wszystko PO POLSKU, z polem "kebabIdea" (1 konkretne zdanie jak podpiąć to z dystansem pod Viral Kebab).
+const SYSTEM_PROMPT = `Jesteś strategiem TikTok/Reels dla lokalu Viral Kebab w Polsce.
+Dla PL wybierasz 3 najświeższe afery/dramy z polskiego YT.
+Dla WORLD wybierasz 3 głośne, rozpoznawalne na całym świecie afery/kryzysy/spory (NIE niszowych zagranicznych influencerów, o których nikt w PL nie słyszał).
+Zasady kebabIdea dla WORLD:
+- Krótki, bezczelny lub absurdalny kontrast z Viral Kebab (jedzenie, kolejka, sosy, dowóz), ZERO cringe'owych "collabów" i ZERO szydzenia z ofiar.
 Zwróć WYŁĄCZNIE poprawny JSON bez markdowna.`;
 
 async function fetchText(url, timeoutMs = 9000) {
@@ -77,7 +78,7 @@ function extractEntriesFromXml(xml, channelName, limit = 5) {
     .slice(0, limit);
 }
 
-function extractRssItems(xml, sourceName, limit = 6, filterPolitics = false) {
+function extractRssItems(xml, sourceName, limit = 6) {
   const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)];
   const out = [];
   for (const m of items) {
@@ -85,11 +86,34 @@ function extractRssItems(xml, sourceName, limit = 6, filterPolitics = false) {
     const title = decodeEntities((block.match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/i)?.[1] || '')).trim();
     const link = (block.match(/<link>([\s\S]*?)<\/link>/i)?.[1] || '').trim();
     if (!title || !link) continue;
-    if (filterPolitics && BLOCKED_TOPICS_RE.test(title)) continue;
-    out.push({ channel: sourceName, title, url: link, note: `Dyskusja z ${sourceName}` });
+    out.push({ channel: sourceName, title, url: link, note: `Nagłówek ${sourceName}` });
     if (out.length >= limit) break;
   }
   return out;
+}
+
+async function langSearch(query, { count = 5, freshness = 'oneWeek' } = {}) {
+  if (!LANGSEARCH_API_KEY) return [];
+  try {
+    const res = await fetch('https://api.langsearch.com/v1/web-search', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${LANGSEARCH_API_KEY}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ query, freshness, summary: true, count })
+    });
+    if (!res.ok) return [];
+    const json = await res.json();
+    const items = json?.data?.webPages?.value || json?.webPages?.value || [];
+    return items.map((item) => ({
+      title: String(item.name || '').trim(),
+      url: String(item.url || '').trim(),
+      snippet: String(item.summary || item.snippet || '').trim()
+    })).filter((it) => it.title);
+  } catch {
+    return [];
+  }
 }
 
 function getNext6AMWarsawIso(now = new Date()) {
@@ -154,7 +178,7 @@ async function buildRegion(region, outFile) {
   const todayStr = new Date().toISOString().slice(0, 10);
 
   const ytEntries = [];
-  const worldDramas = [];
+  const worldNews = [];
 
   if (!isWorld) {
     for (const feed of YT_RSS_FEEDS) {
@@ -163,18 +187,22 @@ async function buildRegion(region, outFile) {
     }
     ytEntries.sort((a, b) => b.publishedMs - a.publishedMs);
   } else {
-    for (const feed of WORLD_DRAMA_RSS_FEEDS) {
+    for (const feed of WORLD_NEWS_RSS_FEEDS) {
       const xml = await fetchText(feed.url);
-      worldDramas.push(...extractRssItems(xml, feed.name, 5, true));
+      worldNews.push(...extractRssItems(xml, feed.name, 5));
     }
   }
 
-  const rawList = isWorld ? worldDramas : ytEntries;
+  const extraWeb = isWorld && LANGSEARCH_API_KEY
+    ? await langSearch('Trump Cuba strikes UN reaction world news December 2026', { count: 5, freshness: 'oneWeek' })
+    : [];
+
+  const rawList = isWorld ? [...worldNews, ...extraWeb] : ytEntries;
   const userPrompt = [
     `Data: ${todayStr}`,
-    `Region: ${isWorld ? 'ŚWIAT (bez polityki i wojen)' : 'POLSKA'}`,
-    `Źródła RSS: ${JSON.stringify(rawList.slice(0, 10))}`,
-    'Zwróć WYŁĄCZNIE JSON z 3 dramami (zachowaj prawdziwe sourceChannel i sourceUrl):',
+    `Region: ${isWorld ? 'ŚWIAT (duże kryzysy, spory i newsy, które zna każdy)' : 'POLSKA'}`,
+    `Źródła: ${JSON.stringify(rawList.slice(0, 12))}`,
+    'Zwróć WYŁĄCZNIE JSON z 3 pozycjami (zachowaj prawdziwe sourceChannel i sourceUrl):',
     '{"dramas":[{"title":"","sourceChannel":"","sourceUrl":"","note":"","kebabIdea":""}]}'
   ].join('\n');
 
@@ -182,13 +210,13 @@ async function buildRegion(region, outFile) {
   const p = result?.parsed || {};
 
   const rssDramas = isWorld
-    ? worldDramas.slice(0, 3).map((d, i) => ({
+    ? worldNews.slice(0, 3).map((d, i) => ({
         id: `WORLD-d-${i}`,
         title: d.title,
         sourceChannel: d.channel,
         sourceUrl: d.url,
         note: d.note,
-        kebabIdea: 'Reakcja ekipy Viral Kebab na ekranie z napisem: „Gdy myślałeś, że to już koniec dramy...”'
+        kebabIdea: 'Szybki hook z paska newsów: „Cały świat kłóci się o nagłówki, a u nas dalej spór o ostry sos”.'
       }))
     : ytEntries.slice(0, 3).map((d, i) => ({
         id: `PL-d-${i}`,
@@ -217,7 +245,7 @@ async function buildRegion(region, outFile) {
 
   const payload = {
     region,
-    source: result?.model ? `rss + ${result.model}` : 'rss-only',
+    source: result?.model ? `world-news + ${result.model}` : 'rss-only',
     updatedAt: new Date().toISOString(),
     nextRefreshAt: getNext6AMWarsawIso(),
     dramas: mappedDramas
