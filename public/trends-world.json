@@ -1,48 +1,48 @@
 {
   "region": "WORLD",
   "source": "world-news + gemini-3.1-flash-lite",
-  "updatedAt": "2026-12-30T22:54:05.749Z",
-  "nextRefreshAt": "2026-12-31T05:00:00.000Z",
+  "updatedAt": "2026-12-31T05:41:21.698Z",
+  "nextRefreshAt": "2027-01-01T05:00:00.000Z",
   "dramas": [
     {
       "id": "WORLD-d-0",
-      "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
+      "title": "Trump signs legislation to ban Chinese cars from US market",
       "sourceChannel": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/c68jj04n48meo",
-      "note": "Kryzys wizerunkowy luksusowej marki",
-      "kebabIdea": "U nas w Viral Kebab nie 'doimy' klientów. Płacisz za mięso, a nie za logo na serwetce. Za cenę jednego paska Gucci u nas nakarmisz całą dzielnicę."
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
+      "note": "Nagłówek BBC World",
+      "kebabIdea": "POV: Wprowadzamy zakaz wjazdu dla wszystkich kebabów, które nie są 'made in Viral'. Chińskie fury out, nasze rollo wjeżdża wszędzie bez cła."
     },
     {
       "id": "WORLD-d-1",
-      "title": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
+      "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
       "sourceChannel": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo",
-      "note": "Ogromna kara za bezpieczeństwo dzieci",
-      "kebabIdea": "Snapchat płaci 500 milionów kary, a u nas jedyny 'wyciek danych' to sos czosnkowy na twoim nowym hoodie. Bezpieczeństwo? U nas tylko ostry sos może być niebezpieczny."
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/c68jj04n48meo?at_medium=RSS&at_campaign=rss",
+      "note": "Nagłówek BBC World",
+      "kebabIdea": "Gucci doi klientów, my doimy sos czosnkowy do każdej rollo. Różnica jest taka, że po naszym 'dojeniu' nikt nie składa oficjalnych przeprosin."
     },
     {
       "id": "WORLD-d-2",
       "title": "Second 48-hour ceasefire between Ukraine and Russia takes effect",
       "sourceChannel": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo",
-      "note": "Rozejm w trwającym konflikcie",
-      "kebabIdea": "Nawet na froncie ogłaszają rozejm, a w naszej kolejce w piątek wieczorem walka o ostatniego kebsa nie ustaje nigdy. Czas na dyplomację: bierz dwa zestawy i dziel się jak człowiek."
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+      "note": "Nagłówek BBC World",
+      "kebabIdea": "Zawieszenie broni? U nas trwa nieprzerwanie od 12:00 do 04:00 rano, chyba że skończy się mięso – wtedy ogłaszamy stan wyjątkowy."
     },
     {
       "id": "WORLD-d-3",
-      "title": "At least 21 die in Cameroon stadium crush before show by French rapper Tiakola",
+      "title": "Cuban president vows never to surrender as US urges Americans to consider leaving island",
       "sourceChannel": "Guardian World",
-      "sourceUrl": "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon",
-      "note": "Tragedia podczas masowego wydarzenia",
-      "kebabIdea": "Widząc tłumy u nas pod lokalem, zawsze prosimy: chillujcie, kebsa starczy dla każdego. Nikt nie musi wygrywać wyścigu po mięso, nasza kuchnia pracuje na pełnych obrotach 24/7."
+      "sourceUrl": "https://www.theguardian.com/world/2026/dec/30/cuban-president-vows-never-to-surrender-as-world-leaders-condemn-trumps-airstrike",
+      "note": "Nagłówek Guardian World",
+      "kebabIdea": "Kuba nie kapituluje, my też nie kapitulujemy, gdy klient prosi o 'mało ostrego'. U nas 'ostre' to stan umysłu, a nie sugestia."
     },
     {
       "id": "WORLD-d-4",
-      "title": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
+      "title": "Australian supermarket giant Woolworths says cyber-attack cost it $647m",
       "sourceChannel": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko",
-      "note": "Napięcia na linii Kuba-USA",
-      "kebabIdea": "Prezydent Kuby nie klęka przed imperium, a my nie klękamy przed modą na wege-opcje. U nas mięso to król, a 'imperium' to nasze podwójne baranie na cienkim."
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cm933gg8dwl2o?at_medium=RSS&at_campaign=rss",
+      "note": "Nagłówek BBC World",
+      "kebabIdea": "Cyberatak za 647 milionów? U nas jedyny atak, jaki przechodzimy w piątek wieczorem, to szturm na okienko po podwójne mięso w cieście."
     }
   ]
 }

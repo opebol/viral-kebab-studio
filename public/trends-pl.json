@@ -1,48 +1,48 @@
 {
   "region": "PL",
   "source": "world-news + gemini-3.1-flash-lite",
-  "updatedAt": "2026-12-30T22:53:59.929Z",
-  "nextRefreshAt": "2026-12-31T05:00:00.000Z",
+  "updatedAt": "2026-12-31T05:41:15.080Z",
+  "nextRefreshAt": "2027-01-01T05:00:00.000Z",
   "dramas": [
     {
       "id": "PL-d-0",
-      "title": "Afera wokół WOŚP: Stanowski, Owsiak i podziały",
-      "sourceChannel": "Konopskyy",
-      "sourceUrl": "https://www.youtube.com/watch?v=6INAaBiSguU",
-      "note": "Polaryzacja polskiego społeczeństwa w debacie o fundację.",
-      "kebabIdea": "Ekran podzielony na pół: 'Dla zwolenników łagodny sos, dla przeciwników ostry. Jedzcie, zanim podzielicie się jeszcze bardziej'."
+      "title": "Afera Makówki wymyka się spod kontroli",
+      "sourceChannel": "ZeboPL",
+      "sourceUrl": "https://www.youtube.com/watch?v=xEPuAhkrnpo",
+      "note": "Spór wokół twórcy internetowego, który angażuje tysiące widzów w nieustanne dramy.",
+      "kebabIdea": "POV: Kiedy zamówienie na kebaba robi się bardziej skomplikowane niż lore uniwersum Makówki. U nas prosto: mięso, sos, zawijamy, dziękuję, do widzenia."
     },
     {
       "id": "PL-d-1",
-      "title": "Ebook Oli Nowak: Oczekiwania kontra rzeczywistość",
-      "sourceChannel": "ZeboPL",
-      "sourceUrl": "https://www.youtube.com/watch?v=EY_oEuApbRs",
-      "note": "Krytyka jakości contentu sprzedawanego przez influencerkę.",
-      "kebabIdea": "Nagranie, gdzie czytamy ebooka, a zamiast strony przewracamy placek tortilli. 'Nasz kebab ma więcej mięsa w środku niż ta książka treści'."
+      "title": "Cała Polska podzielona o WOŚP (Stanowski, Owsiak, Chajzer, Książulo)",
+      "sourceChannel": "Konopskyy",
+      "sourceUrl": "https://www.youtube.com/watch?v=6INAaBiSguU",
+      "note": "Polaryzacja społeczna wokół wielkiej zbiórki i znanych osobowości mediów.",
+      "kebabIdea": "Wszyscy się kłócą, czy Książulo dałby ocenę 10/10, a nasz szef po prostu daje podwójne mięso każdemu, kto nie pyta o politykę przy okienku."
     },
     {
       "id": "PL-d-2",
-      "title": "Makówka przyznaje się do kłamstwa",
-      "sourceChannel": "Gimper",
-      "sourceUrl": "https://www.youtube.com/watch?v=CNb5T7t4g30",
-      "note": "Fala hejtu i wyjaśnień po serii kłamstw twórcy.",
-      "kebabIdea": "POV: Klient pyta czy kebab jest świeży. Kamera zoomuje na mięso z dopiskiem: 'Obiecujemy, że to jedyna rzecz w tym lokalu, która nie ściemnia'."
+      "title": "Ebook Oli Nowak i kontrowersje wokół treści",
+      "sourceChannel": "ZeboPL",
+      "sourceUrl": "https://www.youtube.com/watch?v=EY_oEuApbRs",
+      "note": "Krytyka jakości merytorycznej publikacji wydanej przez influencerkę.",
+      "kebabIdea": "Nasz ebook z przepisami na sosy ma 0 stron, bo sekretnej receptury nie da się zamknąć w PDF-ie. Przyjdź i poczuj różnicę bez czytania recenzji."
     },
     {
       "id": "PL-d-3",
-      "title": "Bianka ma dość Chajzera",
-      "sourceChannel": "ZeboPL",
-      "sourceUrl": "https://www.youtube.com/watch?v=0iWAzmmyHts",
-      "note": "Kolejny konflikt personalny z udziałem celebryty.",
-      "kebabIdea": "Pracownik nakłada sos na kebaba w rytm dramy: 'Nawet nasz sos ostrzejszy niż relacje z Chajzerem. Wpadnij na chill, tu nikt nie ma dość'."
+      "title": "Kolejna głupia wojna Trumpa? (MrBeast, Garage Boyz)",
+      "sourceChannel": "Konopskyy",
+      "sourceUrl": "https://www.youtube.com/watch?v=xSPo_naDNZA",
+      "note": "Globalne napięcia przenoszące się na grunt polskiego YouTube'a.",
+      "kebabIdea": "Trump buduje mury, a my budujemy rollo tak duże, że nie przejdziesz obok niego obojętnie. Świat płonie, a Ty stoisz w kolejce po ostry sos."
     },
     {
       "id": "PL-d-4",
-      "title": "Kasia Babis i kontrowersyjne wypowiedzi o mężczyznach",
-      "sourceChannel": "Gimper",
-      "sourceUrl": "https://www.youtube.com/watch?v=OFaIsaKT-bo",
-      "note": "Ostra dyskusja o feminizmie i poglądach twórczyni.",
-      "kebabIdea": "Nagranie z kolejki: 'Nie pytamy o poglądy, pytamy ostry czy łagodny? Kebab łączy, nawet jeśli Twitter dzieli'."
+      "title": "Bianka już ma dość Chajzera",
+      "sourceChannel": "ZeboPL",
+      "sourceUrl": "https://www.youtube.com/watch?v=0iWAzmmyHts",
+      "note": "Kolejny konflikt personalny z udziałem znanej postaci telewizyjnej.",
+      "kebabIdea": "Dramy z Chajzerem są męczące, ale nasze mięso jest zawsze świeże. Odstaw telefon, zjedz coś konkretnego – Viral Kebab to jedyny content, który nie potrzebuje dramy, żeby być viralem."
     }
   ]
 }
