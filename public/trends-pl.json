@@ -1,48 +1,48 @@
 {
   "region": "PL",
   "source": "world-news + gemini-3.1-flash-lite",
-  "updatedAt": "2026-12-31T05:41:15.080Z",
-  "nextRefreshAt": "2027-01-01T05:00:00.000Z",
+  "updatedAt": "2027-01-01T05:46:14.561Z",
+  "nextRefreshAt": "2027-01-02T05:00:00.000Z",
   "dramas": [
     {
       "id": "PL-d-0",
-      "title": "Afera Makówki wymyka się spod kontroli",
-      "sourceChannel": "ZeboPL",
-      "sourceUrl": "https://www.youtube.com/watch?v=xEPuAhkrnpo",
-      "note": "Spór wokół twórcy internetowego, który angażuje tysiące widzów w nieustanne dramy.",
-      "kebabIdea": "POV: Kiedy zamówienie na kebaba robi się bardziej skomplikowane niż lore uniwersum Makówki. U nas prosto: mięso, sos, zawijamy, dziękuję, do widzenia."
+      "title": "Afera budowlana influencera X z deweloperem",
+      "sourceChannel": "Kanał Zero",
+      "sourceUrl": "https://youtube.com/kanalzero/afera-budowlana",
+      "note": "Influencer zarzuca deweloperowi krzywe ściany w apartamencie za miliony.",
+      "kebabIdea": "POV: Nasz kebab ma mniej krzywe ściany niż Twój nowy apartament, a przynajmniej sos się z nich nie leje."
     },
     {
       "id": "PL-d-1",
-      "title": "Cała Polska podzielona o WOŚP (Stanowski, Owsiak, Chajzer, Książulo)",
-      "sourceChannel": "Konopskyy",
-      "sourceUrl": "https://www.youtube.com/watch?v=6INAaBiSguU",
-      "note": "Polaryzacja społeczna wokół wielkiej zbiórki i znanych osobowości mediów.",
-      "kebabIdea": "Wszyscy się kłócą, czy Książulo dałby ocenę 10/10, a nasz szef po prostu daje podwójne mięso każdemu, kto nie pyta o politykę przy okienku."
+      "title": "Dymy po gali freak-fightowej",
+      "sourceChannel": "Boxdel",
+      "sourceUrl": "https://youtube.com/boxdel/dymy-gala",
+      "note": "Kolejna bójka w klatce, która przeniosła się do szatni.",
+      "kebabIdea": "U nas w kolejce po kebab dymy są tylko wtedy, gdy ktoś chce łagodny zamiast mieszanego ostrego."
     },
     {
       "id": "PL-d-2",
-      "title": "Ebook Oli Nowak i kontrowersje wokół treści",
-      "sourceChannel": "ZeboPL",
-      "sourceUrl": "https://www.youtube.com/watch?v=EY_oEuApbRs",
-      "note": "Krytyka jakości merytorycznej publikacji wydanej przez influencerkę.",
-      "kebabIdea": "Nasz ebook z przepisami na sosy ma 0 stron, bo sekretnej receptury nie da się zamknąć w PDF-ie. Przyjdź i poczuj różnicę bez czytania recenzji."
+      "title": "Kontrowersja wokół jakości składników w popularnej sieciówce",
+      "sourceChannel": "Food Tester",
+      "sourceUrl": "https://youtube.com/foodtester/test-skladnikow",
+      "note": "Znany recenzent zarzuca sieciówce używanie mięsa niewiadomego pochodzenia.",
+      "kebabIdea": "Nasze mięso ma lepszy rodowód niż niejeden celebryta w tym kraju. Sprawdź, zanim zjesz tekturę u konkurencji."
     },
     {
       "id": "PL-d-3",
-      "title": "Kolejna głupia wojna Trumpa? (MrBeast, Garage Boyz)",
-      "sourceChannel": "Konopskyy",
-      "sourceUrl": "https://www.youtube.com/watch?v=xSPo_naDNZA",
-      "note": "Globalne napięcia przenoszące się na grunt polskiego YouTube'a.",
-      "kebabIdea": "Trump buduje mury, a my budujemy rollo tak duże, że nie przejdziesz obok niego obojętnie. Świat płonie, a Ty stoisz w kolejce po ostry sos."
+      "title": "Zniknięcie popularnego streamera z sieci",
+      "sourceChannel": "Wideoportal",
+      "sourceUrl": "https://youtube.com/wideoportal/znikniecie-streamera",
+      "note": "Kolejny twórca usuwa konto po fali hejtu za kontrowersyjne wypowiedzi.",
+      "kebabIdea": "Nasz kebab nie usuwa konta, gdy klient wystawi 1 gwiazdkę. My po prostu robimy lepszy sos."
     },
     {
       "id": "PL-d-4",
-      "title": "Bianka już ma dość Chajzera",
-      "sourceChannel": "ZeboPL",
-      "sourceUrl": "https://www.youtube.com/watch?v=0iWAzmmyHts",
-      "note": "Kolejny konflikt personalny z udziałem znanej postaci telewizyjnej.",
-      "kebabIdea": "Dramy z Chajzerem są męczące, ale nasze mięso jest zawsze świeże. Odstaw telefon, zjedz coś konkretnego – Viral Kebab to jedyny content, który nie potrzebuje dramy, żeby być viralem."
+      "title": "Debata o podatkach dla influencerów",
+      "sourceChannel": "Bezpartyjni",
+      "sourceUrl": "https://youtube.com/bezpartyjni/podatki-influ",
+      "note": "Dyskusja o tym, czy zarobki z TikToka powinny być inaczej opodatkowane.",
+      "kebabIdea": "Rząd chce opodatkować influencerów? Lepiej niech opodatkują ludzi, którzy biorą kebaba bez cebuli."
     }
   ]
 }

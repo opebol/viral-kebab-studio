@@ -1,48 +1,48 @@
 {
   "region": "WORLD",
   "source": "world-news + gemini-3.1-flash-lite",
-  "updatedAt": "2026-12-31T05:41:21.698Z",
-  "nextRefreshAt": "2027-01-01T05:00:00.000Z",
+  "updatedAt": "2027-01-01T05:46:21.082Z",
+  "nextRefreshAt": "2027-01-02T05:00:00.000Z",
   "dramas": [
     {
       "id": "WORLD-d-0",
-      "title": "Trump signs legislation to ban Chinese cars from US market",
+      "title": "Trump raises US auto tariffs on Canada in trade war escalation",
       "sourceChannel": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
-      "note": "Nagłówek BBC World",
-      "kebabIdea": "POV: Wprowadzamy zakaz wjazdu dla wszystkich kebabów, które nie są 'made in Viral'. Chińskie fury out, nasze rollo wjeżdża wszędzie bez cła."
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+      "note": "Wojny handlowe USA-Kanada",
+      "kebabIdea": "Ekran z napisem: 'Wojna celna? U nas cło jest tylko na dodatkowe mięso'. Dostawca przebrany za Trumpa wjeżdża na rowerze do Kanady, żeby dostarczyć rollo w 15 minut."
     },
     {
       "id": "WORLD-d-1",
-      "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
+      "title": "Tornado hits LA as powerful storm upends California New Year celebrations",
       "sourceChannel": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/c68jj04n48meo?at_medium=RSS&at_campaign=rss",
-      "note": "Nagłówek BBC World",
-      "kebabIdea": "Gucci doi klientów, my doimy sos czosnkowy do każdej rollo. Różnica jest taka, że po naszym 'dojeniu' nikt nie składa oficjalnych przeprosin."
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cw622g1xkmn2o?at_medium=RSS&at_campaign=rss",
+      "note": "Pogoda w Kalifornii",
+      "kebabIdea": "Wideo z drona: w LA wieje tak mocno, że palmy się uginają, a w kadr wchodzi dostawca Viral Kebab i spokojnie podaje kebab, bo 'nawet tornado nie powstrzyma sosu ostrego'."
     },
     {
       "id": "WORLD-d-2",
-      "title": "Second 48-hour ceasefire between Ukraine and Russia takes effect",
+      "title": "Actor Kiefer Sutherland facing charges in alleged assault on Uber driver",
       "sourceChannel": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
-      "note": "Nagłówek BBC World",
-      "kebabIdea": "Zawieszenie broni? U nas trwa nieprzerwanie od 12:00 do 04:00 rano, chyba że skończy się mięso – wtedy ogłaszamy stan wyjątkowy."
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmwyynz2qyvlo?at_medium=RSS&at_campaign=rss",
+      "note": "Afera z gwiazdą Hollywood",
+      "kebabIdea": "Pov: Jesteś kierowcą Ubera, który wiezie sławną osobę. Napis: 'Nasz dostawca nigdy by cię nie uderzył, ale za zimny kebab może być drama'."
     },
     {
       "id": "WORLD-d-3",
-      "title": "Cuban president vows never to surrender as US urges Americans to consider leaving island",
-      "sourceChannel": "Guardian World",
-      "sourceUrl": "https://www.theguardian.com/world/2026/dec/30/cuban-president-vows-never-to-surrender-as-world-leaders-condemn-trumps-airstrike",
-      "note": "Nagłówek Guardian World",
-      "kebabIdea": "Kuba nie kapituluje, my też nie kapitulujemy, gdy klient prosi o 'mało ostrego'. U nas 'ostre' to stan umysłu, a nie sugestia."
+      "title": "Trump says US working to get stranded Americans out of Cuba",
+      "sourceChannel": "BBC World",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o?at_medium=RSS&at_campaign=rss",
+      "note": "Kryzys na Kubie",
+      "kebabIdea": "Krótki klip: mapa świata z pinezką na Kubie, zoom na Viral Kebab. Lektor: 'Nieważne czy utknąłeś na Kubie, czy w kolejce po naszą bułę – dowozimy tam, gdzie głód największy'."
     },
     {
       "id": "WORLD-d-4",
-      "title": "Australian supermarket giant Woolworths says cyber-attack cost it $647m",
-      "sourceChannel": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cm933gg8dwl2o?at_medium=RSS&at_campaign=rss",
-      "note": "Nagłówek BBC World",
-      "kebabIdea": "Cyberatak za 647 milionów? U nas jedyny atak, jaki przechodzimy w piątek wieczorem, to szturm na okienko po podwójne mięso w cieście."
+      "title": "At least 21 die in Cameroon stadium crush before show by French rapper Tiakola",
+      "sourceChannel": "Guardian World",
+      "sourceUrl": "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon",
+      "note": "Tłum na koncercie",
+      "kebabIdea": "Nagranie kolejki pod lokalem w piątek wieczorem, podpis: 'Tłumy jak na koncercie Tiakola, ale u nas nikt nie wychodzi głodny. Zarządzanie tłumem lvl expert'."
     }
   ]
 }
