@@ -1,48 +1,48 @@
 {
   "region": "WORLD",
   "source": "world-news + gemini-3.1-flash-lite",
-  "updatedAt": "2027-01-01T05:46:21.082Z",
-  "nextRefreshAt": "2027-01-02T05:00:00.000Z",
+  "updatedAt": "2027-01-02T05:29:39.815Z",
+  "nextRefreshAt": "2027-01-03T05:00:00.000Z",
   "dramas": [
     {
       "id": "WORLD-d-0",
-      "title": "Trump raises US auto tariffs on Canada in trade war escalation",
-      "sourceChannel": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
-      "note": "Wojny handlowe USA-Kanada",
-      "kebabIdea": "Ekran z napisem: 'Wojna celna? U nas cło jest tylko na dodatkowe mięso'. Dostawca przebrany za Trumpa wjeżdża na rowerze do Kanady, żeby dostarczyć rollo w 15 minut."
+      "title": "Trump lashes out with madness and fire in Iran as his power grows weaker at home",
+      "sourceChannel": "Guardian World",
+      "sourceUrl": "https://www.theguardian.com/us-news/2027/jan/01/trump-israel-iran-strikes-analysis",
+      "note": "Analiza napięć geopolitycznych z udziałem Trumpa i Iranu",
+      "kebabIdea": "POV: Kiedy świat płonie, a Ty i tak musisz zdecydować: ostry czy mieszany? U nas przynajmniej ogień jest pod opieką mistrza grilla."
     },
     {
       "id": "WORLD-d-1",
-      "title": "Tornado hits LA as powerful storm upends California New Year celebrations",
+      "title": "Inside Havana shipyard targeted by US strikes",
       "sourceChannel": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cw622g1xkmn2o?at_medium=RSS&at_campaign=rss",
-      "note": "Pogoda w Kalifornii",
-      "kebabIdea": "Wideo z drona: w LA wieje tak mocno, że palmy się uginają, a w kadr wchodzi dostawca Viral Kebab i spokojnie podaje kebab, bo 'nawet tornado nie powstrzyma sosu ostrego'."
+      "sourceUrl": "https://www.bbc.co.uk/news/videos/c6pww7z5782ko?at_medium=RSS&at_campaign=rss",
+      "note": "Atak na stocznię w Hawanie",
+      "kebabIdea": "W Hawanie stocznie lecą w powietrze, a w Viral Kebab tylko nasza rollo leci do pudełka w 30 sekund. Szybkość, która nie wymaga interwencji dyplomatycznej."
     },
     {
       "id": "WORLD-d-2",
-      "title": "Actor Kiefer Sutherland facing charges in alleged assault on Uber driver",
-      "sourceChannel": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmwyynz2qyvlo?at_medium=RSS&at_campaign=rss",
-      "note": "Afera z gwiazdą Hollywood",
-      "kebabIdea": "Pov: Jesteś kierowcą Ubera, który wiezie sławną osobę. Napis: 'Nasz dostawca nigdy by cię nie uderzył, ale za zimny kebab może być drama'."
+      "title": "After 30 years, is the ANC’s domination of South African politics fading?",
+      "sourceChannel": "Guardian World",
+      "sourceUrl": "https://www.theguardian.com/world/2026/dec/31/30-years-anc-domination-south-african-politics-fading",
+      "note": "Kryzys polityczny ANC w RPA",
+      "kebabIdea": "Rządy ANC trzymały się 30 lat, nasz autorski sos czosnkowy trzyma się na rynku jeszcze dłużej. Niektóre potęgi są nie do obalenia."
     },
     {
       "id": "WORLD-d-3",
-      "title": "Trump says US working to get stranded Americans out of Cuba",
-      "sourceChannel": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o?at_medium=RSS&at_campaign=rss",
-      "note": "Kryzys na Kubie",
-      "kebabIdea": "Krótki klip: mapa świata z pinezką na Kubie, zoom na Viral Kebab. Lektor: 'Nieważne czy utknąłeś na Kubie, czy w kolejce po naszą bułę – dowozimy tam, gdzie głód największy'."
+      "title": "DR Congo agrees one-month ‘humanitarian’ ceasefire with rebel groups",
+      "sourceChannel": "Guardian World",
+      "sourceUrl": "https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups",
+      "note": "Rozejm humanitarny w DR Konga",
+      "kebabIdea": "Rozejm w Kongu trwa miesiąc, a nasza promocja na drugiego kebaba tylko 24 godziny. Kto pierwszy, ten najedzony – nie czekaj na zawieszenie broni."
     },
     {
       "id": "WORLD-d-4",
-      "title": "At least 21 die in Cameroon stadium crush before show by French rapper Tiakola",
-      "sourceChannel": "Guardian World",
-      "sourceUrl": "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon",
-      "note": "Tłum na koncercie",
-      "kebabIdea": "Nagranie kolejki pod lokalem w piątek wieczorem, podpis: 'Tłumy jak na koncercie Tiakola, ale u nas nikt nie wychodzi głodny. Zarządzanie tłumem lvl expert'."
+      "title": "UN peacekeepers in Lebanon begin withdrawal",
+      "sourceChannel": "UN News",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169098",
+      "note": "Wycofanie sił pokojowych ONZ z Libanu",
+      "kebabIdea": "ONZ się wycofuje, my wjeżdżamy na pełnej z dostawą. Nasza ekipa nie potrzebuje rezolucji, żeby dostarczyć mięso w strefę Twojego głodu."
     }
   ]
 }

@@ -1,48 +1,48 @@
 {
   "region": "PL",
   "source": "world-news + gemini-3.1-flash-lite",
-  "updatedAt": "2027-01-01T05:46:14.561Z",
-  "nextRefreshAt": "2027-01-02T05:00:00.000Z",
+  "updatedAt": "2027-01-02T05:29:34.212Z",
+  "nextRefreshAt": "2027-01-03T05:00:00.000Z",
   "dramas": [
     {
       "id": "PL-d-0",
-      "title": "Afera budowlana influencera X z deweloperem",
-      "sourceChannel": "Kanał Zero",
-      "sourceUrl": "https://youtube.com/kanalzero/afera-budowlana",
-      "note": "Influencer zarzuca deweloperowi krzywe ściany w apartamencie za miliony.",
-      "kebabIdea": "POV: Nasz kebab ma mniej krzywe ściany niż Twój nowy apartament, a przynajmniej sos się z nich nie leje."
+      "title": "Afera o WOŚP i podziały w sieci",
+      "sourceChannel": "Konopskyy",
+      "sourceUrl": "https://www.youtube.com/watch?v=6INAaBiSguU",
+      "note": "Polska podzielona w opiniach o WOŚP, wciągnięto w to największe nazwiska polskiego internetu.",
+      "kebabIdea": "Ekran podzielony na pół: 'Sos Łagodny' kontra 'Sos Ostry'. Podpis: Nieważne czy jesteś za czy przeciw, nasz kebab łączy wszystkich przy jednym stoliku. Nawet hejterów."
     },
     {
       "id": "PL-d-1",
-      "title": "Dymy po gali freak-fightowej",
-      "sourceChannel": "Boxdel",
-      "sourceUrl": "https://youtube.com/boxdel/dymy-gala",
-      "note": "Kolejna bójka w klatce, która przeniosła się do szatni.",
-      "kebabIdea": "U nas w kolejce po kebab dymy są tylko wtedy, gdy ktoś chce łagodny zamiast mieszanego ostrego."
+      "title": "Influencerka żałuje tranzycji",
+      "sourceChannel": "Konopskyy",
+      "sourceUrl": "https://www.youtube.com/watch?v=TLpCpez3rK8",
+      "note": "Trudny temat osobistych wyborów i późniejszej zmiany decyzji wywołuje burzliwą dyskusję o tożsamości.",
+      "kebabIdea": "POV: Zamówiłeś wege-kebab, ale po pierwszym gryzie poczułeś, że jednak potrzebujesz podwójnej wołowiny. Viral Kebab nie ocenia, po prostu dokłada mięso."
     },
     {
       "id": "PL-d-2",
-      "title": "Kontrowersja wokół jakości składników w popularnej sieciówce",
-      "sourceChannel": "Food Tester",
-      "sourceUrl": "https://youtube.com/foodtester/test-skladnikow",
-      "note": "Znany recenzent zarzuca sieciówce używanie mięsa niewiadomego pochodzenia.",
-      "kebabIdea": "Nasze mięso ma lepszy rodowód niż niejeden celebryta w tym kraju. Sprawdź, zanim zjesz tekturę u konkurencji."
+      "title": "Kolejna głupia wojna (Trump, Kuba, Garage Boyz)",
+      "sourceChannel": "Konopskyy",
+      "sourceUrl": "https://www.youtube.com/watch?v=xSPo_naDNZA",
+      "note": "Geopolityka miesza się z dramami Garage Boyz i MrBeasta w dziwnym miksie informacyjnym.",
+      "kebabIdea": "Wideo z dostawą kebaba w pośpiechu, w tle nagłówki o wojnie. Lektor: Świat płonie, a my po prostu dowozimy 500g mięsa w 20 minut. Priorytety."
     },
     {
       "id": "PL-d-3",
-      "title": "Zniknięcie popularnego streamera z sieci",
-      "sourceChannel": "Wideoportal",
-      "sourceUrl": "https://youtube.com/wideoportal/znikniecie-streamera",
-      "note": "Kolejny twórca usuwa konto po fali hejtu za kontrowersyjne wypowiedzi.",
-      "kebabIdea": "Nasz kebab nie usuwa konta, gdy klient wystawi 1 gwiazdkę. My po prostu robimy lepszy sos."
+      "title": "Afera Adwokacka",
+      "sourceChannel": "Konopskyy",
+      "sourceUrl": "https://www.youtube.com/watch?v=xSPo_naDNZA",
+      "note": "Spór o etykę zawodową adwokatów w świecie influencerów.",
+      "kebabIdea": "Krótki klip: 'Skład naszej tortilli jest bardziej przejrzysty niż umowy influencerów'. Pokazujemy dokładnie co wkładamy do środka."
     },
     {
       "id": "PL-d-4",
-      "title": "Debata o podatkach dla influencerów",
-      "sourceChannel": "Bezpartyjni",
-      "sourceUrl": "https://youtube.com/bezpartyjni/podatki-influ",
-      "note": "Dyskusja o tym, czy zarobki z TikToka powinny być inaczej opodatkowane.",
-      "kebabIdea": "Rząd chce opodatkować influencerów? Lepiej niech opodatkują ludzi, którzy biorą kebaba bez cebuli."
+      "title": "Rozkoszny i Friz w ogniu krytyki",
+      "sourceChannel": "Konopskyy",
+      "sourceUrl": "https://www.youtube.com/watch?v=TLpCpez3rK8",
+      "note": "Czołówka polskich twórców pod ostrzałem za ostatnie projekty i wypowiedzi.",
+      "kebabIdea": "Ktoś pyta: 'Jak smakuje Viral Kebab?'. Pracownik odpowiada: 'Lepiej niż ostatni projekt Friza'. Ucieka z kadru przed dramą."
     }
   ]
 }
